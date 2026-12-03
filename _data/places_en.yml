@@ -6,6 +6,12 @@
   cid: '16762645515661265632'
   fetched: '2026-09-21'
   name_en: 1979 LP LIVE PUB 2호점
+AMI PARIS POP-UP STORE AND LE CAFÉ AMI:
+  address_en: 4 Chome-26-18 Jingumae, Shibuya, Tokyo 150-0001, Japan
+  category_en: Women's clothing store
+  cid: '1549964304121815394'
+  fetched: '2026-12-03'
+  name_en: AMI Paris - Omotesando CAFÉ & POP-UP
 Acne Studios Greene Street:
   address_en: 33 Greene St, New York, NY 10013, United States
   category_en: Clothing store
@@ -258,6 +264,12 @@ Furaibo Fukiage:
   cid: '18411734863240979923'
   fetched: '2026-09-21'
   name_en: Furaibo Fukiage
+GR8:
+  address_en: 2.5F, 1 Chome-11-6 Jingumae, Shibuya, Tokyo 150-0001, Japan
+  category_en: Women's clothing store
+  cid: '14748545559255114070'
+  fetched: '2026-12-03'
+  name_en: GR8
 GS25 압구정376점:
   address_en: 376-1 Apgujeong-dong, Gangnam District, Seoul
   category_en: Convenience store
@@ -316,6 +328,12 @@ HIDE AND SEEK 홍대점:
   cid: '13424946480134679080'
   fetched: '2026-09-21'
   name_en: HIDE AND SEEK The Origin - Hongdae
+HYBE INSIGHT The Daydream Believers 전시:
+  address_en: 606 Bongeunsa-ro, Gangnam District, Seoul
+  category_en: Corporate office
+  cid: '7393496602762439655'
+  fetched: '2026-12-03'
+  name_en: 리드빌딩
 HYSTERIC GLAMOUR SHIBUYA:
   address_en: 6 Chome-23-2 Jingumae, Shibuya, Tokyo 150-0001, Japan
   category_en: Clothes market
@@ -485,6 +503,18 @@ Koreana Restaurant:
   cid: '16182368057868598656'
   fetched: '2026-09-21'
   name_en: Koreana Restaurant
+LE SSERAFIM 'DIFFERENT' POP UP STORE (도큐플라자 오모테산도 오모카도)_250624-250706:
+  address_en: 4 Chome-30-3 Jingumae, Shibuya, Tokyo 150-0001, Japan
+  category_en: Shopping mall
+  cid: '14615084664525387832'
+  fetched: '2026-12-03'
+  name_en: Tokyu Plaza Omotesando "OMOKADO"
+LE SSERAFIM 2023 S/S POP UP:
+  address_en: 20 Yeonmujang 5-gil, Seongdong-gu, Seoul
+  category_en: Coffee shop
+  cid: '641830452751660420'
+  fetched: '2026-12-03'
+  name_en: Scène
 LE SSERAFIM 2024 S/S POP UP:
   address_en: 173-9 Geumho-dong 4(sa)-ga, Seongdong-gu, Seoul
   category_en: Cafe
@@ -503,6 +533,12 @@ LE SSERAFIM 2026 F/W POP UP (Made My Night):
   cid: '13144725326438441994'
   fetched: '2026-09-21'
   name_en: Hybe Headquarters
+LE SSERAFIM POP-UP STORE 'FEARLESS' (SHIBUYA109 시부야점)_230102-230129:
+  address_en: 2 Chome-29-1 Dogenzaka, Shibuya, Tokyo 150-0043, Japan
+  category_en: Shopping mall
+  cid: '6170678451487891570'
+  fetched: '2026-12-03'
+  name_en: Shibuya 109
 La Maison d'Isabelle:
   address_en: 47ter Bd Saint-Germain, 75005 Paris, France
   category_en: Bakery
@@ -551,6 +587,12 @@ Les Deux Musées:
   cid: '17936614955469343748'
   fetched: '2026-09-21'
   name_en: Les Deux Musées
+Louis Vuitton SEE LV 전시 (도쿄 미드타운)_220708-220821:
+  address_en: 9 Chome-7-1 Akasaka, Minato City, Tokyo 107-0052, Japan
+  category_en: Park
+  cid: '10150611915299499812'
+  fetched: '2026-12-03'
+  name_en: Tokyo Midtown Grass Square
 Lucky Cross:
   address_en: 125 S Clark St, Chicago, IL 60603, United States
   category_en: Food court
@@ -635,6 +677,12 @@ Metropolis Vintage:
   cid: '11877571537811370314'
   fetched: '2026-09-21'
   name_en: Metropolis Vintage
+Miu Miu Gymnasium Pop-Up_250213-250309:
+  address_en: Harbour City, Canton Rd, Tsim Sha Tsui, Kowloon, Hong Kong
+  category_en: Shopping mall
+  cid: '17140400231066197909'
+  fetched: '2026-12-03'
+  name_en: Gateway Arcade
 Mom's Kitchen and Bar:
   address_en: 701 9th Ave, New York, NY 10019, United States
   category_en: Bar & grill
@@ -999,6 +1047,12 @@ Unlimited Tire Services:
   cid: '16135285736154942827'
   fetched: '2026-09-21'
   name_en: Unlimited Tire Services
+VIDIVICI POP-UP (SELECT STORE TOKYO)_260402-260413:
+  address_en: 6 Chome-35-6 Jingumae, Shibuya, Tokyo 150-0001, Japan
+  category_en: Corporate office
+  cid: '6388184766327150844'
+  fetched: '2026-12-03'
+  name_en: Jing Harajuku (Yodobashi J6 Bldg.)
 VIEW 376:
   address_en: 376-1 Apgujeong-dong, Gangnam District, Seoul
   category_en: Cafe
@@ -2100,6 +2154,12 @@ van Wonderen Stroopwafels:
   cid: '9260638520285515964'
   fetched: '2026-09-22'
   name_en: 베통 청담
+벨루스:
+  address_en: 20 Itaewon-ro 54-gil, Yongsan District, Seoul
+  category_en: Cafe
+  cid: '5347483302947741199'
+  fetched: '2026-12-03'
+  name_en: Cafe Bellu:s
 별마당 도서관:
   address_en: Seoul, Gangnam District, Yeongdong-daero, 513 B1
   category_en: Library
@@ -3439,6 +3499,12 @@ van Wonderen Stroopwafels:
   cid: '5847535413766459725'
   fetched: '2026-09-22'
   name_en: 타마린드 신세계점
+타워레코드 시부야점:
+  address_en: 1 Chome-22-14 Jinnan, Shibuya, Tokyo 150-0041, Japan
+  category_en: Music store
+  cid: '14445492609854821616'
+  fetched: '2026-12-03'
+  name_en: Tower Records Shibuya
 타임슬래시_250319:
   address_en: Busan, Busanjin District, Hwangnyeong-daero 64beon-gil, 25-1 1F
   category_en: Cafe
@@ -3656,6 +3722,12 @@ van Wonderen Stroopwafels:
   cid: '4189592758668275551'
   fetched: '2026-09-22'
   name_en: Fruitier
+프리터 한남:
+  address_en: B1, 20 Itaewon-ro 54-gil, Yongsan District, Seoul
+  category_en: Clothing store
+  cid: '16719669803429889505'
+  fetched: '2026-12-03'
+  name_en: FRITUR HANNAM
 플라잉카우:
   category_en: Korean beef restaurant
   cid: '6448629925654046562'
@@ -3805,6 +3877,12 @@ van Wonderen Stroopwafels:
   cid: '5642076033945827912'
   fetched: '2026-09-22'
   name_en: 허대구대구통닭 대봉점
+현대카드 바이닐앤플라스틱:
+  address_en: 248 Itaewon-ro, Yongsan District, Seoul
+  category_en: Music store
+  cid: '5560221223180895526'
+  fetched: '2026-12-03'
+  name_en: Vinyl & Plastic
 호랑이젤라떡:
   address_en: Busan, Haeundae-gu, Dalmaji-gil 62beon-gil, 38 1F
   category_en: Ice cream shop

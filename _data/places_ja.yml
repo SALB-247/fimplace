@@ -4,6 +4,10 @@
   category_ja: バー
   cid: '16762645515661265632'
   fetched: '2026-09-22'
+AMI PARIS POP-UP STORE AND LE CAFÉ AMI:
+  category_ja: 婦人服店・ブティック
+  cid: '1549964304121815394'
+  fetched: '2026-12-03'
 Amorino Gelato - London Charing Cross:
   category_ja: アイスクリーム店
   cid: '17874753555386739097'
@@ -33,6 +37,10 @@ Darjeeling Express:
   category_ja: インド料理店
   cid: '10818355934690101148'
   fetched: '2026-10-16'
+GR8:
+  category_ja: 婦人服店・ブティック
+  cid: '14748545559255114070'
+  fetched: '2026-12-03'
 GS25 압구정376점:
   category_ja: コンビニエンスストア
   cid: '9924906686414915929'
@@ -47,6 +55,9 @@ HEYTEA 갤럭시 마카오점:
 HIDE AND SEEK 홍대점:
   cid: '13424946480134679080'
   fetched: '2026-09-22'
+HYBE INSIGHT The Daydream Believers 전시:
+  cid: '7393496602762439655'
+  fetched: '2026-12-03'
 Hakata Senpachi:
   category_ja: 和食店
   cid: '1789494563673904177'
@@ -91,6 +102,19 @@ Kazumi Omakase:
   category_ja: 寿司店
   cid: '13075604503661422572'
   fetched: '2026-10-13'
+LE SSERAFIM 'DIFFERENT' POP UP STORE (도큐플라자 오모테산도 오모카도)_250624-250706:
+  category_ja: ショッピング モール
+  cid: '14615084664525387832'
+  fetched: '2026-12-03'
+  name_ja: 東急プラザ表参道「オモカド」
+LE SSERAFIM 2023 S/S POP UP:
+  category_ja: コーヒーショップ・喫茶店
+  cid: '641830452751660420'
+  fetched: '2026-12-03'
+LE SSERAFIM POP-UP STORE 'FEARLESS' (SHIBUYA109 시부야점)_230102-230129:
+  category_ja: ショッピング モール
+  cid: '6170678451487891570'
+  fetched: '2026-12-03'
 La Scarola:
   category_ja: イタリア料理店
   cid: '5861897834684476820'
@@ -100,11 +124,21 @@ LazyDer懶得選物/LZD Vintage & Used Select Shop｜古著、二手、選物:
   cid: '13083559999260817504'
   fetched: '2026-09-22'
   name_ja: LazyDer嬾得選物/LZD Vintage & Used Select Shop｜古著、二手、選物
+Louis Vuitton SEE LV 전시 (도쿄 미드타운)_220708-220821:
+  category_ja: 公園
+  cid: '10150611915299499812'
+  fetched: '2026-12-03'
+  name_ja: 東京ミッドタウン芝生広場
 MaDang Courtyard:
   category_ja: ショッピング モール
   cid: '11013455977310662040'
   fetched: '2026-10-24'
   name_ja: MaDang コートヤード
+Miu Miu Gymnasium Pop-Up_250213-250309:
+  category_ja: ショッピング モール
+  cid: '17140400231066197909'
+  fetched: '2026-12-03'
+  name_ja: ゲートウェイ アーケード
 Morgan's Market:
   category_ja: 青果店
   cid: '3185120794942448156'
@@ -157,6 +191,11 @@ The High Line:
   cid: '6358908248867355793'
   fetched: '2026-10-11'
   name_ja: ザ・ハイ・ライン
+VIDIVICI POP-UP (SELECT STORE TOKYO)_260402-260413:
+  category_ja: 企業のオフィス
+  cid: '6388184766327150844'
+  fetched: '2026-12-03'
+  name_ja: ヨドバシJ6ビル
 ZOZO 마린 스타디움:
   category_ja: スタジアム
   cid: '7923470872734043561'
@@ -880,6 +919,10 @@ van Wonderen Stroopwafels:
   category_ja: カフェ・喫茶
   cid: '9260638520285515964'
   fetched: '2026-09-22'
+벨루스:
+  category_ja: カフェ・喫茶
+  cid: '5347483302947741199'
+  fetched: '2026-12-03'
 별마당 도서관:
   category_ja: 図書館
   cid: '3143025846765073303'
@@ -1852,6 +1895,11 @@ van Wonderen Stroopwafels:
   category_ja: レストラン
   cid: '5847535413766459725'
   fetched: '2026-09-22'
+타워레코드 시부야점:
+  category_ja: 音楽専門店
+  cid: '14445492609854821616'
+  fetched: '2026-12-03'
+  name_ja: タワーレコード 渋谷店
 타임슬래시_250319:
   category_ja: カフェ・喫茶
   cid: '5676089804580897767'
@@ -2010,6 +2058,10 @@ van Wonderen Stroopwafels:
   category_ja: フルーツ パーラー
   cid: '4189592758668275551'
   fetched: '2026-09-22'
+프리터 한남:
+  category_ja: 衣料品店
+  cid: '16719669803429889505'
+  fetched: '2026-12-03'
 플라잉카우:
   category_ja: 韓国焼肉レストラン
   cid: '6448629925654046562'
@@ -2116,6 +2168,11 @@ van Wonderen Stroopwafels:
   category_ja: チキンショップ
   cid: '5642076033945827912'
   fetched: '2026-09-22'
+현대카드 바이닐앤플라스틱:
+  category_ja: 音楽専門店
+  cid: '5560221223180895526'
+  fetched: '2026-12-03'
+  name_ja: ビニル・アンド・プラスチック
 호랑이젤라떡:
   category_ja: アイスクリーム店
   cid: '11067539819328054506'
