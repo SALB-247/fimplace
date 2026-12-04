@@ -6,7 +6,7 @@ $color-subtext: hsl(0, 0%, 30%);
 $color-border: hsl(0, 0%, 85%);
 $color-box-background: color.mix($color-primary, white, 4%);
 $border-radius: 4px;
-$font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial,
+$font-family: "Twemoji Country Flags", -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial,
   sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
 
 /* ---------- 테마 토큰 (라이트 기본값) ---------- */
@@ -535,6 +535,11 @@ content tbody td { padding: 0.5em 0.7em; border-bottom: 1px solid var(--border);
 content tbody tr:nth-child(even) { background: var(--box-bg); }
 content tbody tr:hover { background: var(--link-hover); }
 content tbody td:nth-child(2) { white-space: nowrap; color: var(--subtext); }
+/* 해외 SNS 장소 표: 날짜는 한 줄, SNS 칸은 칩 하나 폭까지 줄인다 (칩 4개 행은 줄바꿈) */
+content table.overseas-sns td:nth-child(3) { white-space: nowrap; }
+content table.overseas-sns th:last-child,
+content table.overseas-sns td:last-child { width: 1%; }
+content table.overseas-sns td:last-child .ctag { white-space: normal; word-break: keep-all; }
 
 content table.collection-enhanced thead th { cursor: pointer; user-select: none; }
 content table.collection-enhanced thead th:hover { color: var(--text); }

@@ -9,6 +9,10 @@
   label: SNS 장소
   icon: 📱
   home: collection
+- title: 해외 SNS 장소
+  label: 해외 SNS 장소
+  icon: 🌏
+  home: collection
 - title: 자체 컨텐츠 촬영지
   label: 자체 컨텐츠 촬영지
   icon: 🎬

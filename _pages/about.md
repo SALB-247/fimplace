@@ -21,3 +21,7 @@ permalink: /about
 **<span data-i18n="about_label_map">지도</span>** — <span data-i18n="about_map">`/map/` 에서 모든 장소를 한 지도에서 볼 수 있고, 지역 → 카테고리 → 세부 카테고리 → 멤버 순으로 필터링할 수 있습니다. 우상단 레이어 아이콘에서 지도 스타일 변경 가능 (VWorld 한국 / 위성 / OSM).</span>
 
 **<span data-i18n="about_label_tags">태그</span>** — <span data-i18n="about_tags">`/tags/` 에서 모든 태그와 멤버를 모아 볼 수 있습니다.</span>
+
+---
+
+<span data-i18n="about_credit_flags">국기 그림:</span> [Twemoji](https://github.com/twitter/twemoji) (CC-BY 4.0) · [Twemoji Country Flags](https://github.com/talkjs/country-flag-emoji-polyfill)
