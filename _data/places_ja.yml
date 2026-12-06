@@ -178,6 +178,10 @@ Saigon Spring Restaurant:
   category_ja: ベトナム料理店
   cid: '9185969993460209843'
   fetched: '2026-11-01'
+Sephora 34th Street:
+  category_ja: 化粧品店
+  cid: '743023840562979166'
+  fetched: '2026-12-06'
 Soothr:
   category_ja: タイ料理店
   cid: '6610913188635627298'
@@ -196,6 +200,10 @@ The High Line:
   cid: '6358908248867355793'
   fetched: '2026-10-11'
   name_ja: ザ・ハイ・ライン
+Tipsy Scoop Phoenix:
+  category_ja: アイスクリーム店
+  cid: '18414049216043813709'
+  fetched: '2026-12-06'
 VIDIVICI POP-UP (SELECT STORE TOKYO)_260402-260413:
   category_ja: 企業のオフィス
   cid: '6388184766327150844'

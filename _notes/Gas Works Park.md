@@ -2,6 +2,8 @@
 title: Gas Works Park
 shortid: b80si
 tags:
+  - 자체컨텐츠_촬영지
+  - 유튜브
   - 인스타
   - 즈하
   - 관광지
@@ -10,6 +12,8 @@ tags:
 coords: [47.6452, -122.3349]
 country: us
 ---
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/dYqouvEtCxc?start=2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 <iframe src="https://www.instagram.com/p/DdsM9xriaXD/embed" frameborder="0" scrolling="auto" allowtransparency="true" height="600"></iframe>
 <iframe src="https://www.instagram.com/p/Dd0TBQDkeou/embed" frameborder="0" scrolling="auto" allowtransparency="true" height="600"></iframe>
 
@@ -22,6 +26,8 @@ country: us
 
 260925 카즈하 인스타 / 260928 카즈하 인스타
 
+영상: [미국에서 망치를 든 이유 \| FIM-LOG](https://youtu.be/dYqouvEtCxc?t=2) — 0:02 강아지들과 인사하며 공원을 걷고 카이트 힐 해시계까지. (즈하)
+
 시애틀 레이크 유니언 북쪽 호숫가의 공원. 옛 가스 공장 설비를 그대로 남겨 둔 곳
 ## 상호명
 Gas Works Park
@@ -32,6 +38,7 @@ Gas Works Park
 ## [🗺️ 구글맵](https://maps.google.com/?cid=2192784265468010902)
 
 <!-- TODO
+□ 유튜브 FIM-LOG dYqouvEtCxc(2026-12-06) 0:02~2:30 — 자막 화자 카즈하, 레이크 유니언 쪽 잔디밭·카이트 힐 해시계 모자이크(2:12)·캐나다기러기. 사진이 이미 4장이라 영상 프레임은 넣지 않음
 □ 사진 4장 제한 (사용자 규칙 2026-10-02): ig_DdsM9xriaXD_01 · ig_Dd0TBQDkeou_10 를 뺌 (16번과 같은 가스 공장 설비 · 9/28 게시물 9번과 같은 잔디밭). 파일은 assets/ 에서 지움 — 파일명으로 다시 만들 수 있다
 □ 근거: 즈하 260925 인스타 DdsM9xriaXD (20장, 캡션 🤍) — 1·16·17번 녹슨 가스 공장 설비, 3·11번 레이크 유니언 건너 다운타운·스페이스 니들, 9·10번 카이트 힐 해시계 모자이크, 7번 카이트 힐 오르는 길 → Gas Works Park. 주소는 OSM(2101 N Northlake Way), 좌표는 가스탑 자리(위성 확인)
 □ 18~20번은 다른 곳 — 시내 도로 버스 정류장(Sound Transit 545번 버스·라임 자전거·녹색 자전거 도로). 위치 미확인이라 노트에 넣지 않음

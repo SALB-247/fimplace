@@ -899,6 +899,12 @@ Seaside on the Pier:
   cid: '6327912947510950029'
   fetched: '2026-09-21'
   name_en: Seaside on the Pier
+Sephora 34th Street:
+  address_en: 112 W 34th St., New York, NY 10120, United States
+  category_en: Cosmetics store
+  cid: '743023840562979166'
+  fetched: '2026-12-06'
+  name_en: SEPHORA
 Shelley St:
   address_en: Hong Kong Island, Hong Kong
   cid: '11470967548059249083'
@@ -1035,6 +1041,12 @@ Tiny's Organic:
   cid: '9278210151280506874'
   fetched: '2026-09-21'
   name_en: Tiny’s Apple Cider
+Tipsy Scoop Phoenix:
+  address_en: 355 N Central Ave Ste 102, Phoenix, AZ 85004, United States
+  category_en: Ice cream shop
+  cid: '18414049216043813709'
+  fetched: '2026-12-06'
+  name_en: Tipsy Scoop
 Trattoria Zà Zà:
   address_en: Piazza del Mercato Centrale, 26r, 50123 Firenze FI, Italy
   category_en: Italian restaurant
