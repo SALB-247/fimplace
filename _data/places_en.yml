@@ -1247,6 +1247,12 @@ van Wonderen Stroopwafels:
   cid: '9825658139253349623'
   fetched: '2026-09-22'
   name_en: Kyushu Jangara Shibadaimon branch
+京都 錦わらい 梅田茶屋町店:
+  address_en: 1 Chome-15-21 Shibata, Kita Ward, Osaka, 530-0012, Japan
+  category_en: Okonomiyaki restaurant
+  cid: '6710769361845017701'
+  fetched: '2026-12-07'
+  name_en: Nishiki Warai Umeda Chayamachi
 伊勢器市:
   address_en: 1-1 Honmachi, Ise, Mie 516-0074, Japan
   category_en: General store
@@ -2081,6 +2087,12 @@ van Wonderen Stroopwafels:
   cid: '310923706661295745'
   fetched: '2026-09-22'
   name_en: Oil Tank Culture Park
+미미옥 신용산점:
+  address_en: 27 Hangang-daero 15-gil, Yongsan District, Seoul
+  category_en: Shabu-shabu restaurant
+  cid: '15074611694198259347'
+  fetched: '2026-12-07'
+  name_en: Mimiok
 미라벨 오에프알:
   address_en: 11-14 Jahamun-ro 12-gil, Cheongunhyoja-dong, Jongno District, Seoul
   category_en: Gift shop
