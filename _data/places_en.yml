@@ -1444,6 +1444,12 @@ van Wonderen Stroopwafels:
   cid: '7215705273637359382'
   fetched: '2026-09-22'
   name_en: 광안리 신라횟집
+교보문고 강남점:
+  address_en: 465 Gangnam-daero, Seocho District, Seoul (Kyobo Tower B1-B2)
+  category_en: Book store
+  cid: '11329032496461755801'
+  fetched: '2026-12-08'
+  name_en: Kyobo Book Centre Gangnam
 교세라 돔 오사카:
   manual: true
   name_en: Kyocera Dome Osaka
