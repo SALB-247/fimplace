@@ -3405,6 +3405,12 @@ van Wonderen Stroopwafels:
   cid: '7444348249875827855'
   fetched: '2026-09-22'
   name_en: Cafe SIA Atelier
+카페 흙:
+  address_en: 14 Hangang-daero 49-gil, Yongsan District, Seoul
+  category_en: Coffee shop
+  cid: '14791822659763073785'
+  fetched: '2026-12-10'
+  name_en: KCS Cafe Heulg
 카페레이어드 연남점:
   address_en: 161-4 Seongmisan-ro, Mapo-gu, Seoul
   category_en: Cafe
