@@ -119,6 +119,7 @@
   }
   // 시간 기준 선택 (내 기기 시간 / 한국 시간 / 다른 시간대) — 확정 시각이 있는 투어에만. 선택은 브라우저에 저장되고 언어와 무관
   function tzPicker() {
+    if (!live.length && !next) return '';   // 종료 투어는 시각을 표시하지 않아 고를 것이 없다
     if (!SHOWS.some(function (s) { return s.start_time; })) return '';
     var choice = FT.viewerTzChoice(), dev = FT.deviceTz();
     var opts = [['device', FimT('cal_tz_device', '내 기기 시간') + (dev ? ' (' + dev + ')' : '')], ['Asia/Seoul', FimT('cal_tz_kst', '한국 시간 (KST)')]];

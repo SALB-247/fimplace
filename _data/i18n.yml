@@ -206,7 +206,6 @@ ui:
   # ── 홈 / 소개 ──────────────────────────────
   home_intro: FimPlace is an archive of places connected to LE SSERAFIM.
   home_contact: "Contact: fim.hlight@gmail.com"
-  home_banner_cta: See tour dates →
   home_highlighted: Highlights
   home_link_map: Full map
   home_link_map_sub: every place at a glance
@@ -232,7 +231,6 @@ ui:
   home_map_all: 🗺️ Full map →
   home_show_today: 🔴 Show today!
   home_show_next: Next show
-  home_show_recent: Last show
   home_popup_live: 🛍️ Pop-up open now
   home_popup_dday: 🛍️ Pop-up D-%d
   about_title: FimPlace

@@ -29,7 +29,7 @@
   var map = L.map('home-map', FimMap.mapOptions(L, {
     zoomControl: false, attributionControl: false,
     scrollWheelZoom: false   // 스크롤 중 지도에 잡히지 않게 (클릭 후 +/- 또는 더블클릭 줌)
-  })).setView([33.5, 132.0], 3);
+  })).setView([35.5, 132.0], 5);
   FimMap.tiles(L).voyager.addTo(map);
   // 팝업 폭을 지도 폭에 맞춘다 (2026-09-27 점검 BUG-03): Leaflet 기본 maxWidth 300 + 내용 여백 44px 이
   //   폰에서 지도(≈330px)보다 넓어 팝업 오른쪽과 닫기 버튼이 지도 밖으로 잘렸다. 좌우 여백 12px 씩 남기고 자동 이동도 그 안으로
@@ -54,7 +54,7 @@
     })
     .catch(function () {});
 
-  // 현재 핌둥이들 위치 (오늘 공연 → 다음 공연 → 최근 공연)
+  // 현재 핌둥이들 위치 (오늘 공연 → 다음 공연, 둘 다 없으면 표시하지 않음)
   function ymd(d) {
     return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   }
@@ -71,7 +71,7 @@
     function tzToday(tz) { return (window.FimTime && FimTime.isValidTz(tz)) ? FimTime.todayIn(tz, NOW) : t; }
     var pts = [], autoCand = [];
 
-    // ── 공연: 오늘 → 다음 → 최근 (각 공연장의 현지 날짜로) ──
+    // ── 공연: 오늘 → 다음 (각 공연장의 현지 날짜로) ──
     var shows = ((res[0] && res[0].shows) || []).filter(function (s) {
       return !s.cancelled && s.lat != null && s.dates && s.dates.length;
     });
@@ -86,12 +86,6 @@
         if (dd > ts && (pickDate === null || dd < pickDate)) { pickDate = dd; pick = s; pickToday = ts; state = 'next'; }
       });
     });
-    if (!pick) shows.forEach(function (s) {
-      var ts = tzToday(s.time_zone);
-      s.dates.forEach(function (dd) {
-        if (dd < ts && (pickDate === null || dd > pickDate)) { pickDate = dd; pick = s; pickToday = ts; state = 'last'; }
-      });
-    });
 
     if (pick) {
       // ⚠️ img 는 인라인 width 필수 — Leaflet 의 `.leaflet-marker-pane img { width:auto }` 가
@@ -99,8 +93,7 @@
       var html = '<div class="fim-crew-mini"><div class="pulse"></div>' +
         '<div class="badge"><img src="{{ site.baseurl }}/assets/LE_SSERAFIM_logo.svg" alt="LE SSERAFIM" style="width:100%;height:auto;display:block;"></div></div>';
       var head = state === 'live' ? FimT('home_show_today', '🔴 오늘 공연!')
-               : state === 'next' ? FimT('home_show_next', '다음 공연')
-               : FimT('home_show_recent', '최근 공연');
+               : FimT('home_show_next', '다음 공연');
       var ll = [pick.lat, wrapLng(pick.lng)];
       var m = L.marker(ll, { icon: L.divIcon({ className: '', html: html, iconSize: [80,44], iconAnchor: [40,22] }), zIndexOffset: 1000 })
         .addTo(map)

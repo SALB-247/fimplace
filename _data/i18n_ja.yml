@@ -169,7 +169,6 @@ ui:
   note_closed_confirmed: ' · %s 確認'
   home_intro: FimPlace は LE SSERAFIM ゆかりの場所を記録するアーカイブです。
   home_contact: 'お問い合わせ：fim.hlight@gmail.com'
-  home_banner_cta: ツアー日程を見る →
   home_highlighted: 注目のまとめ
   home_link_map: 全体マップ
   home_link_map_sub: すべての場所をひと目で
@@ -195,7 +194,6 @@ ui:
   home_map_all: 🗺️ 全体マップ →
   home_show_today: 🔴 本日公演！
   home_show_next: 次の公演
-  home_show_recent: 直近の公演
   home_popup_live: 🛍️ ポップアップ開催中
   home_popup_dday: 🛍️ ポップアップ D-%d
   about_title: FimPlace
