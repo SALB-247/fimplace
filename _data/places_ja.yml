@@ -191,6 +191,10 @@ Tart Club 蛋塔俱樂部:
   cid: '11413126950885051904'
   fetched: '2026-09-22'
   name_ja: Tart Club 蛋塔倶楽部
+Target Times Square 42nd Street:
+  category_ja: デパート
+  cid: '13264081222488175898'
+  fetched: '2026-12-20'
 Tea Fun 茶醺:
   category_ja: ファースト フード店
   cid: '7703102631495773781'
@@ -1294,6 +1298,10 @@ van Wonderen Stroopwafels:
 시티10 카페:
   cid: '12490915196810733022'
   fetched: '2026-09-22'
+실비옥:
+  category_ja: 韓国料理店
+  cid: '14790239333867736457'
+  fetched: '2026-12-23'
 심양 청담본점:
   category_ja: マトン焼き肉店
   cid: '2397462161520403940'

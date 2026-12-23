@@ -952,6 +952,12 @@ Tart Club 蛋塔俱樂部:
   cid: '11413126950885051904'
   fetched: '2026-09-21'
   name_en: Tart Club 蛋塔俱樂部
+Target Times Square 42nd Street:
+  address_en: 237 W 42nd St, New York, NY 10036, United States
+  category_en: Department store
+  cid: '13264081222488175898'
+  fetched: '2026-12-20'
+  name_en: Target
 Tea Fun 茶醺:
   address_en: Licensed Space No. 4, Art Park, 18 Museum Drive, West Kowloon, Yau Ma Tei, Kowloon, Hong Kong
   category_en: Fast food restaurant
@@ -2680,6 +2686,11 @@ van Wonderen Stroopwafels:
   cid: '12490915196810733022'
   fetched: '2026-09-22'
   name_en: 시티10
+실비옥:
+  address_en: 126 Achasan-ro, Seongdong District, Seoul
+  category_en: Korean restaurant
+  cid: '14790239333867736457'
+  fetched: '2026-12-23'
 심양 청담본점:
   address_en: 21 Seolleung-ro 161-gil, Gangnam District, Seoul
   category_en: Mutton barbecue restaurant
