@@ -286,64 +286,19 @@ permalink: /planner/
     if (moved && top < window.innerHeight && $('pl-root').classList.contains('has-plan')) window.scrollBy(0, moved);
   }
 
-  // ── 순서 정리: 첫 장소는 출발지로 두고 직선거리 합이 가장 짧은 순서. 나라를 바꿀 때마다 지구 둘레보다 큰 값을 더해
-  // 나라 전환 횟수를 먼저 줄이고(같은 나라끼리 붙인다) 그다음 거리를 줄인다
+  // ── 순서 정리: 첫 장소는 출발지로 두고, 지금 있는 곳에서 직선거리로 가장 가까운 곳을 차례로 잇는다.
+  // 나라가 다르면 지구 둘레보다 큰 값을 더해 같은 나라를 먼저 다 돈다
   function cost(a, b) {
     return L.latLng(a.lat, a.lng).distanceTo(L.latLng(b.lat, b.lng)) + (a.country !== b.country ? 1e8 : 0);
   }
-  function pathCost(order, d) {
-    var s = 0;
-    for (var i = 1; i < order.length; i++) s += d[order[i - 1]][order[i]];
-    return s;
-  }
-  // 경유지 12곳까지는 전부 따져 본다(비트 DP), 그보다 많으면 2-opt 로 다듬는다
-  function exact(n, d) {
-    var m = n - 1, full = 1 << m, best = [], from = [];
-    for (var s = 0; s < full; s++) { best.push(new Float64Array(m).fill(Infinity)); from.push(new Int8Array(m).fill(-1)); }
-    for (var j = 0; j < m; j++) best[1 << j][j] = d[0][j + 1];
-    for (s = 1; s < full; s++) for (j = 0; j < m; j++) {
-      var cur = best[s][j];
-      if (!(s & (1 << j)) || cur === Infinity) continue;
-      for (var k = 0; k < m; k++) {
-        if (s & (1 << k)) continue;
-        var t = s | (1 << k), v = cur + d[j + 1][k + 1];
-        if (v < best[t][k]) { best[t][k] = v; from[t][k] = j; }
-      }
+  function nearest() {
+    var order = [plan[0]], left = plan.slice(1);
+    while (left.length) {
+      var last = order[order.length - 1], k = 0;
+      for (var i = 1; i < left.length; i++) if (cost(last, left[i]) < cost(last, left[k])) k = i;
+      order.push(left.splice(k, 1)[0]);
     }
-    var end = 0;
-    for (j = 1; j < m; j++) if (best[full - 1][j] < best[full - 1][end]) end = j;
-    var order = [], st = full - 1;
-    while (end !== -1) { order.unshift(end + 1); var p = from[st][end]; st ^= 1 << end; end = p; }
-    return [0].concat(order);
-  }
-  function twoOpt(order, d) {
-    var n = order.length, better = true;
-    while (better) {
-      better = false;
-      for (var i = 1; i < n - 1; i++) for (var j = i + 1; j < n; j++) {
-        var a = order[i - 1], b = order[i], c = order[j], e = j + 1 < n ? order[j + 1] : -1;
-        var delta = d[a][c] - d[a][b] + (e < 0 ? 0 : d[b][e] - d[c][e]);
-        if (delta < -0.01) { order = order.slice(0, i).concat(order.slice(i, j + 1).reverse(), order.slice(j + 1)); better = true; }
-      }
-    }
-    return order;
-  }
-  function shortest() {
-    var n = plan.length, d = plan.map(function (a) { return plan.map(function (b) { return cost(a, b); }); });
-    var now = plan.map(function (p, i) { return i; }), best;
-    if (n - 1 <= 12) best = exact(n, d);
-    else {
-      var near = [0], left = now.slice(1);
-      while (left.length) {
-        var last = near[near.length - 1], k = 0;
-        for (var i = 1; i < left.length; i++) if (d[last][left[i]] < d[last][left[k]]) k = i;
-        near.push(left.splice(k, 1)[0]);
-      }
-      var x = twoOpt(near, d), y = twoOpt(now, d);
-      best = pathCost(x, d) < pathCost(y, d) ? x : y;
-    }
-    // 지금 순서보다 1m 넘게 짧아질 때만 바꾼다
-    return pathCost(best, d) < pathCost(now, d) - 1 ? best.map(function (i) { return plan[i]; }) : null;
+    return order.some(function (p, i) { return p !== plan[i]; }) ? order : null;
   }
 
   listEl.addEventListener('change', function (e) {
@@ -439,8 +394,8 @@ permalink: /planner/
     $('pl-undo-btn').focus();
   });
   $('pl-sort').addEventListener('click', function () {
-    var next = shortest();
-    if (!next) { $('pl-toast').textContent = FimT('plan_sort_same', '이미 가장 짧은 순서입니다.'); return; }
+    var next = nearest();
+    if (!next) { $('pl-toast').textContent = FimT('plan_sort_same', '이미 가까운 순서입니다.'); return; }
     var prev = plan;
     plan = next; changed(prev, FimT('plan_sorted', '가까운 순서로 정리했습니다.'));
   });
@@ -451,7 +406,7 @@ permalink: /planner/
     $(was ? 'pl-clear' : 'pl-sort').focus();
   });
   $('pl-share').addEventListener('click', function () {
-    var url = location.origin + location.pathname + '?c=' + plan.map(function (p) { return p.id; }).join(',');
+    var url = location.origin + '{{ site.baseurl }}' + (FimLang === 'ko' ? '' : '/' + FimLang) + '/planner/?c=' + plan.map(function (p) { return p.id; }).join(',');
     navigator.clipboard.writeText(url).then(function () {
       $('pl-toast').textContent = FimT('plan_copied', '복사했습니다.');
     }, function () { window.prompt(FimT('plan_copy_manual', '아래 주소를 복사하세요.'), url); });

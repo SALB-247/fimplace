@@ -169,6 +169,8 @@ module TourScheduleGenerator
             'flag'       => flag,
             'city'       => city,
             'venue'      => venue,
+            'venue_en'   => venue_note && venue_note.data['name_en'],
+            'venue_ja'   => venue_note && venue_note.data['name_ja'],
             'venue_url'  => (place && place['url']) || venue_url,
             'lat'        => place && place['lat'],
             'lng'        => place && place['lng'],

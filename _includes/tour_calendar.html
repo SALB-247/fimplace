@@ -95,7 +95,7 @@
   if (live.length) {
     var s = byDate[live[0]];
     badge = '<span class="tc-badge" style="background:#c9184a;color:#fff;">' + FimT('cal_today', '🔴 오늘 공연') + '</span>';
-    sub = (s.flag||'') + ' ' + FimTag(s.city||'') + (s.venue ? ' · ' + s.venue : '') +
+    sub = (s.flag||'') + ' ' + FimTag(s.city||'') + (s.venue ? ' · ' + FimVenue(s) : '') +
           (' · ' + FimT('cal_local_date', '현지 날짜'));
     extra = timeLine(s, live[0]);
   } else if (next) {
@@ -103,7 +103,7 @@
     var dd = FT.dateState(next, n.time_zone, NOW).days;
     badge = '<span class="tc-badge" style="background:#1a56c4;color:#fff;">' + (FimLang !== 'ko' ? FimFmt(FimT('cal_next_dday', ''), [dd])
                                        : '다음 공연 D-' + dd) + '</span>';
-    sub = next + ' · ' + (n.flag||'') + ' ' + FimTag(n.city||'') + (n.venue ? ' · ' + n.venue : '');
+    sub = next + ' · ' + (n.flag||'') + ' ' + FimTag(n.city||'') + (n.venue ? ' · ' + FimVenue(n) : '');
     extra = timeLine(n, next);
   } else {
     badge = '<span class="tc-badge" style="background:#888;color:#fff;">' + FimT('cal_finished', '투어 종료') + '</span>';
@@ -180,7 +180,7 @@
       var s = byDate[ds];
       if (!s) { html += '<div class="tc-cell">' + day + '</div>'; continue; }
       var st = state(ds);
-      var label = (s.flag||'') + ' ' + FimTag(s.city||'') + (s.venue ? '\n' + s.venue : '') +
+      var label = (s.flag||'') + ' ' + FimTag(s.city||'') + (s.venue ? '\n' + FimVenue(s) : '') +
                   (s.start_time ? '\n' + FimT('cal_time_local', '현지') + ' ' + s.start_time : '') +
                   (s.cancelled ? '\n' + FimT('cal_cancelled', '(취소)') : '');
       var tag = s.venue_url ? 'a' : 'div';

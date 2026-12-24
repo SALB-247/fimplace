@@ -20,11 +20,12 @@ ui:
   theme_toggle: Toggle dark mode
 
   # ── 지도 페이지 ───────────────────────────────
-  map_title: FimPlace Map
+  map_title: Fimplace Map
   map_intro: >-
     Every LE SSERAFIM-related place on one map.
     Filter by country → region → category → subcategory → member.
   map_search_placeholder: "🔎 Find a place"
+  filters_button: Filters
   filter_reset: Reset filters
   filter_show_ended: Show ended & closed places
   filter_country_all: 🌏 All
@@ -162,7 +163,7 @@ ui:
   plan_gone: "Left out %d place(s) that have closed, ended or could not be found."
   plan_sort: 📍 Sort by distance
   plan_sorted: Sorted into the nearest order.
-  plan_sort_same: This is already the shortest order.
+  plan_sort_same: Already in nearest order.
   plan_cleared: Route cleared.
   plan_undo: Undo
   plan_drag: Drag to reorder
@@ -258,7 +259,7 @@ ui:
   note_closed_confirmed: " · confirmed %s"
 
   # ── 홈 / 소개 ──────────────────────────────
-  home_intro: FimPlace is an archive of places connected to LE SSERAFIM.
+  home_intro: Fimplace is an archive of places connected to LE SSERAFIM.
   home_contact: "Contact: fim.hlight@gmail.com"
   home_highlighted: Highlights
   home_link_map: Full map
@@ -269,7 +270,7 @@ ui:
   home_link_search_sub: by name, tag, or member
   home_link_tags: All tags
   home_link_tags_sub: index by category and member
-  home_list: FimPlace collections
+  home_list: Fimplace collections
   home_recent: Recent & upcoming
   home_loading: Loading schedule...
   home_no_events: Nothing to show.
@@ -293,29 +294,41 @@ ui:
   home_fresh: Newly added places
   home_fresh_more: "+%s more"
   top_button: Back to top
-  about_title: FimPlace
+  about_title: Fimplace
   about_intro: >-
-    FimPlace is an archive of places connected to LE SSERAFIM — places from their
+    Fimplace is an archive of places connected to LE SSERAFIM — places from their
     own content, places that showed up on social media, concert venues,
     cafes the members visited, and anything else tied to the group.
   about_contact: "Contact: fim.hlight@gmail.com"
-  about_howto: How to use this site
-  about_label_search: Search
-  about_search: >-
-    use the box at the top to search by place name, address, tag, or member.
-    Separate words with spaces and only notes matching every word are shown.
-  about_label_map: Map
-  about_map: >-
-    /map/ shows every place on one map, filtered by country → region → category
-    → subcategory → member. The layer icon at the top right switches the map style
-    (VWorld Korea / satellite / OSM).
-  about_label_tags: Tags
-  about_tags: /tags/ lists every tag and member in one place.
-  about_label_plan: Route planner
-  about_plan: >-
-    on /planner/ you can collect the places you want to visit and reorder them.
-    Stops in Korea open in Kakao Map or Naver Map, everywhere else in Google Maps
-    directions, and you can share your route as a link.
+  about_howto: 'How to use this site'
+  guide_title: 'New here?'
+  guide_text: 'Here is a quick guide, from finding places to planning a route.'
+  guide_open: 'See the guide'
+  guide_close: 'No thanks'
+  guide_find: 'Find a place'
+  guide_find_map: 'On the map, filter by country, region, type, member or period. Tap the location button to see what is around you.'
+  guide_find_search: 'In search, combine words like “yunjin LA cafe”. Common abbreviations work too.'
+  guide_find_ended: 'Places that have closed or ended are hidden on the map. Turn on “Show ended & closed places” to see them.'
+  guide_open_map: 'Open the map'
+  guide_open_search: 'Search'
+  guide_place: 'Check the details'
+  guide_place_photo: 'On a place page, tap a photo to see it full size.'
+  guide_place_addr: 'Tap “Copy address”, or use the map links to open it in a map app.'
+  guide_place_near: '“Nearby places” lists other spots, closest first.'
+  guide_route: 'Plan a route'
+  guide_route_add: 'Tap “Add to my route” on the map or on a place page.'
+  guide_route_sort: 'On the route page, drag to reorder or tap “Sort by distance”.'
+  guide_route_go: 'Directions open in Kakao Map or Naver Map in Korea, and Google Maps elsewhere. You can also share your route as a link.'
+  guide_open_plan: 'Start a route'
+  guide_browse: 'Browse collections'
+  guide_browse_member: 'Use the member buttons on the home page, or the tags page, to browse by member or type.'
+  guide_browse_hubs: 'The “Collections” menu at the top has filming locations, stages and tour schedules.'
+  guide_browse_fresh: 'New entries appear under “Newly added places” at the bottom of the home page.'
+  guide_open_tags: 'See all tags'
+  guide_tips: 'Good to know'
+  guide_tips_lang: 'Switch between Korean, English and Japanese with the 🌐 button at the top.'
+  guide_tips_home: 'Choose “Add to Home Screen” in your phone browser menu to open the site like an app.'
+  guide_tips_report: 'Found a closed place or a mistake? Use “Report closure or wrong info” on the place page.'
   about_credit_flags: 'Flag images:'
 
 # ── 태그 카테고리(섹션) 이름 ───────────────────────
@@ -644,6 +657,7 @@ titles:
   "Fimplace | 르세라핌 장소 아카이브": "Fimplace | LE SSERAFIM place archive"
   지도: Map
   방문 계획: Trip planner
+  코스 짜기: Plan a route
   태그: Tags
   검색: Search
   소개: About

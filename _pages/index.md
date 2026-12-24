@@ -7,7 +7,7 @@ id: home
 permalink: /
 ---
 
-# FimPlace 
+# Fimplace 
 
 🐯🌸🐍🦢🐥
 
@@ -125,7 +125,7 @@ window.FimJson = function (name) {
 </section>
 
 <section id="home-collections">
-<strong data-i18n="home_list">FimPlace 컬렉션</strong>
+<strong data-i18n="home_list">Fimplace 컬렉션</strong>
 <div class="fim-hubs">
 {%- for item in site.data.hub_menu -%}
   {%- if item.home == 'collection' -%}
@@ -535,7 +535,7 @@ window.FimJson = function (name) {
       if (it.kind === 'show') {
         var sh = it.sh;
         var tour = (/'([^']+)'/.exec(sh.tour || '') || [])[1] || sh.tour || '';
-        head = link(it.url, tagLabel(sh.city) + ' — ' + sh.venue);   // 국기 이모지는 윈도우에서 'US' 글자로 보여 뺐다
+        head = link(it.url, tagLabel(sh.city) + ' — ' + nameOf({ title: sh.venue, name_en: sh.venue_en, name_ja: sh.venue_ja }));   // 국기 이모지는 윈도우에서 'US' 글자로 보여 뺐다
         chips = chip(T('home_chip_show', '공연'), '🎤') + (tour ? chip(tour) : '');
         if (sh.start_time) rest = sub(esc(LANG !== 'ko' ? window.FimFmt(window.FimT('home_local_time', ''), [sh.start_time]) : '현지 ' + sh.start_time));
       } else if (it.kind === 'group') {

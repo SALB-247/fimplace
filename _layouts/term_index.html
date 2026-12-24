@@ -34,7 +34,7 @@ layout: default
       {% assign pl = site.data.term_places[note.url] %}
       {% assign day = page.days[note.url] %}
       <li data-c="{{ pl.country }}" data-cl="{{ pl.country_label }}" data-r="{{ pl.region }}">
-        <a class="internal-link" href="{{ site.baseurl }}{{ note.url }}">{{ note.title }}</a>
+        <a class="internal-link i18n-place" href="{{ site.baseurl }}{{ note.url }}"{% if note.name_en %} data-name-en="{{ note.name_en | escape }}"{% endif %}{% if note.name_ja %} data-name-ja="{{ note.name_ja | escape }}"{% endif %}>{{ note.title }}</a>
         {% if note.tags %}
           {% for t in note.tags %}
             <a class="tag-chip i18n-tagchip" data-tag="{{ t }}" href="{{ site.baseurl }}/tag/{{ t | url_encode }}/">#{{ t }}</a>
@@ -68,6 +68,9 @@ layout: default
   document.querySelectorAll('.i18n-tagchip').forEach(function (el) {
     el.textContent = '#' + FimTag(el.getAttribute('data-tag'));
   });
+  document.querySelectorAll('.i18n-place').forEach(function (a) {
+    a.textContent = FimPlaceName({ title: a.textContent, name_en: a.getAttribute('data-name-en'), name_ja: a.getAttribute('data-name-ja') });
+  });
   document.querySelectorAll('.i18n-day').forEach(function (el) {
     var d = FimDate(el.getAttribute('data-d'));
     if (d) el.textContent = d;
@@ -85,8 +88,9 @@ layout: default
   var countEl = document.querySelector('.i18n-count'), countAll = countEl.textContent;
   var rows = [].map.call(document.querySelectorAll('#term-list > li'), function (li) {
     var tags = [].map.call(li.querySelectorAll('[data-tag]'), function (a) { return a.getAttribute('data-tag'); });
+    var a = li.querySelector('a');
     return { li: li, c: li.getAttribute('data-c'), cl: li.getAttribute('data-cl'), r: li.getAttribute('data-r'), tags: tags,
-             text: FimAlias.text([li.querySelector('a').textContent, li.getAttribute('data-cl'), li.getAttribute('data-r')].concat(tags, tags.map(FimTag))) };
+             text: FimAlias.text([a.textContent, a.getAttribute('data-name-en'), a.getAttribute('data-name-ja'), li.getAttribute('data-cl'), li.getAttribute('data-r')].concat(tags, tags.map(FimTag))) };
   });
 
   FimArea.fillArea(areaEl, rows);

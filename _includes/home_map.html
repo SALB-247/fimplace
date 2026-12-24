@@ -49,7 +49,7 @@
         if (p.lat == null || p.lng == null) return;
         L.circleMarker([p.lat, wrapLng(p.lng)], {
           radius: 3, weight: 1, color: '#c9184a', fillColor: '#f0728f', fillOpacity: 0.55
-        }).addTo(map).bindPopup('<a class="internal-link" href="{{ site.baseurl }}' + p.url + '">' + (p.title || '') + '</a>');
+        }).addTo(map).bindPopup('<a class="internal-link" href="{{ site.baseurl }}' + p.url + '">' + FimPlaceName(p) + '</a>');
       });
     })
     .catch(function () {});
@@ -98,7 +98,7 @@
       var m = L.marker(ll, { icon: L.divIcon({ className: '', html: html, iconSize: [80,44], iconAnchor: [40,22] }), zIndexOffset: 1000 })
         .addTo(map)
         .bindPopup('<strong>' + head + '</strong><br>' + (pick.flag||'') + ' ' + FimTag(pick.city||'') +
-          (pick.venue_url ? '<br><a class="internal-link" href="{{ site.baseurl }}' + pick.venue_url + '">' + pick.venue + '</a>' : '') +
+          (pick.venue_url ? '<br><a class="internal-link" href="{{ site.baseurl }}' + pick.venue_url + '">' + FimVenue(pick) + '</a>' : '') +
           '<br><span style="font-size:0.85em;color:#888;">📅 ' + pick.date_raw + (FimLang !== 'ko' ? ' (local)' : ' (현지)') + '</span>' +
           (function () {   // 확정 시각이 있으면 현지·내 시간 이중 표시
             if (!pick.start_time || !window.FimTime) return '';

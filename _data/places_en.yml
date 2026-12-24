@@ -5,7 +5,7 @@
   category_en: Bar
   cid: '16762645515661265632'
   fetched: '2026-09-21'
-  name_en: 1979 LP LIVE PUB 2호점
+  name_en: 1979 LP LIVE PUB Branch 2
 AMI PARIS POP-UP STORE AND LE CAFÉ AMI:
   address_en: 4 Chome-26-18 Jingumae, Shibuya, Tokyo 150-0001, Japan
   category_en: Women's clothing store
@@ -275,7 +275,7 @@ GS25 압구정376점:
   category_en: Convenience store
   cid: '9924906686414915929'
   fetched: '2026-09-21'
-  name_en: GS25 압구정376점
+  name_en: GS25 Apgujeong 376
 Ginan:
   address_en: 5-8 Nanbasennichimae, Chuo Ward, Osaka, 542-0075, Japan
   category_en: Kushiage and kushikatsu restaurant
@@ -946,18 +946,18 @@ Takoyaki Dotonbori Kukuru:
   cid: '11387424187282779132'
   fetched: '2026-09-21'
   name_en: Dotonbori Kukuru
-Tart Club 蛋塔俱樂部:
-  address_en: No. 13號, Lane 53, Section 2, Chengde Rd, Guangneng Village, Datong District, Taipei City, Taiwan 103
-  category_en: Dessert shop
-  cid: '11413126950885051904'
-  fetched: '2026-09-21'
-  name_en: Tart Club 蛋塔俱樂部
 Target Times Square 42nd Street:
   address_en: 237 W 42nd St, New York, NY 10036, United States
   category_en: Department store
   cid: '13264081222488175898'
   fetched: '2026-12-20'
   name_en: Target
+Tart Club 蛋塔俱樂部:
+  address_en: No. 13號, Lane 53, Section 2, Chengde Rd, Guangneng Village, Datong District, Taipei City, Taiwan 103
+  category_en: Dessert shop
+  cid: '11413126950885051904'
+  fetched: '2026-09-21'
+  name_en: Tart Club 蛋塔俱樂部
 Tea Fun 茶醺:
   address_en: Licensed Space No. 4, Art Park, 18 Museum Drive, West Kowloon, Yau Ma Tei, Kowloon, Hong Kong
   category_en: Fast food restaurant
@@ -1384,22 +1384,23 @@ van Wonderen Stroopwafels:
 경기미래교육 파주캠퍼스 (파주영어마을):
   cid: '4901796911002808092'
   fetched: '2026-09-22'
-  name_en: 파주영어마을
+  name_en: Gyeonggi Mirae Education Paju Campus (Paju English Village)
 경주십원빵 영종을왕리점:
   address_en: 6 Eurwang-ro, Jung-gu, Incheon
   cid: '18204607319848902653'
   fetched: '2026-09-22'
+  name_en: Gyeongju Sipwonppang Yeongjong Eurwangni
 고귀한 식탁 강남점:
   address_en: 124 Teheran-ro, Gangnam District, Seoul
   cid: '497515725501213023'
   fetched: '2026-09-22'
-  name_en: 고귀한 식탁
+  name_en: Gogwihan Siktak Gangnam
 고릴라캠핑 가평점:
   address_en: Gyeonggi-do, Gapyeong-gun, Gyeongchun-ro, 89-1 KR
   category_en: Camping store
   cid: '8863253161290464650'
   fetched: '2026-09-22'
-  name_en: 고릴라캠핑 가평점
+  name_en: Gorilla Camping Gapyeong
 고베 월드기념홀:
   manual: true
   name_en: Kobe World Memorial Hall
@@ -1414,7 +1415,7 @@ van Wonderen Stroopwafels:
   category_en: Store
   cid: '9954766773437595362'
   fetched: '2026-09-22'
-  name_en: 고양이가 있는 액자가게
+  name_en: Cat Frame Shop (Goyangi-ga Inneun Aekja Gage)
 고우 이태원본점:
   address_en: 45 Itaewon-ro 27ga-gil, Yongsan District, Seoul
   category_en: Izakaya restaurant
@@ -1455,7 +1456,7 @@ van Wonderen Stroopwafels:
   category_en: Restaurant
   cid: '7215705273637359382'
   fetched: '2026-09-22'
-  name_en: 광안리 신라횟집
+  name_en: Gwangalli Silla Hoetjip
 교보문고 강남점:
   address_en: 465 Gangnam-daero, Seocho District, Seoul (Kyobo Tower B1-B2)
   category_en: Book store
@@ -1469,12 +1470,13 @@ van Wonderen Stroopwafels:
   address_en: 75 Poeun-ro, Mapo-gu, Seoul
   cid: '7538309285911928603'
   fetched: '2026-09-22'
+  name_en: Gumigadang
 구위 브런치바:
   address_en: 6 Hyochangwon-ro 64-gil, Yongsan District, Seoul
   category_en: Brunch restaurant
   cid: '9622682182429343159'
   fetched: '2026-09-22'
-  name_en: 구위 브런치바
+  name_en: Gooey Brunch Bar
 국립 요요기 경기장 제1체육관:
   manual: true
   name_en: Yoyogi National Gymnasium
@@ -1519,7 +1521,9 @@ van Wonderen Stroopwafels:
   category_en: Restaurant
   cid: '7175920330043865557'
   fetched: '2026-09-22'
-  name_en: 궁평항민성호
+  name_en: Gungpyeong Port
+귀덕리 해변:
+  name_en: Gwideok-ri Beach
 규카츠 쿄토 카츠규 시부야 도겐자카점:
   address_en: Japan, 〒150-0043 Tokyo, Shibuya, Dogenzaka, 1 Chome−19−14 センチュリー渋谷 Ｂ１Ｆ
   category_en: ''
@@ -1536,7 +1540,7 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '11803310058305082813'
   fetched: '2026-09-22'
-  name_en: 그릭커 성수 Greeker seongsu
+  name_en: Greeker Seongsu
 그린델발트:
   address_en: Dorfstrasse, 3818 Grindelwald, Switzerland
   cid: '13810952427896516453'
@@ -1560,7 +1564,7 @@ van Wonderen Stroopwafels:
   category_en: Coffee shop
   cid: '14489705354820687314'
   fetched: '2026-09-22'
-  name_en: 카페 금은방
+  name_en: Geumeunbang
 김녕요트투어:
   address_en: 229-16 Gujwahaean-ro, Gujwa-eup, Jeju-si, Jeju-do
   category_en: Tourist attraction
@@ -1578,13 +1582,13 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '13643905721798554366'
   fetched: '2026-09-22'
-  name_en: 나무아래오후
+  name_en: Namu Arae Ohu N
 나무향기 한증막:
   address_en: Gangwon-do, Chuncheon-si, Samcheon-dong, 37-1 KR
   category_en: Thermal baths
   cid: '4742792669860774499'
   fetched: '2026-09-22'
-  name_en: 나무향기한증막
+  name_en: Namu Hyanggi Hanjeungmak (Korean sauna)
 나아하:
   address_en: 254 Imchobamangol-ro, Sang-myeon, Gapyeong-gun, Gyeonggi-do
   category_en: Villa
@@ -1620,7 +1624,7 @@ van Wonderen Stroopwafels:
   category_en: Beach
   cid: '11299162800602538847'
   fetched: '2026-11-01'
-  name_en: 남항진해변
+  name_en: Namhangjin Beach
 낫베드커피 한남:
   address_en: 744-19 Hannam-dong, Yongsan District, Seoul
   category_en: Coffee shop
@@ -1644,17 +1648,18 @@ van Wonderen Stroopwafels:
   category_en: Theme park
   cid: '8276061706351689904'
   fetched: '2026-09-22'
-  name_en: 네이처스케이프 플러스
+  name_en: Naturescape Plus
 넥스트짐 처인구청점:
   address_en: 86 Geumnyeong-ro, Cheoin-gu, Yongin-si, Gyeonggi-do
   cid: '9721479656871826336'
   fetched: '2026-09-22'
+  name_en: Next Gym Cheoin-gu Office
 녹양 향촌점:
   address_en: 46-11 Jung-gu, Daegu
   category_en: Restaurant
   cid: '6653850668619738538'
   fetched: '2026-09-22'
-  name_en: 녹양 향촌점
+  name_en: Nogyang Hyangchon
 닛폰가이시홀:
   manual: true
   name_en: Nippon Gaishi Hall
@@ -1674,7 +1679,7 @@ van Wonderen Stroopwafels:
   address_en: Seoul, Yongsan District, Munbae-dong, 1F 3-3, Iaan Yongsan Premier
   cid: '3284048646486580673'
   fetched: '2026-09-22'
-  name_en: 달쥬과일상점용산7호점
+  name_en: Dalju Fruit Shop
 닭한마리감자탕 신사본점:
   address_en: 14 Gangnam-daero 152-gil, Gangnam District, Seoul
   category_en: Chicken restaurant
@@ -1686,24 +1691,24 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '11351611959860393247'
   fetched: '2026-09-22'
-  name_en: 담설카페
+  name_en: Damseol
 담양국수거리:
   address_en: Gaeksa-ri, Damyang-eup, Damyang-gun, Jeollanam-do
   category_en: Tourist attraction
   cid: '11820664696914794924'
   fetched: '2026-09-22'
-  name_en: 담양국수거리
+  name_en: Damyang Noodle Street
 대길한정식:
   category_en: Korean restaurant
   cid: '4275185381921963482'
   fetched: '2026-09-22'
-  name_en: 대길한정식
+  name_en: Daegil Hanjeongsik
 댄스댄스댄스 한남점:
   address_en: 67 Dokseodang-ro, Yongsan District, Seoul
   category_en: Sandwich shop
   cid: '6656294448546263240'
   fetched: '2026-09-22'
-  name_en: 댄스댄스댄스
+  name_en: Dance Dance Dance Hannam
 댈러스 동물원:
   address_en: 650 S R.L. Thornton Fwy, Dallas, TX 75203, United States
   category_en: Zoo
@@ -1745,13 +1750,13 @@ van Wonderen Stroopwafels:
   category_en: Restaurant
   cid: '9646485948057314498'
   fetched: '2026-09-22'
-  name_en: 더맛있는족발보쌈 원효로점
+  name_en: Deo Masinneun Jokbal Bossam Wonhyoro
 더피제리아마켓 해방촌:
   address_en: 30 Sinheung-ro, yongsan-dong 2(i)-ga, Yongsan District, Seoul
   category_en: Restaurant
   cid: '5943982420146816023'
   fetched: '2026-09-22'
-  name_en: TPM 해방촌
+  name_en: The Pizzeria Market Haebangchon
 덴쉐이러우 화이닝지점:
   address_en: No. 64號, Huaining St, Liming Village, Zhongzheng District, Taipei City, Taiwan 100
   category_en: ''
@@ -1783,7 +1788,9 @@ van Wonderen Stroopwafels:
   category_en: Hiking area
   cid: '16379420843226563356'
   fetched: '2026-09-22'
-  name_en: 도덕산 출렁다리
+  name_en: Dodeoksan Suspension Bridge
+도레도레 용산아이파크몰점:
+  name_en: Doré Doré Yongsan I'Park Mall
 도쿄국립근대미술관:
   address_en: 3-1 Kitanomarukoen, Chiyoda City, Tokyo 102-0091, Japan
   category_en: ''
@@ -1824,11 +1831,12 @@ van Wonderen Stroopwafels:
   category_en: Korean restaurant
   cid: '13854990751916985589'
   fetched: '2026-09-22'
-  name_en: 함덕뚝배기
+  name_en: Dongbok Ttukbaegi Hamdeok
 동진호:
   address_en: 20 Haeundaehaebyeon-ro, Haeundae-gu, Busan
   cid: '5283235620876153649'
   fetched: '2026-09-22'
+  name_en: Dongjinho (sea fishing boat)
 두건쓴형제 수영직영점:
   address_en: Busan, Suyeong-gu, Gwangan-dong, 44-48 1F
   category_en: Meat dish restaurant
@@ -1868,7 +1876,9 @@ van Wonderen Stroopwafels:
   category_en: Brunch restaurant
   cid: '7084622717376078957'
   fetched: '2026-09-22'
-  name_en: 라뜰리에 한남
+  name_en: L'atelier Hannam
+라라의 안목:
+  name_en: Lara's Anmok
 라이엇PC방:
   address_en: 33 Jong-ro, Cheongjin-dong, Jongno District, Seoul
   category_en: Internet cafe
@@ -1903,7 +1913,7 @@ van Wonderen Stroopwafels:
   address_en: Gyeonggi-do, Goyang-si, Ilsandong-gu, Siksa-dong, 288-45
   cid: '9316920049795420659'
   fetched: '2026-09-22'
-  name_en: 레전드무역
+  name_en: Legend Trading
 레푸블리카 광장:
   address_en: Piazza della Repùbblica, 50123 Firenze FI, Italy
   category_en: Tourist attraction
@@ -1933,7 +1943,7 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '11905197249402400780'
   fetched: '2026-09-22'
-  name_en: 롱브르378
+  name_en: L'ombre 378
 롱브르378_250730-250802:
   address_en: 11-54 Hangang-daero 10-gil, Yongsan District, Seoul
   category_en: Cafe
@@ -1951,7 +1961,7 @@ van Wonderen Stroopwafels:
   category_en: Internet cafe
   cid: '10763452187272467832'
   fetched: '2026-09-22'
-  name_en: 루나틱하이PC방 노량진3호점
+  name_en: Lunatic Hi PC Bang Noryangjin Branch 3
 루이비통 메종 서울:
   address_en: 454 Apgujeong-ro, Gangnam District, Seoul
   category_en: Leather goods store
@@ -2019,7 +2029,7 @@ van Wonderen Stroopwafels:
   category_en: Korean restaurant
   cid: '8282348451855447245'
   fetched: '2026-09-22'
-  name_en: 만미정
+  name_en: Manmijeong
 망원시장:
   address_en: 27 Poeun-ro 6-gil, Mapo-gu, Seoul
   category_en: Traditional market
@@ -2054,6 +2064,8 @@ van Wonderen Stroopwafels:
   cid: '16114120031656484864'
   fetched: '2026-09-22'
   name_en: Meiji Jingu Gaien Ginkgo Avenue
+메종 시라칸스:
+  name_en: Maison Cœlacanthe par Kazunori Ikeda
 명지전문대학교:
   address_en: 134 Gajwa-ro, Seodaemun-gu, Seoul
   category_en: College
@@ -2064,7 +2076,7 @@ van Wonderen Stroopwafels:
   address_en: 242 Donggyo-ro, Mapo-gu, Seoul
   cid: '13228590575048501510'
   fetched: '2026-09-22'
-  name_en: 모노맨션 연남2호점
+  name_en: Mono Mansion Yeonnam Branch 2
 모리 아츠 센터 갤러리 (키스 해링展):
   address_en: Roppongi Hills Mori Tower, 6 Chome-10-1 Roppongi, Minato City, Tokyo 106-0032, Japan
   category_en: ''
@@ -2105,18 +2117,18 @@ van Wonderen Stroopwafels:
   cid: '310923706661295745'
   fetched: '2026-09-22'
   name_en: Oil Tank Culture Park
+미라벨 오에프알:
+  address_en: 11-14 Jahamun-ro 12-gil, Cheongunhyoja-dong, Jongno District, Seoul
+  category_en: Gift shop
+  cid: '12713257581989035886'
+  fetched: '2026-09-22'
+  name_en: Mirabelle x Ofr. Seoul
 미미옥 신용산점:
   address_en: 27 Hangang-daero 15-gil, Yongsan District, Seoul
   category_en: Shabu-shabu restaurant
   cid: '15074611694198259347'
   fetched: '2026-12-07'
   name_en: Mimiok
-미라벨 오에프알:
-  address_en: 11-14 Jahamun-ro 12-gil, Cheongunhyoja-dong, Jongno District, Seoul
-  category_en: Gift shop
-  cid: '12713257581989035886'
-  fetched: '2026-09-22'
-  name_en: 미라벨 - mirabelle seoul
 밀라노 대성당:
   address_en: P.za del Duomo, 20122 Milano MI, Italy
   category_en: Catholic church
@@ -2129,6 +2141,8 @@ van Wonderen Stroopwafels:
   cid: '1896660019616694700'
   fetched: '2026-09-22'
   name_en: Banul Story
+바다로 가는 그림골목:
+  name_en: Painted Alley to the Sea (Bada-ro Ganeun Geurim Golmok)
 바다정원:
   address_en: 23 Beorikkae-gil, Toseong-myeon, Goseong-gun, Gangwon-do
   category_en: Cafe
@@ -2139,13 +2153,13 @@ van Wonderen Stroopwafels:
   address_en: Seoul, Mapo-gu, Sangsu-dong, 4F 86-22
   cid: '16064989949225500840'
   fetched: '2026-09-22'
-  name_en: 바인더스튜디오
+  name_en: Binder Studio
 바쿠스스튜디오:
   address_en: Gyeonggi-do, Paju-si, Tanhyeon-myeon, Chukhyeon-ri, 320-27 KR
   category_en: Photography studio
   cid: '8913708495476567374'
   fetched: '2026-09-22'
-  name_en: 바쿠스스튜디오
+  name_en: Bacchus Studio
 바티칸 미술관:
   category_en: Musei Vaticani
   cid: '14979232533955483318'
@@ -2171,19 +2185,21 @@ van Wonderen Stroopwafels:
   category_en: Korean restaurant
   cid: '322968018047313399'
   fetched: '2026-09-22'
-  name_en: 방이옥 한남점
+  name_en: Bangiok
 배니새우강정오징어순대:
   address_en: 5-1 Geumseong-ro 13beon-gil, Gangneung-si, Gangwon-do
   category_en: Seafood restaurant
   cid: '15151486471217056344'
   fetched: '2026-11-01'
-  name_en: 배니새우강정오징어순대
+  name_en: Baeni Saeu-gangjeong Ojingeo-sundae
+배드버니쿠키:
+  name_en: Bad Bunny Cookie
 벌툰 파리지앵 강남본점:
   address_en: 1307-18 Seocho-dong, Seocho District, Seoul
   category_en: Comic cafe
   cid: '14162779829090648908'
   fetched: '2026-09-22'
-  name_en: 벌툰 파리지앵 강남본점
+  name_en: Beoltoon Parisien Gangnam
 베를린 동물원:
   address_en: Hardenbergpl. 8, 10787 Berlin, Germany
   category_en: Zoo
@@ -2201,7 +2217,7 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '9260638520285515964'
   fetched: '2026-09-22'
-  name_en: 베통 청담
+  name_en: Beton Cheongdam
 벨루스:
   address_en: 20 Itaewon-ro 54-gil, Yongsan District, Seoul
   category_en: Cafe
@@ -2276,10 +2292,17 @@ van Wonderen Stroopwafels:
   cid: '9729190605547428768'
   fetched: '2026-09-22'
   name_en: 부엉이일기장
+북창동 순두부 윌셔점:
+  address_en: 3575 Wilshire Blvd, Los Angeles, CA 90010, United States
+  category_en: Korean restaurant
+  cid: '16725801337060668058'
+  fetched: '2026-12-24'
+  name_en: BCD Tofu House
 브라더스마운틴:
   address_en: 31 Simgok-ro 37beon-gil, Sujeong-gu, Seongnam-si, Gyeonggi-do
   cid: '13503744800176013267'
   fetched: '2026-09-22'
+  name_en: Brothers Mountain Studio
 브라이언트 파크 윈터 빌리지:
   address_en: 42nd Street and, 6th Ave, New York, NY 10018, United States
   category_en: Park
@@ -2302,7 +2325,7 @@ van Wonderen Stroopwafels:
   category_en: Florist
   cid: '1664157455974201860'
   fetched: '2026-09-22'
-  name_en: 블리스풀라워 Blissfulower
+  name_en: Bliss Flower
 블리자드 엔터테인먼트 본사:
   address_en: 16215 Alton Pkwy, Irvine, CA 92618, United States
   category_en: Software company
@@ -2313,7 +2336,7 @@ van Wonderen Stroopwafels:
   address_en: 1-58 yongsan-dong 2(i)-ga, Yongsan District, Seoul
   cid: '11534681307566474047'
   fetched: '2026-09-22'
-  name_en: 비바쌀롱 3호점
+  name_en: Viva Salon Sinheung Market Branch 2
 비토리오 에마누엘레 2세 갤러리아:
   address_en: 20123 Milan, Metropolitan City of Milan, Italy
   category_en: Shopping mall
@@ -2343,7 +2366,7 @@ van Wonderen Stroopwafels:
   category_en: Pie shop
   cid: '14410255310841461532'
   fetched: '2026-09-22'
-  name_en: BPM 비피엠 파이엔타르트
+  name_en: BPM Pie & Tart
 비학산칼국수 해운대본점:
   address_en: 329-4 Haeundaehaebyeon-ro, Jung-dong, Haeundae-gu, Busan
   category_en: Korean restaurant
@@ -2414,6 +2437,7 @@ van Wonderen Stroopwafels:
   address_en: 65 Huam-ro, Yongsan District, Seoul
   cid: '16658542898127684412'
   fetched: '2026-09-22'
+  name_en: Sangsang Ori Yongsan
 샌타모니카 비치:
   category_en: Beach
   cid: '992686118561504011'
@@ -2430,7 +2454,7 @@ van Wonderen Stroopwafels:
   category_en: Farmstay
   cid: '17658464206490922769'
   fetched: '2026-09-22'
-  name_en: 생생딸기농장
+  name_en: Saengsaeng Strawberry Farm
 샤부겐:
   address_en: Japan, 〒107-0052 Tokyo, Minato City, Akasaka, 3 Chome−8−1 赤坂アルトビル ５F
   category_en: ''
@@ -2448,13 +2472,13 @@ van Wonderen Stroopwafels:
   category_en: Rock climbing gym
   cid: '11717326976764467115'
   fetched: '2026-09-22'
-  name_en: 서울숲클라이밍 영등포점
+  name_en: Seoul Forest Climbing Yeongdeungpo
 서울승마클럽:
   address_en: 28-29 Dongil-ro 192beon-gil, Uijeongbu-si, Gyeonggi-do
   category_en: Equestrian club
   cid: '8105309336848208500'
   fetched: '2026-09-22'
-  name_en: 서울승마클럽
+  name_en: Seoul Riding Club
 서울식물원:
   address_en: 161 Magokdong-ro, Gangseo-gu, Seoul
   category_en: Botanical garden
@@ -2475,7 +2499,7 @@ van Wonderen Stroopwafels:
   category_en: Mountain cable car
   cid: '17028087979294672051'
   fetched: '2026-09-22'
-  name_en: 제부도해상케이블카 서해랑 전곡정류장
+  name_en: Seohaerang Jebudo Marine Cable Car
 석암생소금구이 용산점:
   address_en: Seoul, Yongsan District, Hangang-daero, 49 1F
   category_en: Barbecue restaurant
@@ -2487,11 +2511,12 @@ van Wonderen Stroopwafels:
   category_en: Laser tag center
   cid: '8187532046316989735'
   fetched: '2026-09-22'
-  name_en: 선진서바이벌게임장
+  name_en: Sunjin Survival
 설봄:
   address_en: 17 Seonyuseo-ro, Yeongdeungpo District, Seoul
   cid: '6861087134209557525'
   fetched: '2026-09-22'
+  name_en: Seolbom
 성 베드로 대성전:
   address_en: Piazza San Pietro, 00120 Città del Vaticano, Vatican City
   category_en: Basilica di San Pietro
@@ -2529,7 +2554,7 @@ van Wonderen Stroopwafels:
   category_en: Restaurant
   cid: '10181887119106624766'
   fetched: '2026-09-22'
-  name_en: 세연콩국
+  name_en: Seyeon Kongguk
 세키스이하임 슈퍼아레나:
   manual: true
   name_en: Sekisui Heim Super Arena
@@ -2550,31 +2575,31 @@ van Wonderen Stroopwafels:
   category_en: Offal barbecue restaurant
   cid: '10471383920646263001'
   fetched: '2026-09-22'
-  name_en: 소인수서울 본점
+  name_en: Soinsu Seoul Seongsu
 손문 갈매기 2호점:
   address_en: 213-12 Saechang-ro, Yongsan District, Seoul
   category_en: Korean barbecue restaurant
   cid: '4182259304151494742'
   fetched: '2026-09-22'
-  name_en: 손문갈매기살 용산점
+  name_en: Sonmun Galmaegi Branch 2
 수미마을딸기송어축제:
   address_en: 55-2 Gopdani-gil, Danwol-myeon, Yangpyeong-gun, Gyeonggi-do
   category_en: Farmers cooperative
   cid: '14603543258137496232'
   fetched: '2026-09-22'
-  name_en: 영농조합법인 수미마을
+  name_en: Sumi Village Strawberry & Trout Festival
 수복찜갈비:
   address_en: 15 Dongdeok-ro 38-gil, Jung-gu, Daegu
   category_en: Korean restaurant
   cid: '14424588246994213800'
   fetched: '2026-09-22'
-  name_en: 수복찜갈비
+  name_en: Subok Jjimgalbi
 수상한발효실 수국:
   address_en: Seoul, Gwangjin District, Achasan-ro 38-gil, 17 1F
   category_en: Cooking class
   cid: '6761845310104730444'
   fetched: '2026-09-22'
-  name_en: 수상한발효실 수국SUGUK
+  name_en: Susanghan Balhyosil Suguk (brewing studio)
 숲속한방랜드:
   address_en: 75-7 Bongwonsa-gil, Seodaemun-gu, Seoul
   category_en: Korean dry sauna
@@ -2586,13 +2611,13 @@ van Wonderen Stroopwafels:
   category_en: Campground
   cid: '5580301121777668924'
   fetched: '2026-09-22'
-  name_en: 숲이야캠핑장
+  name_en: Supiya Campground
 슈필라움 글램핑 & 카페:
   address_en: 468-11 Haean-gil, Seosin-myeon, Hwaseong-si, Gyeonggi-do
   category_en: Camping cabin
   cid: '10491207435289035002'
   fetched: '2026-09-22'
-  name_en: 슈필라움글램핑
+  name_en: Spielraum Glamping & Cafe
 스카이라인루지 부산:
   address_en: 205 Gijanghaean-ro, Gijang-gun, Busan
   category_en: Tourist attraction
@@ -2604,7 +2629,7 @@ van Wonderen Stroopwafels:
   category_en: Photography studio
   cid: '3242176804131305894'
   fetched: '2026-09-22'
-  name_en: 서울 홍대 스쿨랜드
+  name_en: School Land
 스태픽스:
   address_en: Seoul, Jongno District, Sajik-ro 9-gil, 22
   category_en: Coffee shop
@@ -2627,7 +2652,7 @@ van Wonderen Stroopwafels:
   category_en: Gift shop
   cid: '16308497673397250082'
   fetched: '2026-09-22'
-  name_en: 스튜디오블랭크
+  name_en: Studio Blank
 스튜디오콜트:
   address_en: 71 Heukseok-ro 3-gil, Dongjak District, Seoul
   category_en: Photography studio
@@ -2685,18 +2710,21 @@ van Wonderen Stroopwafels:
   address_en: 57-1 Gangbyeonbuk-ro 632beon-gil, Suseok-dong, Namyangju-si, Gyeonggi-do
   cid: '12490915196810733022'
   fetched: '2026-09-22'
-  name_en: 시티10
+  name_en: City 10 Cafe
+식물원김밥 용산점:
+  name_en: Singmulwon Gimbap Yongsan
 실비옥:
   address_en: 126 Achasan-ro, Seongdong District, Seoul
   category_en: Korean restaurant
   cid: '14790239333867736457'
   fetched: '2026-12-23'
+  name_en: Silbiok
 심양 청담본점:
   address_en: 21 Seolleung-ro 161-gil, Gangnam District, Seoul
   category_en: Mutton barbecue restaurant
   cid: '2397462161520403940'
   fetched: '2026-09-22'
-  name_en: 심양 청담본점 Shimyang BBQ
+  name_en: Shimyang BBQ Cheongdam
 싱가포르 실내경기장:
   manual: true
   name_en: Singapore Indoor Stadium
@@ -2711,7 +2739,7 @@ van Wonderen Stroopwafels:
   category_en: Restaurant
   cid: '16102150939604231750'
   fetched: '2026-09-22'
-  name_en: 쌀단호박찐빵
+  name_en: Ssal Danhobak Jjinppang (steamed pumpkin buns)
 썬더돔:
   manual: true
   name_en: Thunder Dome
@@ -2720,7 +2748,7 @@ van Wonderen Stroopwafels:
   category_en: Dessert shop
   cid: '13602230095864720251'
   fetched: '2026-09-22'
-  name_en: 쏘쏘한 베이킹
+  name_en: Ssossohan Baking
 아라시야마 치쿠린:
   address_en: Sagaogurayama Tabuchiyamacho, Ukyo Ward, Kyoto, 616-8394, Japan
   category_en: ''
@@ -2768,15 +2796,18 @@ van Wonderen Stroopwafels:
   category_en: Photography studio
   cid: '18412774387860304317'
   fetched: '2026-09-29'
+  name_en: Armitage Studio
 아스테리카 바이 더체어:
   address_en: 215 Jungbu-daero, Yangji-myeon, Cheoin-gu, Yongin-si, Gyeonggi-do
   category_en: Coffee shop
   cid: '18191896825222323108'
   fetched: '2026-09-22'
-  name_en: 아스테리카 by THE CHAIR
+  name_en: Asterika by the Chair
 아시아월드엑스포:
   manual: true
   name_en: AsiaWorld-Expo
+아우구스티너 암 겐다르멘마르크트:
+  name_en: Augustiner am Gendarmenmarkt
 아이스 오우카:
   address_en: 1 Chome-6-6 Ebisu, Shibuya, Tokyo 150-0013, Japan
   category_en: JAPANESE ICE OUCA
@@ -2812,7 +2843,7 @@ van Wonderen Stroopwafels:
   category_en: Offal barbecue restaurant
   cid: '16976014267611737714'
   fetched: '2026-09-22'
-  name_en: 안지랑곱창막장 앞산본점
+  name_en: Anjirang Gopchang Makchang Apsan
 압구정 나들목:
   address_en: Apgujeong-dong, Gangnam District, Seoul
   category_en: Park
@@ -2823,7 +2854,7 @@ van Wonderen Stroopwafels:
   address_en: 58 Sangwon-gil, Seongsu-dong 1(il)-ga, Seongdong-gu, Seoul
   cid: '4159483744970834053'
   fetched: '2026-09-22'
-  name_en: 소품샵 앙뜨
+  name_en: ANTT
 야나카긴자:
   address_en: 3 Chome-13-1 Yanaka, Taito City, Tokyo 110-0001, Japan
   category_en: ''
@@ -2841,7 +2872,7 @@ van Wonderen Stroopwafels:
   category_en: Water ski shop
   cid: '1942212924511808962'
   fetched: '2026-09-22'
-  name_en: 리멤버 수상스키
+  name_en: Yangpyeong Ppaji Remember (water park)
 어나더사이드:
   address_en: 318 Gangseo-ro, Gangseo-gu, Seoul
   category_en: Coffee shop
@@ -2853,18 +2884,18 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '3481468877423231470'
   fetched: '2026-09-22'
-  name_en: 어라운드8 AROUND 8
+  name_en: Around Eight
 언프레임 해방촌점:
   address_en: 97-1 Sinheung-ro, Yongsan District, Seoul
   category_en: Photo booth
   cid: '12328029745605381035'
   fetched: '2026-09-22'
-  name_en: 언프레임 해방촌점
+  name_en: Unframe Haebangchon
 얼짱사진샵 숙대입구점:
   address_en: 10 Cheongpa-ro 45-gil, Yongsan District, Seoul
   cid: '13997460324845631126'
   fetched: '2026-09-22'
-  name_en: 얼짱사진샵 숙대입구점
+  name_en: Eoljjang Photo Shop Sookmyung Women's Univ. Station
 에버랜드:
   address_en: 199 Everland-ro, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do
   category_en: Amusement park
@@ -2885,7 +2916,7 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '5034788153151931811'
   fetched: '2026-09-22'
-  name_en: 엠엔에이
+  name_en: MNA
 엠파이어 스테이트 빌딩:
   address_en: 20 W 34th St., New York, NY 10001, United States
   category_en: Observation deck
@@ -2909,18 +2940,18 @@ van Wonderen Stroopwafels:
   category_en: Restaurant
   cid: '845799640730373191'
   fetched: '2026-09-22'
-  name_en: 연타발 압구정점
+  name_en: Yeontabal Apgujeong
 오거트 아현점:
   address_en: 347-31 Ahyeon-dong, Mapo-gu, Seoul
   cid: '10219131284367299620'
   fetched: '2026-09-22'
-  name_en: 오거트 아현점
+  name_en: Oh,gurt Ahyeon
 오네스타키친:
   address_en: 45-15 Yeouido-dong, Yeongdeungpo District, Seoul
   category_en: Italian restaurant
   cid: '3817095749251230196'
   fetched: '2026-09-22'
-  name_en: 오네스타키친
+  name_en: Onesta Kitchen
 오디너리아카이브_260731-260802:
   address_en: Seoul, Mapo-gu, Sinchon-ro 4-gil, 5-18 1F
   cid: '5609511879822698864'
@@ -2944,6 +2975,8 @@ van Wonderen Stroopwafels:
   cid: '15019994644224418776'
   fetched: '2026-09-22'
   name_en: Musée d'Orsay
+오리지널 필링스:
+  name_en: Original Feelings
 오베이션 할리우드:
   address_en: 6801 Hollywood Blvd, Hollywood, CA 90028, United States
   category_en: Shopping mall
@@ -3048,12 +3081,12 @@ van Wonderen Stroopwafels:
   category_en: Yoga studio
   cid: '325341969162828684'
   fetched: '2026-09-22'
-  name_en: 옴니바디웍스청담
+  name_en: Omni Body Works Cheongdam
 와글아이 일산차움라이프센터점:
   category_en: Playground
   cid: '15533097234446813628'
   fetched: '2026-09-22'
-  name_en: 와글아이 일산차움라이프센터점
+  name_en: Waggle Eye Ilsan CHA-um Life Center
 와라야키 미깡:
   address_en: 2 Chome-12-20 Haruyoshi, Chuo Ward, Fukuoka, 810-0003, Japan
   category_en: ''
@@ -3065,7 +3098,7 @@ van Wonderen Stroopwafels:
   category_en: Cosmetics store
   cid: '16008243577715693867'
   fetched: '2026-09-22'
-  name_en: 가히 와이레스 북촌
+  name_en: YLESS Flagship Store
 왓어브레드 용산점:
   address_en: 19-19 Hangang-daero 15-gil, Yongsan District, Seoul
   category_en: Cafe
@@ -3090,6 +3123,8 @@ van Wonderen Stroopwafels:
   cid: '10706320581550947699'
   fetched: '2026-09-22'
   name_en: Yokohama Red Brick Warehouse
+용두암해촌:
+  name_en: Yongduam Haechon
 용산마루:
   address_en: 40-461 Hangangno-dong, Yongsan District, Seoul
   cid: '15081236772335646030'
@@ -3129,13 +3164,13 @@ van Wonderen Stroopwafels:
   address_en: 447-2 Wonan-ri, Ujeong-eup, Hwaseong-si, Gyeonggi-do
   cid: '1320534692539390002'
   fetched: '2026-09-22'
-  name_en: 원안1리 마을회관
+  name_en: Wonan 1-ri Village Hall & Singsing House
 원조북성로우동불고기:
   address_en: 21-11 Seoseong-ro 14-gil, Jung-gu, Daegu
   category_en: Korean barbecue restaurant
   cid: '2887596167889668546'
   fetched: '2026-09-22'
-  name_en: 원조북성로우동불고기
+  name_en: Wonjo Bukseongno Udon Bulgogi
 월트 디즈니 월드 리조트:
   category_en: Amusement park
   cid: '12042125262433612192'
@@ -3158,7 +3193,7 @@ van Wonderen Stroopwafels:
   category_en: Cafeteria
   cid: '14583312323472010533'
   fetched: '2026-09-22'
-  name_en: 위드키즈
+  name_en: With Kids Kids Cafe
 유니버설 스튜디오 재팬:
   address_en: 2 Chome-1-33 Sakurajima, Konohana Ward, Osaka, 554-0031, Japan
   category_en: ''
@@ -3194,6 +3229,7 @@ van Wonderen Stroopwafels:
   category_en: Restaurant
   cid: '2643628826401117659'
   fetched: '2026-12-17'
+  name_en: Eulji Jageopjang
 이시바시악기 시부야점:
   address_en: Japan, 〒150-0042 Tokyo, Shibuya, Udagawacho, 31−2 渋谷ＢＥＡＭ ２階
   category_en: ''
@@ -3204,7 +3240,7 @@ van Wonderen Stroopwafels:
   category_en: Craft store
   cid: '3601907451979390585'
   fetched: '2026-09-22'
-  name_en: 이연공방
+  name_en: Iyeon Gongbang
 이와:
   address_en: 13 Haeundaehaebyeon-ro 209beon-gil, U-dong, Haeundae-gu, Busan
   category_en: Restaurant
@@ -3224,12 +3260,15 @@ van Wonderen Stroopwafels:
   address_en: 24 Eurwang-ro, Jung-gu, Incheon
   cid: '10454614589640609739'
   fetched: '2026-09-22'
+  name_en: Incheonhoe Jogae-gui
 자우오 난바점:
   address_en: 1 Chome-1-13 Nipponbashi, Chuo Ward, Osaka, 542-0073, Japan
   category_en: Izakaya restaurant
   cid: '1560749825829787073'
   fetched: '2026-10-06'
   name_en: Zauo Fishing Restaurant Namba
+자차 카페하우스:
+  name_en: ZAZZA Kaffeehaus
 자카르타 인터내셔널 엑스포:
   manual: true
   name_en: Jakarta International Expo
@@ -3252,7 +3291,7 @@ van Wonderen Stroopwafels:
   category_en: Harbor
   cid: '7086475115363307281'
   fetched: '2026-09-22'
-  name_en: 전곡항
+  name_en: Jeongok Port
 전율미궁:
   address_en: Japan, 〒403-0017 Yamanashi, Fujiyoshida, Shinnishihara, 5 Chome−6−1 富士急ハイランド
   category_en: ''
@@ -3282,12 +3321,12 @@ van Wonderen Stroopwafels:
   category_en: Serviced accommodation
   cid: '10145652785792938420'
   fetched: '2026-09-22'
-  name_en: 젠한방단식원
+  name_en: Zen Hanbang Fasting Center
 조개대표 을왕리직영점:
   category_en: Seafood restaurant
   cid: '16365437969414651200'
   fetched: '2026-09-22'
-  name_en: 조개대표 을왕리직영점
+  name_en: Jogae Daepyo Eurwangni
 조앤더주스 더현대서울점:
   address_en: The Hyundai Seoul 1F, 108 Yeoui-daero, Yeongdeungpo District, Seoul
   category_en: Jewelry store
@@ -3316,7 +3355,7 @@ van Wonderen Stroopwafels:
   category_en: Rice cake shop
   cid: '8466981465032607850'
   fetched: '2026-09-22'
-  name_en: 종로떡집
+  name_en: Jongno Tteokjip
 죽녹원:
   address_en: 119 Jungnogwon-ro, Damyang-eup, Damyang-gun, Jeollanam-do
   category_en: Forest resort
@@ -3334,12 +3373,14 @@ van Wonderen Stroopwafels:
   cid: '979501566119498268'
   fetched: '2026-09-22'
   name_en: Jjang Arcade Yongsan iPark Mall
+찌개집 용산점:
+  name_en: Jjigaejip Yongsan
 차지 용산 아이파크몰점:
   address_en: Seoul, Yongsan District, Hangang-daero 23-gil, 55 6F
   category_en: Coffee shop
   cid: '11620398536207427132'
   fetched: '2026-09-22'
-  name_en: 차지 용산 아이파크몰점
+  name_en: CHAGEE Yongsan I'Park Mall
 차품집_250317-250319:
   address_en: 11-50 Hangang-daero 10-gil, Yongsan District, Seoul
   category_en: Cafe
@@ -3369,18 +3410,18 @@ van Wonderen Stroopwafels:
   category_en: Korean barbecue restaurant
   cid: '17970760025687854575'
   fetched: '2026-09-22'
-  name_en: 참숯꺼먹돼지
+  name_en: Chamsut Kkeomeok Dwaeji
 청량리전통시장:
   address_en: 821 Cheongnyangni-dong, Dongdaemun District, Seoul
   category_en: Market
   cid: '9711328126873122479'
   fetched: '2026-09-22'
-  name_en: 청량리전통시장
+  name_en: Cheongnyangni Traditional Market
 충남서산집:
   category_en: Crab house
   cid: '15988078093356153057'
   fetched: '2026-09-22'
-  name_en: 충남서산집
+  name_en: Chungnam Seosanjip
 츠키시마몬자 오코게 시부야:
   address_en: Japan, 〒150-0042 Tokyo, Shibuya, Udagawacho, 24−8 Gintei Bldg., 1F, 2F & 3F
   category_en: ''
@@ -3491,6 +3532,8 @@ van Wonderen Stroopwafels:
   cid: '10501978833505379552'
   fetched: '2026-09-22'
   name_en: Ktown4u Coex
+켄카쿠 용산직영점:
+  name_en: Kenkaku Yongsan
 코가류 타코야끼 본점:
   address_en: 2 Chome-18-4 Nishishinsaibashi, Chuo Ward, Osaka, 542-0086, Japan
   category_en: ''
@@ -3515,6 +3558,8 @@ van Wonderen Stroopwafels:
   cid: '18153706239170236475'
   fetched: '2026-09-22'
   name_en: Colline Brunch Cafe
+쿠시아게와 와인 Ohana 기타신치점:
+  name_en: Kushiage & Wine Ohana Kitashinchi
 쿠시카츠 다루마 도톤보리점:
   address_en: Japan, 〒542-0071 Osaka, Chuo Ward, Dotonbori, 1 Chome−6−8 道頓堀だるまビル 1F,B1
   category_en: ''
@@ -3526,7 +3571,7 @@ van Wonderen Stroopwafels:
   category_en: Cookie shop
   cid: '11087261080272701979'
   fetched: '2026-09-22'
-  name_en: 쿨키즈쿠키 용산점
+  name_en: Cool Kids Cookie Yongsan
 클럽 하리에 우메다 한신점:
   address_en: B1F Hanshin Department Store Umeda Main Store, 1-13-13 Umeda, Kita Ward, Osaka 530-8224, Japan
   category_en: Pastry shop
@@ -3562,7 +3607,7 @@ van Wonderen Stroopwafels:
   category_en: Bakery
   cid: '282288449610069525'
   fetched: '2026-09-22'
-  name_en: 타르데마1942 등촌
+  name_en: Tardemah 1942 Deungchon
 타마린드:
   address_en: 19-11 Banpo-dong, Seocho District, Seoul
   category_en: Restaurant
@@ -3650,6 +3695,7 @@ van Wonderen Stroopwafels:
   address_en: 58-42 Deoksan-ro 243beon-gil, Ilsanseo-gu, Goyang-si, Gyeonggi-do
   cid: '842389483401697936'
   fetched: '2026-09-22'
+  name_en: Tone & Mood Studio
 통나무집닭갈비 3호점:
   address_en: 663 Sinsaembat-ro, Sinbuk-eup, Chuncheon-si, Gangwon-do
   category_en: Chicken restaurant
@@ -3684,7 +3730,7 @@ van Wonderen Stroopwafels:
   category_en: General store
   cid: '6959814072649072979'
   fetched: '2026-09-22'
-  name_en: 파니에 panier
+  name_en: Panier
 파라다이스 호텔 부산:
   address_en: 296 Haeundaehaebyeon-ro, Haeundae-gu, Busan
   category_en: 5-star hotel
@@ -3759,7 +3805,9 @@ van Wonderen Stroopwafels:
   address_en: Seoul, Seongdong-gu, Seoulsup 2-gil, 17-2
   cid: '5906041173562504999'
   fetched: '2026-09-22'
-  name_en: 포토이즘박스성수점
+  name_en: Photoism Box Seongsu
+포토이즘컬러드 코엑스몰점:
+  name_en: Photoism Colored COEX Mall
 포트멧세 나고야:
   manual: true
   name_en: Port Messe Nagoya
@@ -3774,18 +3822,18 @@ van Wonderen Stroopwafels:
   cid: '13197877270868615183'
   fetched: '2026-09-22'
   google_closed: true
-  name_en: 프랑스루브르바게트
+  name_en: France Louvre Baguette
 프레드므아 논현:
   address_en: 27 Eonju-ro 133-gil, Gangnam District, Seoul
   category_en: Patisserie
   cid: '17887831779575230769'
   fetched: '2026-09-22'
-  name_en: 프레드므아
+  name_en: Près de Moi Nonhyeon
 프레퍼스다이어트푸드용산점:
   category_en: Salad shop
   cid: '3383438248085097604'
   fetched: '2026-09-22'
-  name_en: 프레퍼스 다이어트 푸드 용산점(Preppers Diet Food Yongsan)
+  name_en: Preppers Diet Food Yongsan
 프루티에 연남:
   address_en: Seoul, Mapo-gu, Seongmisan-ro 23-gil, 10 2F
   category_en: Fruit parlor
@@ -3802,7 +3850,7 @@ van Wonderen Stroopwafels:
   category_en: Korean beef restaurant
   cid: '6448629925654046562'
   fetched: '2026-09-22'
-  name_en: 플라잉카우
+  name_en: Flying Cow
 플로라운지_250317-250319:
   address_en: 26 Yanghwa-ro 18an-gil, Mapo-gu, Seoul
   category_en: Florist
@@ -3840,6 +3888,8 @@ van Wonderen Stroopwafels:
   cid: '5087410620311667698'
   fetched: '2026-09-22'
   name_en: Peter Luger Steak House
+필름로그 제주 직영점:
+  name_en: Film Log Jeju
 하남돼지집 본점:
   category_en: Pork belly barbeque restaurant
   cid: '7233143447648387830'
@@ -3849,13 +3899,13 @@ van Wonderen Stroopwafels:
   address_en: 23-36 Munjuran-ro 5-gil, Gujwa-eup, Jeju-si, Jeju-do
   cid: '10078433380151659364'
   fetched: '2026-09-22'
-  name_en: 하도세미
+  name_en: Hado Semi
 하바스MMA 주짓수&킥복싱:
   address_en: Seoul, Gangnam District, Dosan-daero 25-gil, 39 B1
   category_en: Gym
   cid: '8768587340630949418'
   fetched: '2026-09-22'
-  name_en: 하바스mma
+  name_en: Havas MMA Jiu-Jitsu & Kickboxing
 하이클래스:
   address_en: 3-495 Daebunam-dong, Danwon-gu, Ansan-si, Gyeonggi-do
   category_en: Bed & breakfast
@@ -3891,7 +3941,7 @@ van Wonderen Stroopwafels:
   category_en: Bar restaurant furniture store
   cid: '12554313314805354434'
   fetched: '2026-09-22'
-  name_en: 한정식소나무본점
+  name_en: Hanjeongsik Sonamu
 할리우드 명예의 거리:
   address_en: 6925 Hollywood Blvd, Hollywood, CA 90028, United States
   category_en: Movie theater
@@ -3930,6 +3980,8 @@ van Wonderen Stroopwafels:
 해운대해수욕장:
   manual: true
   name_en: Haeundae Beach
+해지개:
+  name_en: Haejigae
 해피벌스데이_260731-260801:
   address_en: 2 8 Donggyo-ro 34-gil, Mapo-gu, Seoul
   cid: '9567696704166845947'
@@ -3940,13 +3992,13 @@ van Wonderen Stroopwafels:
   category_en: Cafe
   cid: '777734228845312285'
   fetched: '2026-09-22'
-  name_en: 허니비치
+  name_en: Honey Beach Cafe
 허대구통닭 대봉점:
   address_en: 100-3 Daebong-dong, Jung-gu, Daegu
   category_en: Chicken shop
   cid: '5642076033945827912'
   fetched: '2026-09-22'
-  name_en: 허대구대구통닭 대봉점
+  name_en: Heo Daegu Tongdak Daebong
 현대카드 바이닐앤플라스틱:
   address_en: 248 Itaewon-ro, Yongsan District, Seoul
   category_en: Music store
@@ -3985,7 +4037,7 @@ van Wonderen Stroopwafels:
   category_en: Spa
   cid: '595302139589920422'
   fetched: '2026-09-22'
-  name_en: 홍대24시불가마사우나
+  name_en: Hongdae 24-hour Bulgama Sauna
 홍박사생고기 강남점:
   address_en: Seoul, Gangnam District, Dosan-daero, 176 1F
   category_en: Butcher shop restaurant
@@ -4007,7 +4059,9 @@ van Wonderen Stroopwafels:
 화실 심미나 아트:
   cid: '17663367336893280775'
   fetched: '2026-09-22'
-  name_en: 심미나아트
+  name_en: Simmina Art Studio
+횟집학개론:
+  name_en: Hoetjip Gaeron
 후지큐 하이랜드:
   address_en: 5 Chome-6-1 Shinnishihara, Fujiyoshida, Yamanashi 403-0017, Japan
   category_en: ''
@@ -4020,6 +4074,8 @@ van Wonderen Stroopwafels:
   cid: '17269583348164479240'
   fetched: '2026-09-22'
   name_en: FUJIFILM House of Photography
+훠궈먹고 화정점:
+  name_en: Hwogwo Meokgo Hwajeong (hot pot)
 흠커피 HCR:
   address_en: 30 Seohanam-ro 418beon-gil, Hanam-si, Gyeonggi-do
   category_en: Cafe
@@ -4037,10 +4093,4 @@ van Wonderen Stroopwafels:
   category_en: Shared-use commercial kitchen
   cid: '16280058322592989687'
   fetched: '2026-09-22'
-  name_en: 히팅스튜디오
-북창동 순두부 윌셔점:
-  address_en: 3575 Wilshire Blvd, Los Angeles, CA 90010, United States
-  category_en: Korean restaurant
-  cid: '16725801337060668058'
-  fetched: '2026-12-24'
-  name_en: BCD Tofu House
+  name_en: Heating Studio

@@ -314,7 +314,7 @@ permalink: /map/
   function label() {
     var n = activeCount();
     var open = box.hidden === false;
-    var word = (window.FimLang !== 'ko') ? 'Filters' : '필터';
+    var word = FimT('filters_button', '필터');
     btn.innerHTML = '\u2699\ufe0f ' + word +
       (n ? ' <span class="cnt">' + n + '</span>' : '') + ' ' + (open ? '\u25b4' : '\u25be');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -778,8 +778,8 @@ permalink: /map/
       when = s.date_raw;
     }
     var venue = s.venue_url
-      ? '<a class="internal-link" href="{{ site.baseurl }}' + s.venue_url + '">' + escapeHtmlMap(s.venue) + '</a>'
-      : escapeHtmlMap(s.venue || FimT('venue_tba', '미정'));
+      ? '<a class="internal-link" href="{{ site.baseurl }}' + s.venue_url + '">' + escapeHtmlMap(FimVenue(s)) + '</a>'
+      : escapeHtmlMap(FimVenue(s) || FimT('venue_tba', '미정'));
     return '<div style="min-width:210px">' + head +
       '<div style="margin-top:0.45em; font-size:1.05em;"><strong>' + (s.flag || '') + ' ' + escapeHtmlMap(FimTag(s.city || '')) + '</strong></div>' +
       '<div style="margin-top:0.15em;">' + venue + '</div>' +
@@ -1655,7 +1655,11 @@ permalink: /map/
       return true;
     });
     filtered.forEach(function (p) {
-      var marker = L.marker([p.lat, wrapLng(p.lng)], { icon: markerIcon(p) }).bindPopup(function () { return popupHtml(p); });
+      var marker = L.marker([p.lat, wrapLng(p.lng)], { icon: markerIcon(p) }).bindPopup(function (m) {
+        // 휴대폰은 창이 지도 폭을 거의 채워 왼쪽 위 버튼에 가린다 — 그 아래까지 지도를 내린다
+        if (window.matchMedia('(max-width: 600px)').matches) m.getPopup().options.autoPanPaddingTopLeft = [5, map.getContainer().querySelector('.leaflet-top.leaflet-left').offsetHeight + 5];
+        return popupHtml(p);
+      });
       cluster.addLayer(marker);
       p.__marker = marker;
     });

@@ -37,6 +37,12 @@
   var toast = document.getElementById('share-toast');
   var fullUrl = '{{ share_url }}';
   var shortUrl = '{{ short_url }}';
+  {% if page.shortid %}// 외국어 화면에서 공유하면 미리보기도 그 언어로 (_plugins/lang_share_pages.rb)
+  if (FimLang !== 'ko') {
+    shortUrl += '/' + FimLang + '/';
+    var tw = document.querySelector('[data-share="twitter"]');
+    tw.href = tw.href.replace(/url=.*$/, 'url=' + encodeURIComponent(shortUrl));
+  }{% endif %}
   var title = {{ page.title | jsonify }};
 
   function showToast(msg) {
