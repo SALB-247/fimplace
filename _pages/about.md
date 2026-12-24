@@ -22,6 +22,8 @@ permalink: /about
 
 **<span data-i18n="about_label_tags">태그</span>** — <span data-i18n="about_tags">`/tags/` 에서 모든 태그와 멤버를 모아 볼 수 있습니다.</span>
 
+**<span data-i18n="about_label_plan">코스 짜기</span>** — <span data-i18n="about_plan">`/planner/` 에서 가고 싶은 장소를 골라 담고 순서를 바꿀 수 있습니다. 한국 장소는 카카오맵·네이버지도, 해외 장소는 구글맵 길찾기로 이어지고, 짠 코스는 링크로 공유할 수 있습니다.</span>
+
 ---
 
 <span data-i18n="about_credit_flags">국기 그림:</span> [Twemoji](https://github.com/twitter/twemoji) (CC-BY 4.0) · [Twemoji Country Flags](https://github.com/talkjs/country-flag-emoji-polyfill)

@@ -4,24 +4,44 @@ layout: default
 
 <article>
   <h1><span class="i18n-term" data-kind="{{ page.kind }}" data-v="{{ page.term }}">{{ page.title }}</span></h1>
-  <p style="color: hsl(0,0%,30%); font-size: 0.9em;">
+  <p style="color: var(--subtext); font-size: 0.9em;">
     <span class="i18n-count" data-n="{{ page.notes.size }}">{{ page.notes.size }}개의 장소</span>
     &middot;
     {% if page.kind == 'tag' %}<a class="internal-link" href="{{ site.baseurl }}/tags/" data-i18n="term_all_tags">전체 태그 보기</a>{% endif %}
     {% if page.kind == 'member' %}<a class="internal-link" href="{{ site.baseurl }}/tags/#members" data-i18n="term_all_members">전체 멤버 보기</a>{% endif %}
   </p>
 
-  <ul class="result-list">
+  {% if page.notes.size >= 10 %}
+  <div id="term-filters" hidden>
+    <input id="term-q" type="search" placeholder="이 목록에서 검색" data-i18n-ph="term_search_ph" aria-label="이 목록에서 검색" data-i18n-aria="term_search_ph" autocomplete="off">
+    <select id="term-area" aria-label="지역 필터" data-i18n-aria="aria_region"></select>
+    <select id="term-type" aria-label="카테고리 필터" data-i18n-aria="aria_category"></select>
+  </div>
+  <p id="term-none" hidden data-i18n="term_none">조건에 맞는 장소가 없습니다.</p>
+  <style>
+    #term-filters { display:flex; flex-wrap:wrap; gap:0.5em; margin:1em 0 0.4em; }
+    #term-filters[hidden] { display:none; }
+    #term-filters input, #term-filters select { box-sizing:border-box; min-height:42px; padding:0.45em 0.7em; font-family:inherit; font-size:16px; color:var(--text); background:var(--input-bg); border:1px solid var(--border); border-radius:8px; }
+    #term-filters input { flex:1 1 220px; min-width:0; }
+    #term-filters select { flex:1 1 140px; min-width:0; max-width:260px; }
+    #term-list li[hidden] { display:none; }
+    @media (max-width:600px) { #term-filters input { flex-basis:100%; } #term-filters select { max-width:none; } }
+  </style>
+  {% endif %}
+
+  <ul class="result-list" id="term-list">
     {% for note in page.notes %}
-      <li>
+      {% assign pl = site.data.term_places[note.url] %}
+      {% assign day = page.days[note.url] %}
+      <li data-c="{{ pl.country }}" data-cl="{{ pl.country_label }}" data-r="{{ pl.region }}">
         <a class="internal-link" href="{{ site.baseurl }}{{ note.url }}">{{ note.title }}</a>
         {% if note.tags %}
           {% for t in note.tags %}
             <a class="tag-chip i18n-tagchip" data-tag="{{ t }}" href="{{ site.baseurl }}/tag/{{ t | url_encode }}/">#{{ t }}</a>
           {% endfor %}
         {% endif %}
-        {% if note.last_modified_at %}
-          <div class="excerpt"><span class="i18n-upd" data-d="{{ note.last_modified_at | date: '%Y-%m-%d' }}">{{ note.last_modified_at | date: "%Y-%m-%d" }} 업데이트</span></div>
+        {% if day %}
+          <div class="excerpt">📅 <span class="i18n-day" data-d="{{ day }}">{{ day }}</span></div>
         {% endif %}
       </li>
     {% endfor %}
@@ -48,9 +68,58 @@ layout: default
   document.querySelectorAll('.i18n-tagchip').forEach(function (el) {
     el.textContent = '#' + FimTag(el.getAttribute('data-tag'));
   });
-  document.querySelectorAll('.i18n-upd').forEach(function (el) {
+  document.querySelectorAll('.i18n-day').forEach(function (el) {
     var d = FimDate(el.getAttribute('data-d'));
-    if (d) el.textContent = d + FimT('term_updated_suffix', '');
+    if (d) el.textContent = d;
   });
 })();
 </script>
+
+{% if page.notes.size >= 10 %}
+{% include search_alias.html %}
+{% include area_filter.html %}
+<script>
+(function () {
+  var box = document.getElementById('term-filters'), none = document.getElementById('term-none');
+  var qEl = document.getElementById('term-q'), areaEl = document.getElementById('term-area'), typeEl = document.getElementById('term-type');
+  var countEl = document.querySelector('.i18n-count'), countAll = countEl.textContent;
+  var rows = [].map.call(document.querySelectorAll('#term-list > li'), function (li) {
+    var tags = [].map.call(li.querySelectorAll('[data-tag]'), function (a) { return a.getAttribute('data-tag'); });
+    return { li: li, c: li.getAttribute('data-c'), cl: li.getAttribute('data-cl'), r: li.getAttribute('data-r'), tags: tags,
+             text: FimAlias.text([li.querySelector('a').textContent, li.getAttribute('data-cl'), li.getAttribute('data-r')].concat(tags, tags.map(FimTag))) };
+  });
+
+  FimArea.fillArea(areaEl, rows);
+  FimArea.fillType(typeEl, rows);
+
+  function apply() {
+    var ps = FimAlias.parts(qEl.value), type = typeEl.value, shown = 0;
+    rows.forEach(function (x) {
+      var ok = FimArea.match(x, areaEl.value, type) && FimAlias.all(ps, x.text);
+      x.li.hidden = !ok;
+      if (ok) shown++;
+    });
+    none.hidden = shown > 0;
+    countEl.textContent = shown === rows.length ? countAll : shown + ' / ' + countAll;
+    // 노트를 보고 뒤로 왔을 때 고른 조건이 남아 있게
+    var u = new URL(location.href);
+    [['q', qEl.value.trim()], ['area', areaEl.value], ['type', type]].forEach(function (kv) {
+      if (kv[1]) u.searchParams.set(kv[0], kv[1]); else u.searchParams.delete(kv[0]);
+    });
+    if (u.href !== location.href) history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+
+  var sp = new URLSearchParams(location.search);
+  qEl.value = sp.get('q') || '';
+  areaEl.value = sp.get('area') || '';
+  typeEl.value = sp.get('type') || '';
+  if (areaEl.selectedIndex < 0) areaEl.value = '';
+  if (typeEl.selectedIndex < 0) typeEl.value = '';
+  box.hidden = false;
+  qEl.addEventListener('input', apply);
+  areaEl.addEventListener('change', apply);
+  typeEl.addEventListener('change', apply);
+  apply();
+})();
+</script>
+{% endif %}

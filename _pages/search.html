@@ -17,10 +17,27 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
        style="width: 100%; padding: 0.8em 1em; font-size: 16px;
               border: 1px solid var(--border); border-radius: 8px;
               background: var(--input-bg); color: var(--text);
-              font-family: inherit; margin-bottom: 1.5em;
+              font-family: inherit; margin-bottom: 0.6em;
               box-sizing: border-box; min-height: 48px;" />
 
+<div id="search-filters">
+  <select id="search-area" aria-label="지역 필터" data-i18n-aria="aria_region"></select>
+  <select id="search-type" aria-label="카테고리 필터" data-i18n-aria="aria_category"></select>
+  <select id="search-member" aria-label="멤버 필터" data-i18n-aria="aria_member"
+          title="멤버 태그가 없는 장소는 '전원 출연'으로 보고 모든 멤버에 포함됩니다" data-i18n-title="member_select_hint"></select>
+  <select id="search-sort" aria-label="정렬" data-i18n-aria="search_sort_aria">
+    <option value="" data-i18n="search_sort_rel">↕️ 관련순</option>
+    <option value="new" data-i18n="search_sort_new">🆕 최신순</option>
+  </select>
+  <button id="search-reset" type="button" data-i18n="filter_reset" hidden>필터 초기화</button>
+</div>
+
 <div id="search-meta" style="font-size: 0.85em; color: var(--subtext); margin-bottom: 1em;"></div>
+
+<div id="search-filtered-none" class="search-none" hidden>
+  <p id="search-filtered-none-text"></p>
+  <p class="search-none-links"><button id="search-filtered-reset" type="button" data-i18n="filter_reset">필터 초기화</button></p>
+</div>
 
 <div id="search-none" class="search-none" hidden>
   <p data-i18n="search_none_tip">단어를 줄이거나 다른 표기(영어 이름·멤버 이름·지역)로 다시 찾아 보세요. 가게 이름·주소·태그·멤버·영상 제목으로 찾을 수 있습니다.</p>
@@ -34,12 +51,21 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
   .search-none { font-size:0.9em; padding:0.8em 1em; border:1px solid var(--border); border-radius:8px; background:var(--box-bg); margin-bottom:1em; }
   .search-none p { margin:0.3em 0; }
   .search-none-links { display:flex; gap:0.6em; flex-wrap:wrap; }
-  .search-none-links a, #search-none-words a { padding:0.3em 0.8em; border:1px solid var(--border); border-radius:999px; background:var(--input-bg); }
+  .search-none-links a, #search-none-words a, .search-none-links button { padding:0.3em 0.8em; border:1px solid var(--border); border-radius:999px; background:var(--input-bg); }
+  .search-none-links button { font:inherit; color:var(--text); cursor:pointer; }
   #search-none-words a { display:inline-block; margin:0.15em 0.2em 0.15em 0; }
+  #search-filters { display:flex; flex-wrap:wrap; gap:0.5em; margin-bottom:1em; }
+  #search-filters select, #search-reset { box-sizing:border-box; min-height:42px; padding:0.45em 0.7em; font-family:inherit; font-size:16px; color:var(--text); background:var(--input-bg); border:1px solid var(--border); border-radius:8px; }
+  #search-filters select { flex:1 1 150px; min-width:0; max-width:240px; text-overflow:ellipsis; }
+  #search-reset { flex:0 0 auto; cursor:pointer; }
+  #search-reset[hidden] { display:none; }
+  @media (max-width:600px) { #search-filters select { flex-basis:calc(50% - 0.25em); max-width:none; } #search-reset { flex-basis:100%; } }
 </style>
 
 <ul id="search-results" class="result-list"></ul>
 
+{% include search_alias.html %}
+{% include area_filter.html %}
 <script>
 (function () {
   var input = document.getElementById('search-input');
@@ -48,6 +74,14 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
   var none  = document.getElementById('search-none');
   var noneWords = document.getElementById('search-none-words');
   var INDEX = null;
+  var areaSel = document.getElementById('search-area'), typeSel = document.getElementById('search-type');
+  var memberSel = document.getElementById('search-member'), sortSel = document.getElementById('search-sort');
+  var resetBtn = document.getElementById('search-reset');
+  var fNone = document.getElementById('search-filtered-none'), fNoneText = document.getElementById('search-filtered-none-text');
+  var MEMBERS = {{ site.data.all_members | map: 'name' | jsonify }};
+  // 고른 조건 — 주소의 area·type·member·sort 와 같은 값. 셀렉터를 다시 채워도 이 값으로 되돌린다
+  var state = { area: '', type: '', member: '', sort: '' };
+  var filledFor = null;
 
   // 한 태그·멤버의 모든 언어 표기 + 검색 별칭(일본 팬이 쓰는 한자·가타카나 이름)
   function allOf(group) {
@@ -73,7 +107,9 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
                        normalize((item.members || []).map(allOf('members')).join(' ')),
             addressN:  normalize(item.address || '') + ' ' + normalize(item.address_en || ''),
             viaN:      normalize(item.via || ''),
-            bodyN:     normalize(item.excerpt || '')
+            bodyN:     normalize(item.excerpt || ''),
+            titleRaw:  [item.title, item.name_en].join(' '),
+            restRaw:   [(item.tags || []).join(' '), item.address, item.via, item.excerpt].join(' ')
           };
         });
         cb(INDEX);
@@ -93,13 +129,15 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
   }
 
   // 단어 하나가 한 노트에서 얻는 점수. 어느 필드에도 없으면 0.
+  // part 는 FimAlias.parts() 가 만든 것 — 줄임말이면 사이트에서 쓰는 말로도 찾는다 (_includes/search_alias.html)
   function partScore(part, idx) {
-    if (idx.titleN.indexOf(part)    !== -1) return 100;
-    if (idx.tagsN.indexOf(part)     !== -1) return  60;
-    if (idx.membersN.indexOf(part)  !== -1) return  50;
-    if (idx.addressN.indexOf(part)  !== -1) return  40;
-    if (idx.viaN.indexOf(part)      !== -1) return  30;
-    if (idx.bodyN.indexOf(part)     !== -1) return  20;
+    var hit = FimAlias.hit;
+    if (hit(part, idx.titleN, idx.titleRaw)) return 100;
+    if (hit(part, idx.tagsN))     return  60;
+    if (hit(part, idx.membersN))  return  50;
+    if (hit(part, idx.addressN))  return  40;
+    if (hit(part, idx.viaN, idx.restRaw)) return 30;
+    if (hit(part, idx.bodyN))     return  20;
     return 0;
   }
 
@@ -130,7 +168,7 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
     if (words.length > 1) {
       words.forEach(function (w) {
         var c = 0;
-        for (var i = 0; i < idx.length; i++) { if (partScore(normalize(w), idx[i]) > 0) c++; }
+        for (var i = 0; i < idx.length; i++) { if (partScore(FimAlias.parts(w)[0], idx[i]) > 0) c++; }
         if (c > 0) singles.push('<a class="internal-link" href="?q=' + encodeURIComponent(w) + '">' + escapeHtml(w) + ' (' + c + ')</a>');
       });
     }
@@ -138,26 +176,87 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
     noneWords.innerHTML = singles.length ? escapeHtml(FimT('search_none_words', '한 단어로 찾기:')) + ' ' + singles.join('') : '';
   }
 
-  function render(q) {
+  // 멤버 태그가 없는 장소 = 전원 (지도·코스 짜기와 같은 규칙). 장소가 아닌 모음 노트는 적힌 멤버로만
+  function memberOk(x, m) {
+    if (!m) return true;
+    var ms = x.members || [];
+    return ms.indexOf(m) !== -1 || (!ms.length && !!x.c);
+  }
+  function passes(x) { return FimArea.match(x, state.area, state.type) && memberOk(x, state.member); }
+  function filtered() { return !!(state.area || state.type || state.member); }
+
+  // 고른 값이 지금 검색 결과에 없으면 (0) 으로 남겨 두어 풀 수 있게 한다
+  function keep(sel, v, label) {
+    sel.value = v;
+    if (v && sel.value !== v) { sel.add(new Option(label + ' (0)', v)); sel.value = v; }
+  }
+  // 셀렉터 숫자는 지금 검색어의 결과 기준. 주소에 없는 값이 왔으면 버린다
+  function fillSelects(rows, all) {
+    var a = state.area.split('|');
+    var ar = all.filter(function (x) { return x.c && x.c === a[0] && (!a[1] || x.r === a[1]); })[0];
+    if (!ar) state.area = '';
+    if (!all.some(function (x) { return (x.tags || []).indexOf(state.type) !== -1; })) state.type = '';
+    if (MEMBERS.indexOf(state.member) === -1) state.member = '';
+    areaSel.innerHTML = typeSel.innerHTML = memberSel.innerHTML = '';
+    FimArea.fillArea(areaSel, rows);
+    FimArea.fillType(typeSel, rows);
+    memberSel.add(new Option(FimT('filter_member_all', '👥 멤버 전체'), ''));
+    MEMBERS.forEach(function (m) {
+      var n = rows.filter(function (x) { return memberOk(x, m); }).length;
+      if (n) memberSel.add(new Option(FimMember(m) + ' (' + n + ')', m));
+    });
+    keep(areaSel, state.area, ar ? (a[1] ? FimCountry(FimTag(a[1])) : FimCountryLabel(ar.cl)) : '');
+    keep(typeSel, state.type, FimTag(state.type));
+    keep(memberSel, state.member, FimMember(state.member));
+  }
+
+  function render(q, done) {
     var qNFC = (q || '').normalize ? q.normalize('NFC') : (q || '');
     var rawParts = qNFC.toLowerCase().split(/\s+/).filter(Boolean);
-    var parts = rawParts.map(function (p) { return p.replace(/\s+/g, ''); }).filter(Boolean);
+    var parts = FimAlias.parts(qNFC);
 
-    if (parts.length === 0) {
-      meta.textContent = '';
-      ul.innerHTML = '';
-      none.hidden = true;
-      return;
-    }
     loadIndex(function (idx) {
-      var hits = [];
-      for (var i = 0; i < idx.length; i++) {
-        var s = score(parts, idx[i]);
-        if (s > 0) hits.push({ s: s, item: idx[i].raw });
+      var all = idx.map(function (x) { return x.raw; });
+      var base = [];
+      if (parts.length) {
+        for (var i = 0; i < idx.length; i++) {
+          var s = score(parts, idx[i]);
+          if (s > 0) base.push({ s: s, item: idx[i].raw });
+        }
+      } else {
+        base = all.map(function (x) { return { s: 0, item: x }; });
       }
-      hits.sort(function (a, b) { return b.s - a.s; });
-      hits = hits.slice(0, 100);
-      renderNone(hits.length, rawParts, idx);
+      var key = parts.length ? qNFC : '';
+      if (filledFor !== key) {
+        fillSelects(base.map(function (h) { return h.item; }), all);
+        filledFor = key;
+      }
+      resetBtn.hidden = !filtered();
+
+      // 검색어도 필터도 없으면 빈 화면 — 조건 하나만 고르면 그 조건의 장소를 최신순으로 보여 준다
+      if (!parts.length && !filtered()) {
+        meta.textContent = '';
+        ul.innerHTML = '';
+        none.hidden = fNone.hidden = true;
+        if (done) done();
+        return;
+      }
+      var hits = base.filter(function (h) { return passes(h.item); });
+      var byNew = state.sort === 'new' || !parts.length;
+      hits.sort(function (a, b) {
+        var d = byNew ? (b.item.date || '').localeCompare(a.item.date || '') : 0;
+        return d || b.s - a.s;
+      });
+      // 검색어 자체가 0건이면 단어 안내, 필터 때문에 0건이면 필터를 푸는 안내
+      renderNone(base.length, rawParts, idx);
+      fNone.hidden = !(hits.length === 0 && base.length > 0);
+      if (!fNone.hidden) {
+        fNoneText.textContent = !parts.length
+          ? FimT('term_none', '조건에 맞는 장소가 없습니다.')
+          : (window.FimLang !== 'ko'
+            ? FimFmt(FimT('search_filtered_none', ''), [base.length])
+            : '고른 필터에 맞는 결과가 없습니다. 필터를 풀면 ' + base.length + '개가 나옵니다.');
+      }
 
       meta.textContent = window.FimLang !== 'ko'
         ? FimFmt(FimT(hits.length === 1 ? 'search_count_one' : 'search_count', ''), [hits.length, idx.length])
@@ -183,17 +282,20 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
           addr +
           '</li>';
       }).join('');
+      if (done) done();
     });
   }
 
   // ── 뒤로가기 복원 ──────────────────────────────────
-  // 검색어를 URL(?q=)에 남긴다. 결과를 눌러 노트로 갔다가 뒤로 오면 같은 URL 이라
-  // 검색어와 결과가 그대로 살아난다. 타이핑마다 pushState 하면 히스토리가 더러워지므로
+  // 검색어와 고른 조건을 URL(?q=&area=&type=&member=&sort=)에 남긴다. 결과를 눌러 노트로 갔다가 뒤로 오면 같은 URL 이라
+  // 그대로 살아난다. 타이핑마다 pushState 하면 히스토리가 더러워지므로
   // replaceState 를 쓴다 (뒤로가기 한 번에 검색 페이지를 벗어난다).
-  function syncURL(q) {
+  function syncURL() {
     try {
       var u = new URL(location.href);
-      if (q) { u.searchParams.set('q', q); } else { u.searchParams.delete('q'); }
+      [['q', input.value.trim()], ['area', state.area], ['type', state.type], ['member', state.member], ['sort', state.sort]].forEach(function (kv) {
+        if (kv[1]) u.searchParams.set(kv[0], kv[1]); else u.searchParams.delete(kv[0]);
+      });
       history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
     } catch (e) {}
   }
@@ -206,26 +308,45 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
     clearTimeout(timer);
     timer = setTimeout(function () {
       render(input.value);
-      syncURL(input.value.trim());
+      syncURL();
     }, 120);
   });
+  [[areaSel, 'area'], [typeSel, 'type'], [memberSel, 'member'], [sortSel, 'sort']].forEach(function (p) {
+    p[0].addEventListener('change', function () {
+      state[p[1]] = p[0].value;
+      render(input.value);
+      syncURL();
+    });
+  });
+  function clearFilters() {
+    state.area = state.type = state.member = '';
+    filledFor = null;
+    render(input.value);
+    syncURL();
+  }
+  resetBtn.addEventListener('click', clearFilters);
+  document.getElementById('search-filtered-reset').addEventListener('click', clearFilters);
   // 결과를 눌러 떠나기 직전 스크롤 위치를 기억
   ul.addEventListener('click', function (e) { if (e.target.closest('a')) saveScroll(); });
 
   var params = new URLSearchParams(window.location.search);
-  if (params.get('q')) {
-    input.value = params.get('q');
-    render(input.value);
-    // 결과가 그려진 뒤에 스크롤을 되돌린다 (렌더 전이면 높이가 없어 안 먹는다)
-    try {
-      var y = parseInt(sessionStorage.getItem('fimSearchY') || '0', 10);
-      if (y > 0) {
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { window.scrollTo(0, y); });
-        });
-      }
-      sessionStorage.removeItem('fimSearchY');
-    } catch (e) {}
-  }
+  input.value = params.get('q') || '';
+  ['area', 'type', 'member', 'sort'].forEach(function (k) { state[k] = params.get(k) || ''; });
+  if (state.sort !== 'new') state.sort = '';
+  sortSel.value = state.sort;
+  var y = 0;
+  try {
+    y = parseInt(sessionStorage.getItem('fimSearchY') || '0', 10);
+    sessionStorage.removeItem('fimSearchY');
+  } catch (e) {}
+  // 결과가 그려진 뒤에 스크롤을 되돌린다 (렌더 전이면 높이가 없어 안 먹는다)
+  render(input.value, function () {
+    syncURL();
+    if (y > 0) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { window.scrollTo(0, y); });
+      });
+    }
+  });
 })();
 </script>

@@ -1,11 +1,27 @@
 ---
 permalink: 404.html
 layout: default
-title: "404"
+title: "페이지를 찾을 수 없음"
 id: "not-found"
 ---
 
-<div>
-  <h1>Oops, that's a 404. 🙈</h1>
-  <p>Looks like this page doesn't exist. <a href="{{ site.baseurl }}/">Return home</a> to get a fresh start.</p>
+<div class="nf">
+  <h1 data-i18n="nf_title">페이지를 찾을 수 없습니다 🙈</h1>
+  <p data-i18n="nf_text">주소가 바뀌었거나 없어진 페이지입니다. 장소 이름으로 찾아 보세요.</p>
+  <form class="nf-search" action="{{ site.baseurl }}/search/" method="get" role="search">
+    <input type="search" name="q" placeholder="예: 사쿠라 카페 용산" data-i18n-ph="search_input_placeholder"
+           aria-label="장소 검색" data-i18n-aria="nav_search_placeholder" autocomplete="off" required>
+    <button type="submit" data-i18n="nav_search">검색</button>
+  </form>
+  <p class="nf-links">
+    <a class="internal-link" href="{{ site.baseurl }}/" data-i18n="nf_home">🏠 홈으로</a>
+    <a class="internal-link" href="{{ site.baseurl }}/map/" data-i18n="search_none_map">🗺️ 지도에서 둘러보기</a>
+  </p>
 </div>
+<style>
+  .nf-search { display:flex; gap:0.5em; margin:1.2em 0; }
+  .nf-search input { flex:1 1 auto; min-width:0; box-sizing:border-box; min-height:48px; padding:0.8em 1em; font-size:16px; font-family:inherit; color:var(--text); background:var(--input-bg); border:1px solid var(--border); border-radius:8px; }
+  .nf-search button { flex:0 0 auto; min-height:48px; padding:0 1.2em; font-size:16px; font-family:inherit; color:var(--text); background:var(--box-bg); border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+  .nf-links { display:flex; gap:0.6em; flex-wrap:wrap; }
+  .nf-links a { padding:0.3em 0.8em; border:1px solid var(--border); border-radius:999px; background:var(--input-bg); }
+</style>

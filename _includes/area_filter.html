@@ -1,0 +1,41 @@
+{%- comment -%}
+  장소 목록의 지역·유형 셀렉터. 멤버/태그 페이지(_layouts/term_index.html)와 코스 짜기(_pages/planner.html) 공용.
+  rows: [{ c: 나라(묶음) 키, cl: '🇺🇸 미국', r: 지역(없으면 ''), tags: [태그] }]
+{%- endcomment -%}
+<script>
+window.FimArea = window.FimArea || (function () {
+  var TYPES = {{ site.data.tag_categories['장소 유형'] | jsonify }} || [];
+  function tally(list, get) {
+    var n = {};
+    list.forEach(function (x) { var k = get(x); if (k) n[k] = (n[k] || 0) + 1; });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); }).map(function (k) { return { k: k, n: n[k] }; });
+  }
+  function opt(text, n, value) { return new Option(n == null ? text : text + ' (' + n + ')', value); }
+
+  // 나라별 묶음 안에 '전체' + 그 안의 지역. 값은 '나라' 또는 '나라|지역'
+  function fillArea(sel, rows) {
+    sel.add(opt(FimT('term_area_all', '🌏 지역 전체'), null, ''));
+    tally(rows, function (x) { return x.c; }).forEach(function (c) {
+      var inC = rows.filter(function (x) { return x.c === c.k; });
+      var name = FimCountryLabel(inC[0].cl), regions = tally(inC, function (x) { return x.r; });
+      if (regions.length < 2) { sel.add(opt(name, c.n, c.k)); return; }
+      var g = document.createElement('optgroup');
+      g.label = name;
+      g.appendChild(opt(window.FimLang !== 'ko' ? FimFmt(FimT('term_all_of', '%s'), [name]) : name + ' 전체', c.n, c.k));
+      regions.forEach(function (r) { g.appendChild(opt(FimCountry(FimTag(r.k)), r.n, c.k + '|' + r.k)); });
+      sel.add(g);
+    });
+  }
+  function fillType(sel, rows) {
+    sel.add(opt(FimT('term_type_all', '🏷️ 유형 전체'), null, ''));
+    TYPES.map(function (t) { return { k: t, n: rows.filter(function (x) { return x.tags.indexOf(t) !== -1; }).length }; })
+      .filter(function (t) { return t.n; }).sort(function (a, b) { return b.n - a.n; })
+      .forEach(function (t) { sel.add(opt(FimTag(t.k), t.n, t.k)); });
+  }
+  function match(x, area, type) {
+    var a = area.split('|');
+    return (!a[0] || x.c === a[0]) && (!a[1] || x.r === a[1]) && (!type || x.tags.indexOf(type) !== -1);
+  }
+  return { fillArea: fillArea, fillType: fillType, match: match };
+})();
+</script>

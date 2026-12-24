@@ -37,7 +37,7 @@
   var toast = document.getElementById('share-toast');
   var fullUrl = '{{ share_url }}';
   var shortUrl = '{{ short_url }}';
-  var title = '{{ page.title | escape }}';
+  var title = {{ page.title | jsonify }};
 
   function showToast(msg) {
     if (!toast) return;
@@ -46,22 +46,22 @@
     setTimeout(function () { toast.style.display = 'none'; }, 1800);
   }
 
-  function doCopy(text, msg) {
+  // 주소 복사(note_tools.html)도 같은 복사 경로를 쓴다
+  function copyText(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        function () { showToast(msg); },
-        function () { fallbackCopy(text, msg); }
-      );
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
     } else {
-      fallbackCopy(text, msg);
+      fallbackCopy(text, done);
     }
   }
-  function fallbackCopy(text, msg) {
+  function fallbackCopy(text, done) {
     var ta = document.createElement('textarea');
     ta.value = text; document.body.appendChild(ta);
     ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-    showToast(msg);
+    done();
   }
+  window.FimCopy = copyText;
+  function doCopy(text, msg) { copyText(text, function () { showToast(msg); }); }
 
   btns.forEach(function (b) {
     var kind = b.getAttribute('data-share');

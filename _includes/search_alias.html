@@ -1,0 +1,54 @@
+{%- comment -%}
+  검색어 → 낱말 + 줄임말 풀이. 사전은 _data/search_alias.yml.
+  검색(_pages/search.html) · 지도(_pages/map.html) · 코스 짜기(_pages/planner.html) · 멤버/태그 페이지(_layouts/term_index.html) 공용.
+{%- endcomment -%}
+<script>
+window.FimAlias = window.FimAlias || (function () {
+  var RAW = {{ site.data.search_alias | jsonify }} || [];
+  function norm(s) {
+    s = (s || '').toString();
+    if (s.normalize) s = s.normalize('NFC');
+    return s.toLowerCase().replace(/\s+/g, '');
+  }
+  function key(s) { return norm(s).replace(/[.\-'’]/g, ''); }
+
+  var MAP = Object.create(null);
+  RAW.forEach(function (e) {
+    var to = e.to.map(norm);
+    e.from.split(',').forEach(function (a) {
+      var k = key(a);
+      if (k) MAP[k] = (MAP[k] || []).concat(to);
+    });
+  });
+
+  // LA·NYC 같은 짧은 영문은 London·Place 안의 글자와 겹치므로, 원문에 대문자 낱말로 있을 때만 그대로 맞춘다
+  function part(word) {
+    var k = key(word), to = MAP[k];
+    if (!to) return { t: norm(word), to: [] };
+    return { t: norm(word), to: to, abbr: /^[a-z]{1,3}$/.test(k) ? new RegExp('\\b' + k.toUpperCase() + '\\b') : null };
+  }
+  // 띄어 쓴 별칭('샌 프란')은 붙여서 한 낱말로 본다
+  function parts(query) {
+    var words = (query || '').split(/\s+/).filter(Boolean), out = [];
+    for (var i = 0; i < words.length; i++) {
+      for (var n = Math.min(3, words.length - i); n > 1; n--) {
+        if (MAP[key(words.slice(i, i + n).join(''))]) break;
+      }
+      out.push(part(words.slice(i, i + n).join('')));
+      i += n - 1;
+    }
+    return out;
+  }
+  // text 는 norm() 을 거친 글, raw 는 대소문자를 살린 원문(없어도 된다)
+  function hit(p, text, raw) {
+    if (p.abbr ? (raw && p.abbr.test(raw)) : text.indexOf(p.t) !== -1) return true;
+    return p.to.some(function (t) { return text.indexOf(t) !== -1; });
+  }
+  function text(list) {
+    var raw = list.filter(Boolean).join(' / ');
+    return { n: norm(raw), raw: raw };
+  }
+  function all(ps, tx) { return ps.every(function (p) { return hit(p, tx.n, tx.raw); }); }
+  return { parts: parts, hit: hit, text: text, all: all };
+})();
+</script>

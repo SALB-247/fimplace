@@ -125,6 +125,11 @@ permalink: /map/
   }
   .leaflet-popup-content { margin: 10px 12px !important; font-size: 14px; line-height: 1.5; }
   .leaflet-popup-content a { word-break: break-word; }
+  .map-pop-course { display:flex; flex-wrap:wrap; gap:0.35em 0.6em; align-items:center; margin-top:0.5em; font-size:0.82em; }
+  .map-pop-course-btn { padding:0.3em 0.75em; border-radius:999px; border:1px solid var(--border); background:var(--box-bg); color:var(--text);
+                        font-family:inherit; font-size:1em; line-height:1.3; cursor:pointer; }
+  .map-pop-course-btn:hover { background:var(--link-hover); }
+  .map-pop-course-btn[aria-pressed="true"] { border-color:#c9184a; color:#c9184a; }
 
   /* 이모지 마커 */
   /* Leaflet div-icon 기본 padding/margin 0 (치우침 원인 1) */
@@ -280,7 +285,7 @@ permalink: /map/
 
 <div id="filter-controls">
   <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="map-filters"></button>
-  <input type="search" id="map-search" placeholder="🔎 이 지도에서 이름 검색" data-i18n-ph="map_search_placeholder"
+  <input type="search" id="map-search" placeholder="🔎 장소 검색" data-i18n-ph="map_search_placeholder"
          aria-label="지도 안에서 장소 이름 검색" data-i18n-aria="aria_map_search" autocomplete="off">
   <button id="filter-reset" type="button" data-i18n="filter_reset">필터 초기화</button>
   <label style="display:inline-flex; align-items:center; gap:0.3em; font-size:0.9em; color:var(--subtext); cursor:pointer;">
@@ -337,7 +342,7 @@ permalink: /map/
 </script>
 
 <div id="map-layout">
-  <div id="map" style="width:100%; height:70vh; min-height:480px; border-radius:8px; border:1px solid var(--border);"></div>
+  <div id="map" style="width:100%; height:70vh; min-height:480px; border-radius:8px; border:1px solid var(--border); background:#cbe1e4;"></div>
   <aside id="map-list" aria-label="현재 표시 중인 장소 목록" data-i18n-aria="aria_list"></aside>
 </div>
 
@@ -483,6 +488,7 @@ permalink: /map/
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+{% include search_alias.html %}
 
 <script>
 (function () {
@@ -493,11 +499,14 @@ permalink: /map/
   // lng 범위 [-30, 330] → 한·일은 화면 왼쪽 1/3, 태평양 중앙, 미국(wrap 235~293) 오른쪽, 유럽 왼쪽 끝.
   var WORLD_BOUNDS = FimMap.bounds(L);
   var wrapLng = FimMap.wrapLng;
-  var map = L.map('map', FimMap.mapOptions(L)).setView([36.5, 127.8], 7);
+  // 첫 화면은 전세계 (사용자 2026-12-24). 폰에서는 정수 줌으로 한 화면에 안 들어가 이때만 반 단계 줌을 쓴다
+  var map = L.map('map', FimMap.mapOptions(L, { minZoom: 0, zoomSnap: 0.5 }));
+  map.setView([30, 143], map.getSize().x < 700 ? 0.5 : 2);
+  map.options.zoomSnap = 1;
   var TILES = FimMap.tiles(L);
   var voyager = TILES.voyager;
   var vworldBase = FimMap.krTile(TILES);   // VWorld 키 없거나 영어 UI 면 null → 한국 자동 swap 비활성
-  var currentTile = vworldBase || voyager;
+  var currentTile = voyager;
   currentTile.addTo(map);
   L.control.layers(FimMap.baseLayers(TILES), null, { position: 'topright', collapsed: true }).addTo(map);
 
@@ -769,7 +778,7 @@ permalink: /map/
       when = s.date_raw;
     }
     var venue = s.venue_url
-      ? '<a href="{{ site.baseurl }}' + s.venue_url + '">' + escapeHtmlMap(s.venue) + '</a>'
+      ? '<a class="internal-link" href="{{ site.baseurl }}' + s.venue_url + '">' + escapeHtmlMap(s.venue) + '</a>'
       : escapeHtmlMap(s.venue || FimT('venue_tba', '미정'));
     return '<div style="min-width:210px">' + head +
       '<div style="margin-top:0.45em; font-size:1.05em;"><strong>' + (s.flag || '') + ' ' + escapeHtmlMap(FimTag(s.city || '')) + '</strong></div>' +
@@ -782,7 +791,7 @@ permalink: /map/
         return '<div style="font-size:0.8em; color:var(--subtext); margin-top:0.2em;">🕒 ' + escapeHtmlMap(du.local) +
                (du.sameTz ? '' : ' · ' + escapeHtmlMap(du.viewer) + (du.dayLabel ? ' [' + escapeHtmlMap(du.dayLabel) + ']' : '')) + '</div>';
       })() +
-      '<div style="font-size:0.82em; margin-top:0.4em;"><a href="{{ site.baseurl }}' + s.tour_url + '">' + escapeHtmlMap(s.tour) + '</a></div>' +
+      '<div style="font-size:0.82em; margin-top:0.4em;"><a class="internal-link" href="{{ site.baseurl }}' + s.tour_url + '">' + escapeHtmlMap(s.tour) + '</a></div>' +
       '<div style="font-size:0.72em; color:var(--subtext); margin-top:0.5em;">' + CREW.map(function (m) { return MEMBER_EMOJI[m]; }).join(' ') + FimT('crew_all_members', ' 멤버 전원 참여') + '</div>' +
       '</div>';
   }
@@ -828,13 +837,8 @@ permalink: /map/
       var st = crewShow.state;
       crewBtn.title = (st === 'live' ? FimT('crew_today_short', '🔴 오늘 공연 중! ') : FimT('crew_next_short', '다음 공연 ')) +
         (crewShow.show.flag || '') + ' ' + FimTag(crewShow.show.city);
-      // 공연 당일이면 자동으로 표시. 단 링크가 필터(국가·지역·검색 등)를 들고 왔으면 그 화면을 지키고 마커만 띄운다
-      // (2026-09-23: 산호세 공연일에 ?country=eu 링크가 산호세로 끌려가 '영역 밖' 판정으로 국가 선택이 풀렸다.
-      //  장소·투어 두 fetch 중 투어가 늦게 끝날 때만 생겨 간헐적이었다)
-      if (st === 'live') {
-        var qp = new URLSearchParams(location.search);
-        toggleCrew(['country', 'region', 'category', 'tag', 'member', 'q'].some(function (k) { return qp.has(k); }));
-      }
+      // 공연 당일이면 마커를 자동으로 띄운다. 지도는 옮기지 않는다 — 첫 화면(전세계)이나 링크가 연 화면을 지킨다
+      if (st === 'live') toggleCrew(true);
     })
     .catch(function () {});
   // ============== /현재 핌둥이들 위치 ==============
@@ -859,6 +863,7 @@ permalink: /map/
   }
   function placeAddr(p) { return (window.FimLang !== 'ko' && p.address_en) ? p.address_en : p.address; }
   function matchesQuery(p, q) {
+    if (matchesAlias(p)) return true;
     if (normQuery(p.title).indexOf(q) !== -1) return true;
     if (normQuery(p.name_en).indexOf(q) !== -1) return true;
     if (normQuery(p.name_ja).indexOf(q) !== -1) return true;
@@ -868,6 +873,13 @@ permalink: /map/
     var tags = p.tags || [];
     for (var i = 0; i < tags.length; i++) if (normQuery(tags[i]).indexOf(q) !== -1) return true;
     return false;
+  }
+  // 줄임말(LA·스벅)과 여러 낱말(윤진 카페) — 검색 페이지와 같은 사전 (_includes/search_alias.html)
+  function matchesAlias(p) {
+    var parts = FimAlias.parts(searchInput.value);
+    if (!parts.length) return false;
+    if (!p.__text) p.__text = FimAlias.text([p.title, p.name_en, p.name_ja, p.business, p.address, p.address_en].concat(p.tags || [], p.members || []));
+    return FimAlias.all(parts, p.__text);
   }
   var endedCheck  = document.getElementById('filter-include-ended');
   var resetBtn    = document.getElementById('filter-reset');
@@ -996,15 +1008,6 @@ permalink: /map/
     var countries = uniqueSort(places.map(function (p) { return p.country; }));
     if (countries.length <= 1) countrySel.style.display = 'none';
     rebuildOptions();
-    // 첫 로드 default: 한국 (있을 때). VWorld 타일 + 한국 중심 view.
-    if (countries.indexOf('kr') !== -1) {
-      countrySel.value = 'kr';
-      setTileForCountry('kr');
-      var v = COUNTRY_VIEW['kr'];
-      map.setView(v.center, v.zoom);
-      skipFitBoundsOnce = true;
-      rebuildOptions();
-    }
   }
 
   function applyEnded(arr) {
@@ -1370,16 +1373,51 @@ permalink: /map/
     var extLinks = [];
     if (p.kakao_url) extLinks.push('<a href="' + p.kakao_url + '" target="_blank" rel="noopener">' + FimT('map_link_kakao', '카카오') + '</a>');
     if (p.naver_url) extLinks.push('<a href="' + p.naver_url + '" target="_blank" rel="noopener">' + FimT('map_link_naver', '네이버') + '</a>');
+    if (p.google_url && p.country !== 'kr') extLinks.push('<a href="' + escapeHtmlMap(p.google_url) + '" target="_blank" rel="noopener">' + FimT('map_link_google', '구글맵') + '</a>');
     var srcBadge = coordAccuracyBadge(p.source);
     var endedBadge = isEnded(p) ? '<span style="font-size:0.7em; color:#fff; background:#999; padding:0.1em 0.4em; border-radius:999px; margin-left:0.3em;">' + (p.closed ? FimT('badge_closed', '폐업') : FimT('badge_ended', '종료')) + '</span>' : '';
     return '<div style="min-width:200px">' +
-      '<strong><a href="' + p.url + '">' + escapeHtmlMap(placeName(p)) + '</a></strong> ' + srcBadge + endedBadge +
+      '<strong><a class="internal-link" href="' + p.url + '">' + escapeHtmlMap(placeName(p)) + '</a></strong> ' + srcBadge + endedBadge +
       (p.business && p.business !== p.title ? '<div style="font-size:0.8em; color:var(--text); margin-top:0.2em;">' + p.business + '</div>' : '') +
       (placeAddr(p) ? '<div style="font-size:0.8em; color:var(--subtext); margin-top:0.3em;">📍 ' + escapeHtmlMap(placeAddr(p)) + '</div>' : '') +
       (extLinks.length ? '<div style="margin-top:0.3em; font-size:0.8em;">' + extLinks.join(' &middot; ') + '</div>' : '') +
       (tagHtml ? '<div style="margin-top:0.4em">' + tagHtml + '</div>' : '') +
+      courseHtml(p) +
       '</div>';
   }
+
+  // 코스 담기 — 코스 짜기(_pages/planner.html)·노트(_includes/note_actions.html)와 같은 localStorage 'fimCourse'(shortid 쉼표 목록)
+  var COURSE_KEY = 'fimCourse';
+  var openPopup = null;
+  function courseIds() {
+    try { return (localStorage.getItem(COURSE_KEY) || '').split(',').filter(Boolean); } catch (e) { return []; }
+  }
+  function courseHtml(p) {
+    if (!p.id || FimMap.courseGone(p)) return '';
+    var list = courseIds();
+    var inCourse = list.indexOf(p.id) !== -1;
+    var view = !list.length ? '' : '<a class="internal-link" href="{{ site.baseurl }}/planner/">' +
+      (FimLang !== 'ko' ? FimFmt(FimT('note_course_view', ''), [FimPlural(list.length, 'place')]) : '내 코스 보기 (' + list.length + '곳)') + '</a>';
+    return '<div class="map-pop-course"><button type="button" class="map-pop-course-btn" data-pid="' + escapeHtmlMap(p.id) +
+      '" aria-pressed="' + inCourse + '">' +
+      (inCourse ? FimT('note_course_remove', '✓ 코스에 담김 · 빼기') : FimT('note_course_add', '➕ 코스에 담기')) +
+      '</button>' + view + '</div>';
+  }
+  map.on('popupopen', function (e) { openPopup = e.popup; });
+  map.on('popupclose', function (e) { if (openPopup === e.popup) openPopup = null; });
+  map.getContainer().addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.map-pop-course-btn');
+    if (!btn) return;
+    var id = btn.getAttribute('data-pid'), list = courseIds();
+    if (list.indexOf(id) === -1) list.push(id);
+    else list = list.filter(function (x) { return x !== id; });
+    try { localStorage.setItem(COURSE_KEY, list.join(',')); } catch (err) {}
+    // 클릭 처리 중에 버튼을 갈아끼우면 Leaflet 이 그 클릭을 팝업 밖 클릭으로 보고 창을 닫는다
+    var pop = openPopup;
+    setTimeout(function () { if (pop && pop === openPopup) pop.update(); }, 0);
+  });
+  // 다른 탭(코스 짜기·노트)에서 코스를 바꿨을 때
+  window.addEventListener('storage', function (e) { if (e.key === COURSE_KEY && openPopup) openPopup.update(); });
 
   function escapeHtmlMap(s) {
     return (s || '').replace(/[&<>"]/g, function (c) {
@@ -1501,7 +1539,7 @@ permalink: /map/
     countrySel.value  = cc;
     categorySel.value = p.get('category') || '';
     tagSel.value      = p.get('tag')      || '';
-    // ⚠️ 지역은 지금 넣으면 안 된다. 이 시점의 region 셀렉터에는 **직전 국가(기본 한국)의 옵션**만 들어 있어서
+    // ⚠️ 지역은 지금 넣으면 안 된다. 이 시점의 region 셀렉터에는 **직전 국가의 옵션**만 들어 있어서
     //    '도쿄'·'캘리포니아' 처럼 없는 값을 대입하면 조용히 무시되고 필터가 통째로 날아간다.
     //    (2026-09-13 확인 — 한국 지역만 복원되고 일본·미국 링크는 전부 '지역 전체'로 떨어지던 버그)
     //    rebuildOptions() 로 옵션을 만든 뒤에 넣는다.
@@ -1617,7 +1655,7 @@ permalink: /map/
       return true;
     });
     filtered.forEach(function (p) {
-      var marker = L.marker([p.lat, wrapLng(p.lng)], { icon: markerIcon(p) }).bindPopup(popupHtml(p));
+      var marker = L.marker([p.lat, wrapLng(p.lng)], { icon: markerIcon(p) }).bindPopup(function () { return popupHtml(p); });
       cluster.addLayer(marker);
       p.__marker = marker;
     });
@@ -1636,7 +1674,13 @@ permalink: /map/
     if (filtered.length > 0 && !skipFitBoundsOnce) {
       try {
         var bounds = L.latLngBounds(filtered.map(function (p) { return [p.lat, wrapLng(p.lng)]; }));
-        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+        if (bounds.getEast() - bounds.getWest() > 180) {
+          map.options.zoomSnap = 0.5;
+          map.fitBounds(bounds, { padding: [16, 16], animate: false });
+          map.options.zoomSnap = 1;
+        } else {
+          map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+        }
       } catch (e) {}
     }
     skipFitBoundsOnce = false;
@@ -1695,7 +1739,7 @@ permalink: /map/
       (CATEGORY_TAGS['해외 (지역)'] || []).forEach(function (t) { OVERSEAS_REGION[t] = true; });
       buildStaticFilters(ALL);
       initTimeline(ALL);
-      applyURLState();   // URL 쿼리 있으면 기본값(한국) 대신 복원
+      applyURLState();   // URL 쿼리 있으면 기본값(전세계) 대신 복원
       render();
       // 리스트 패널(flex) 레이아웃 확정 후 지도 크기 재계산 (사이드패널로 인한 너비 변화 대응)
       setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 200);

@@ -24,7 +24,7 @@ ui:
   map_intro: >-
     Every LE SSERAFIM-related place on one map.
     Filter by country → region → category → subcategory → member.
-  map_search_placeholder: "🔎 Find by name on this map"
+  map_search_placeholder: "🔎 Find a place"
   filter_reset: Reset filters
   filter_show_ended: Show ended & closed places
   filter_country_all: 🌏 All
@@ -77,6 +77,14 @@ ui:
   tags_not_built: Tag category data has not been built yet.
   members_none: No notes have member info yet.
   search_input_placeholder: "e.g. SAKURA cafe Yongsan"
+  search_sort_aria: Sort order
+  search_sort_rel: ↕️ Most relevant
+  search_sort_new: 🆕 Newest first
+  search_filtered_none: "No results with the selected filters. Clearing them shows %d."
+  # 404
+  nf_title: Page not found 🙈
+  nf_text: This page has moved or no longer exists. Try searching by place name.
+  nf_home: 🏠 Home
 
   # ── 노트 페이지 ───────────────────────────────
   # 지도 — 접근성 라벨
@@ -110,6 +118,7 @@ ui:
   marker_all_members: All members
   map_link_kakao: Kakao Map
   map_link_naver: Naver Map
+  map_link_google: Google Maps
   tl_month_tooltip: "%s · %s"
   note_updated: "Last updated %s"
   note_nearby: 📍 Nearby places
@@ -127,9 +136,9 @@ ui:
   plan_intro: >-
     Pick the places you want to visit and build your own route. Stops in Korea open in Kakao Map or Naver Map and
     everywhere else in Google Maps. Your route is saved in this browser.
-  plan_country_all: 🌏 All countries
   plan_search_ph: Search place names...
   plan_my_route: My route
+  plan_add_more: Add more places
   plan_empty: Places you pick from the list are added here in order.
   plan_open_gmaps: 🗺️ Google Maps directions
   plan_kakao_walk: 🚶 Kakao Map (walk)
@@ -151,11 +160,21 @@ ui:
   plan_shared_keep: Save as my route
   plan_shared_mine: View my route
   plan_gone: "Left out %d place(s) that have closed, ended or could not be found."
+  plan_sort: 📍 Sort by distance
+  plan_sorted: Sorted into the nearest order.
+  plan_sort_same: This is already the shortest order.
+  plan_cleared: Route cleared.
+  plan_undo: Undo
+  plan_drag: Drag to reorder
   # 태그/멤버 인덱스 페이지
   term_member_title: "Places with %s"
   term_all_tags: See all tags
   term_all_members: See all members
-  term_updated_suffix: " updated"
+  term_search_ph: Search this list
+  term_area_all: 🌏 All areas
+  term_type_all: 🏷️ All types
+  term_all_of: "All of %s"
+  term_none: No places match these filters.
   # 모음 표
   table_search_ph: Search in this table...
   table_search_aria: Search table
@@ -221,6 +240,17 @@ ui:
   share_toast: Copied!
   share_toast_short: 🔗 Short link copied!
   share_toast_full: Full URL copied
+  # 노트 본문 도구 (_includes/note_tools.html)
+  zoom_open: View larger photo
+  zoom_dialog: Photo viewer
+  zoom_prev: Previous photo
+  zoom_next: Next photo
+  zoom_close: Close
+  addr_copy: 📋 Copy address
+  addr_toast: 📋 Address copied!
+  report_link: ✉️ Report closure or wrong info
+  report_subject: "[Fimplace report] %s"
+  report_body: "Note: %s\nLink: %s\n\nWhat's wrong (closed, wrong address, etc.):\n"
   # 노트 안 미니 지도
   note_map_title: Places mentioned in this note
   note_map_count: "%d of %d links shown on the map"
@@ -259,6 +289,10 @@ ui:
   home_show_next: Next show
   home_popup_live: 🛍️ Pop-up open now
   home_popup_dday: 🛍️ Pop-up D-%d
+  home_members: Browse by member
+  home_fresh: Newly added places
+  home_fresh_more: "+%s more"
+  top_button: Back to top
   about_title: FimPlace
   about_intro: >-
     FimPlace is an archive of places connected to LE SSERAFIM — places from their
@@ -277,6 +311,11 @@ ui:
     (VWorld Korea / satellite / OSM).
   about_label_tags: Tags
   about_tags: /tags/ lists every tag and member in one place.
+  about_label_plan: Route planner
+  about_plan: >-
+    on /planner/ you can collect the places you want to visit and reorder them.
+    Stops in Korea open in Kakao Map or Naver Map, everywhere else in Google Maps
+    directions, and you can share your route as a link.
   about_credit_flags: 'Flag images:'
 
 # ── 태그 카테고리(섹션) 이름 ───────────────────────
@@ -608,6 +647,7 @@ titles:
   태그: Tags
   검색: Search
   소개: About
+  페이지를 찾을 수 없음: Page not found
 
 # 국가 셀렉터 라벨 (지도)
 countries:

@@ -16,9 +16,15 @@ permalink: /planner/
 </div>
 <div id="pl-gone" class="pl-note" hidden></div>
 
-<div style="display:flex; gap:0.5em; flex-wrap:wrap; margin-bottom:0.6em;">
-  <select id="pl-country" class="pl-field" aria-label="국가" data-i18n-aria="aria_country"><option value="" data-i18n="plan_country_all">🌏 국가 전체</option></select>
-  <input id="pl-search" class="pl-field" type="search" placeholder="장소 이름 검색..." data-i18n-ph="plan_search_ph" aria-label="장소 이름 검색" data-i18n-aria="plan_search_ph" style="flex:1; min-width:160px;">
+<div id="pl-root">
+<div id="pl-pick" style="display:flex; gap:0.5em; flex-wrap:wrap; margin-bottom:0.6em;">
+  <strong id="pl-pick-head" data-i18n="plan_add_more">장소 더 담기</strong>
+  <input id="pl-search" class="pl-field" type="search" placeholder="장소 이름 검색..." data-i18n-ph="plan_search_ph" aria-label="장소 이름 검색" data-i18n-aria="plan_search_ph">
+  <select id="pl-area" class="pl-field" aria-label="지역 필터" data-i18n-aria="aria_region"></select>
+  <select id="pl-type" class="pl-field" aria-label="카테고리 필터" data-i18n-aria="aria_category"></select>
+  <select id="pl-member" class="pl-field" aria-label="멤버 필터" data-i18n-aria="aria_member"
+          title="멤버 태그가 없는 장소는 '전원 출연'으로 보고 모든 멤버에 포함됩니다" data-i18n-title="member_select_hint"><option value="" data-i18n="filter_member_all">👥 멤버 전체</option></select>
+  <div id="pl-found"><span id="pl-found-n" role="status"></span> <button id="pl-reset" type="button" class="pl-btn" data-i18n="filter_reset" hidden>필터 초기화</button></div>
 </div>
 
 <div id="pl-layout">
@@ -41,20 +47,35 @@ permalink: /planner/
   <div id="pl-links" class="pl-row"></div>
   <div id="pl-actions" class="pl-row" hidden>
     <button id="pl-share" type="button" class="pl-btn" data-i18n="plan_share">🔗 코스 링크 복사</button>
+    <button id="pl-sort" type="button" class="pl-btn" data-i18n="plan_sort" hidden>📍 가까운 순서로 정리</button>
     <button id="pl-clear" type="button" class="pl-btn" data-i18n="plan_clear">초기화</button>
     <span id="pl-toast" role="status" style="font-size:0.85em; color:var(--subtext); align-self:center;"></span>
   </div>
+  <div id="pl-undo" class="pl-row" style="align-items:center; font-size:0.88em;" hidden>
+    <span id="pl-undo-msg" role="status" style="color:var(--subtext);"></span>
+    <button id="pl-undo-btn" type="button" class="pl-btn" data-i18n="plan_undo">되돌리기</button>
+  </div>
+</div>
 </div>
 
 <style>
   .pl-field, .pl-btn { font-family:inherit; color:var(--text); background:var(--input-bg); border:1px solid var(--border); border-radius:6px; }
   .pl-field { padding:0.5em 0.7em; font-size:16px; min-height:40px; box-sizing:border-box; }
+  #pl-search { flex:1 1 200px; min-width:0; }
+  #pl-pick select { flex:0 1 180px; min-width:0; }
+  #pl-found { flex:1 0 100%; display:flex; align-items:center; gap:0.6em; min-height:32px; font-size:0.85em; color:var(--subtext); }
   .pl-btn { padding:0.45em 0.9em; font-size:0.88em; cursor:pointer; }
+  .pl-btn[hidden] { display:none; }
   .pl-btn:hover { background:var(--link-hover); }
   .pl-note { margin:0 0 0.7em; padding:0.55em 0.8em; border:1px solid var(--border); border-radius:8px; background:var(--box-bg); font-size:0.88em; }
   .pl-row { display:flex; gap:0.5em; flex-wrap:wrap; margin:0.5em 0; }
   .pl-row[hidden] { display:none; }
   #pl-layout { display:flex; gap:0.8em; align-items:stretch; }
+  #pl-root { display:flex; flex-direction:column; overflow-anchor:none; }
+  #pl-pick-head { display:none; flex:1 0 100%; }
+  /* 담은 코스가 있는 채로 열면 코스가 맨 위 */
+  #pl-root.has-plan #pl-plan { order:-1; margin:0 0 1.2em !important; }
+  #pl-root.has-plan #pl-pick-head { display:block; }
   #pl-list { flex:0 0 260px; box-sizing:border-box; height:520px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; padding:0.4em; }
   #pl-map { flex:1; min-width:0; box-sizing:border-box; height:520px; border-radius:8px; border:1px solid var(--border); }
   #pl-list label { display:flex; gap:0.4em; align-items:flex-start; padding:0.25em 0.3em; border-radius:5px; cursor:pointer; font-size:0.85em; line-height:1.3; }
@@ -67,16 +88,27 @@ permalink: /planner/
   #pl-route button { flex:0 0 auto; width:32px; height:32px; padding:0; border:1px solid var(--border); border-radius:6px; background:var(--input-bg); color:var(--text); cursor:pointer; font-size:14px; line-height:1; }
   #pl-route button:disabled { opacity:0.3; cursor:default; }
   #pl-route .pl-hop { font-size:0.82em; color:var(--subtext); margin:0.2em 0 0; }
+  /* 손잡이에서만 터치 스크롤을 막는다 — 이름·버튼 쪽은 평소처럼 스크롤된다 */
+  #pl-route .pl-grip { flex:0 0 auto; width:24px; height:32px; display:flex; align-items:center; justify-content:center; color:var(--subtext); font-size:18px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  #pl-route li.pl-dragging { position:relative; z-index:5; background:var(--box-bg); border-radius:6px; box-shadow:0 2px 10px rgba(0,0,0,0.35); }
+  #pl-route li.pl-dragging .pl-grip { cursor:grabbing; }
+  .pl-drop { position:fixed; height:3px; background:#c9184a; border-radius:2px; pointer-events:none; z-index:10; }
   #pl-links a { padding:0.5em 1em; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.9em; }
   #pl-links a::after { content:none !important; }
   #pl-links a.kakao { background:#fee500; color:#191919; }
   #pl-links a.naver { background:#03c75a; color:#fff; }
   #pl-links a.google { background:#1a73e8; color:#fff; }
   .pl-num-icon { background:#c9184a; color:#fff; border-radius:50%; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,0.4); }
-  @media (max-width:700px){ #pl-layout { flex-direction:column; } #pl-list { flex:none; height:220px; } #pl-map { flex:none; width:100%; height:340px; } }
+  @media (max-width:700px){ #pl-search { flex-basis:100%; } #pl-pick select { flex:1 1 40%; }
+    #pl-layout { flex-direction:column; } #pl-list { flex:none; height:220px; } #pl-map { flex:none; width:100%; height:340px; }
+    #pl-root.has-plan #pl-layout { display:contents; }
+    #pl-root.has-plan #pl-map { order:-1; height:260px; margin-bottom:1.2em; }
+    #pl-root.has-plan #pl-plan { order:-2; } }
 </style>
 
 {% include map_tiles.html %}
+{% include search_alias.html %}
+{% include area_filter.html %}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -105,9 +137,10 @@ permalink: /planner/
 
   var ALL = [], plan = [], markers = [], line = null;
   var shared = false;   // 공유 링크로 연 코스 — 저장을 누르기 전에는 이 브라우저의 코스를 덮어쓰지 않는다
+  var undo = null;      // 초기화·순서 정리 직전의 코스. 다른 변경이 생기면 버린다
   var KEY = 'fimCourse';
   function $(id) { return document.getElementById(id); }
-  var listEl = $('pl-list'), routeEl = $('pl-route'), countrySel = $('pl-country'), searchEl = $('pl-search');
+  var listEl = $('pl-list'), routeEl = $('pl-route'), areaSel = $('pl-area'), typeSel = $('pl-type'), memberSel = $('pl-member'), searchEl = $('pl-search');
 
   // 현재 언어의 장소 이름 (i18n.html FimPlaceName — 일본어 이름 → 영어 이름 → 원제). 2026-09-29, 전에는 늘 원제만
   var plName = window.FimPlaceName;
@@ -120,11 +153,22 @@ permalink: /planner/
   }
 
   function renderList() {
-    var cc = countrySel.value, q = (searchEl.value || '').trim().toLowerCase();
-    listEl.innerHTML = ALL.filter(function (p) {
-      if (cc && p.country !== cc && TO_GROUP[p.country] !== cc) return false;
-      return !q || plName(p).toLowerCase().indexOf(q) !== -1;
-    }).map(function (p) {
+    var parts = FimAlias.parts(searchEl.value), area = areaSel.value, type = typeSel.value, m = memberSel.value;
+    var found = ALL.filter(function (p) {
+      if (!FimArea.match(p.__row, area, type)) return false;
+      // 멤버 태그가 없는 곳 = 전원 (지도와 같은 규칙)
+      if (m && p.members.length && p.members.indexOf(m) === -1) return false;
+      if (!parts.length) return true;
+      if (!p.__text) p.__text = FimAlias.text([p.title, p.name_en, p.name_ja, p.business, p.address, p.address_en, where(p)].concat(p.tags || [], p.members || []));
+      return FimAlias.all(parts, p.__text);
+    });
+    $('pl-found-n').textContent = window.FimLang !== 'ko' ? FimPlural(found.length, 'place') : found.length + '곳';
+    $('pl-reset').hidden = !(parts.length || area || type || m);
+    if (!found.length) {
+      listEl.innerHTML = '<p style="margin:0.6em; font-size:0.85em; color:var(--subtext);">' + FimT('term_none', '조건에 맞는 장소가 없습니다.') + '</p>';
+      return;
+    }
+    listEl.innerHTML = found.map(function (p) {
       return '<label><input type="checkbox" data-id="' + p.id + '"' + (plan.indexOf(p) !== -1 ? ' checked' : '') + '><span>' + plName(p) +
         (where(p) ? ' <span style="color:var(--subtext); font-size:0.85em;">(' + where(p) + ')</span>' : '') + '</span></label>';
     }).join('');
@@ -202,12 +246,17 @@ permalink: /planner/
     $('pl-count').textContent = plan.length ? (window.FimLang !== 'ko' ? FimPlural(plan.length, 'place') : plan.length + '곳') : '';
     $('pl-empty').hidden = plan.length > 0;
     $('pl-actions').hidden = !plan.length;
+    $('pl-sort').hidden = plan.length < 3;
     $('pl-toast').textContent = '';
+    $('pl-undo').hidden = !undo;
+    endDrag(false);
+    // 키보드로는 ↑ ↓ 버튼으로 옮기므로 손잡이는 포커스를 받지 않는다
+    var grip = '<span class="pl-grip" aria-hidden="true" title="' + FimT('plan_drag', '끌어서 순서 바꾸기') + '">⠿</span>';
     function btn(act, i, sign, label, off) {
       return '<button type="button" data-act="' + act + '" data-i="' + i + '" aria-label="' + label + '" title="' + label + '"' + (off ? ' disabled' : '') + '>' + sign + '</button>';
     }
     routeEl.innerHTML = plan.map(function (p, i) {
-      return '<li><div class="pl-stop"><a class="internal-link" href="' + p.url + '">' + plName(p) + '</a>' +
+      return '<li><div class="pl-stop">' + (plan.length > 1 ? grip : '') + '<a class="internal-link" href="' + p.url + '">' + plName(p) + '</a>' +
         btn('up', i, '↑', FimT('plan_up', '위로'), i === 0) +
         btn('down', i, '↓', FimT('plan_down', '아래로'), i === plan.length - 1) +
         btn('rm', i, '✕', FimT('plan_remove', '빼기')) + '</div>' +
@@ -226,7 +275,76 @@ permalink: /planner/
     if (lls.length > 1) line = L.polyline(lls, { color: '#c9184a', weight: 3, dashArray: '6 6', opacity: 0.8 }).addTo(map);
     if (lls.length) map.fitBounds(L.latLngBounds(lls), { padding: [40, 40], maxZoom: 14 });
   }
-  function changed() { save(); renderPlan(); }
+  // 코스가 목록보다 위에 있으면 담고 뺄 때 목록이 밀린다 — 보던 자리를 지킨다
+  // prev·msg 를 주면 그 직전 코스로 '되돌리기'를 띄운다
+  function changed(prev, msg) {
+    var top = listEl.getBoundingClientRect().top;
+    undo = prev || null;
+    if (undo) $('pl-undo-msg').textContent = msg;
+    save(); renderPlan();
+    var moved = listEl.getBoundingClientRect().top - top;
+    if (moved && top < window.innerHeight && $('pl-root').classList.contains('has-plan')) window.scrollBy(0, moved);
+  }
+
+  // ── 순서 정리: 첫 장소는 출발지로 두고 직선거리 합이 가장 짧은 순서. 나라를 바꿀 때마다 지구 둘레보다 큰 값을 더해
+  // 나라 전환 횟수를 먼저 줄이고(같은 나라끼리 붙인다) 그다음 거리를 줄인다
+  function cost(a, b) {
+    return L.latLng(a.lat, a.lng).distanceTo(L.latLng(b.lat, b.lng)) + (a.country !== b.country ? 1e8 : 0);
+  }
+  function pathCost(order, d) {
+    var s = 0;
+    for (var i = 1; i < order.length; i++) s += d[order[i - 1]][order[i]];
+    return s;
+  }
+  // 경유지 12곳까지는 전부 따져 본다(비트 DP), 그보다 많으면 2-opt 로 다듬는다
+  function exact(n, d) {
+    var m = n - 1, full = 1 << m, best = [], from = [];
+    for (var s = 0; s < full; s++) { best.push(new Float64Array(m).fill(Infinity)); from.push(new Int8Array(m).fill(-1)); }
+    for (var j = 0; j < m; j++) best[1 << j][j] = d[0][j + 1];
+    for (s = 1; s < full; s++) for (j = 0; j < m; j++) {
+      var cur = best[s][j];
+      if (!(s & (1 << j)) || cur === Infinity) continue;
+      for (var k = 0; k < m; k++) {
+        if (s & (1 << k)) continue;
+        var t = s | (1 << k), v = cur + d[j + 1][k + 1];
+        if (v < best[t][k]) { best[t][k] = v; from[t][k] = j; }
+      }
+    }
+    var end = 0;
+    for (j = 1; j < m; j++) if (best[full - 1][j] < best[full - 1][end]) end = j;
+    var order = [], st = full - 1;
+    while (end !== -1) { order.unshift(end + 1); var p = from[st][end]; st ^= 1 << end; end = p; }
+    return [0].concat(order);
+  }
+  function twoOpt(order, d) {
+    var n = order.length, better = true;
+    while (better) {
+      better = false;
+      for (var i = 1; i < n - 1; i++) for (var j = i + 1; j < n; j++) {
+        var a = order[i - 1], b = order[i], c = order[j], e = j + 1 < n ? order[j + 1] : -1;
+        var delta = d[a][c] - d[a][b] + (e < 0 ? 0 : d[b][e] - d[c][e]);
+        if (delta < -0.01) { order = order.slice(0, i).concat(order.slice(i, j + 1).reverse(), order.slice(j + 1)); better = true; }
+      }
+    }
+    return order;
+  }
+  function shortest() {
+    var n = plan.length, d = plan.map(function (a) { return plan.map(function (b) { return cost(a, b); }); });
+    var now = plan.map(function (p, i) { return i; }), best;
+    if (n - 1 <= 12) best = exact(n, d);
+    else {
+      var near = [0], left = now.slice(1);
+      while (left.length) {
+        var last = near[near.length - 1], k = 0;
+        for (var i = 1; i < left.length; i++) if (d[last][left[i]] < d[last][left[k]]) k = i;
+        near.push(left.splice(k, 1)[0]);
+      }
+      var x = twoOpt(near, d), y = twoOpt(now, d);
+      best = pathCost(x, d) < pathCost(y, d) ? x : y;
+    }
+    // 지금 순서보다 1m 넘게 짧아질 때만 바꾼다
+    return pathCost(best, d) < pathCost(now, d) - 1 ? best.map(function (i) { return plan[i]; }) : null;
+  }
 
   listEl.addEventListener('change', function (e) {
     var id = e.target.getAttribute('data-id');
@@ -236,6 +354,73 @@ permalink: /planner/
     else { plan = plan.filter(function (x) { return x !== p; }); }
     changed();
   });
+  // ── 손잡이로 끌어 순서 바꾸기 (마우스·터치 공통 Pointer Events)
+  var drag = null;
+  function dragUpdate() {
+    var d = drag, y = d.y, lis = routeEl.children, to = 0, mark = null, last = null;
+    d.li.style.transform = 'translateY(' + (y - d.startY + window.scrollY - d.startScroll) + 'px)';
+    for (var i = 0; i < lis.length; i++) {
+      if (i === d.from) continue;
+      var r = lis[i].getBoundingClientRect();
+      if (y > r.top + r.height / 2) { to++; last = r; } else if (!mark) mark = r;
+    }
+    d.to = to;
+    var box = routeEl.getBoundingClientRect();
+    d.line.style.top = ((mark ? mark.top - 3 : last.bottom + 1)) + 'px';
+    d.line.style.left = box.left + 'px';
+    d.line.style.width = box.width + 'px';
+  }
+  // 화면 위·아래 끝에 가까이 가면 창을 스크롤해, 화면보다 긴 코스도 한 번에 옮긴다
+  function dragTick() {
+    var d = drag, edge = 70, v = 0;
+    if (!d) return;
+    if (d.y < edge) v = -Math.min(20, (edge - d.y) / 3);
+    else if (d.y > window.innerHeight - edge) v = Math.min(20, (d.y - window.innerHeight + edge) / 3);
+    if (v) { window.scrollBy(0, v); dragUpdate(); }
+    d.raf = requestAnimationFrame(dragTick);
+  }
+  function dragMove(e) { if (drag && e.pointerId === drag.id) { drag.y = e.clientY; dragUpdate(); } }
+  function dragUp(e) { if (drag && e.pointerId === drag.id) endDrag(true); }
+  function dragCancel() { endDrag(false); }
+  function dragKey(e) { if (e.key === 'Escape') { e.preventDefault(); endDrag(false); } }
+  function dragHidden() { if (document.hidden) endDrag(false); }
+  function endDrag(commit) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    cancelAnimationFrame(d.raf);
+    d.li.classList.remove('pl-dragging'); d.li.style.transform = '';
+    d.line.remove();
+    document.removeEventListener('pointermove', dragMove);
+    document.removeEventListener('pointerup', dragUp);
+    document.removeEventListener('pointercancel', dragCancel);
+    document.removeEventListener('keydown', dragKey, true);
+    document.removeEventListener('visibilitychange', dragHidden);
+    window.removeEventListener('blur', dragCancel);
+    if (commit && d.to !== d.from) { plan.splice(d.to, 0, plan.splice(d.from, 1)[0]); changed(); }
+  }
+  routeEl.addEventListener('pointerdown', function (e) {
+    var g = e.target.closest('.pl-grip');
+    if (!g || drag) return;
+    if (e.pointerType === 'mouse' && e.button) return;
+    e.preventDefault();
+    var li = g.closest('li');
+    try { g.setPointerCapture(e.pointerId); } catch (err) {}
+    drag = { id: e.pointerId, li: li, from: Array.prototype.indexOf.call(routeEl.children, li),
+      startY: e.clientY, y: e.clientY, startScroll: window.scrollY, line: document.createElement('div') };
+    drag.to = drag.from;
+    drag.line.className = 'pl-drop';
+    document.body.appendChild(drag.line);
+    li.classList.add('pl-dragging');
+    document.addEventListener('pointermove', dragMove);
+    document.addEventListener('pointerup', dragUp);
+    document.addEventListener('pointercancel', dragCancel);
+    document.addEventListener('keydown', dragKey, true);
+    document.addEventListener('visibilitychange', dragHidden);
+    window.addEventListener('blur', dragCancel);
+    dragUpdate();
+    drag.raf = requestAnimationFrame(dragTick);
+  });
+  routeEl.addEventListener('contextmenu', function (e) { if (e.target.closest('.pl-grip')) e.preventDefault(); });
   routeEl.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-act]');
     if (!b) return;
@@ -248,7 +433,23 @@ permalink: /planner/
     var again = routeEl.querySelector('button[data-act="' + act + '"][data-i="' + j + '"]');
     if (again) again.focus();
   });
-  $('pl-clear').addEventListener('click', function () { plan = []; changed(); renderList(); });
+  $('pl-clear').addEventListener('click', function () {
+    var prev = plan;
+    plan = []; changed(prev, FimT('plan_cleared', '코스를 비웠습니다.')); renderList();
+    $('pl-undo-btn').focus();
+  });
+  $('pl-sort').addEventListener('click', function () {
+    var next = shortest();
+    if (!next) { $('pl-toast').textContent = FimT('plan_sort_same', '이미 가장 짧은 순서입니다.'); return; }
+    var prev = plan;
+    plan = next; changed(prev, FimT('plan_sorted', '가까운 순서로 정리했습니다.'));
+  });
+  $('pl-undo-btn').addEventListener('click', function () {
+    if (!undo) return;
+    var was = !plan.length;
+    plan = undo; changed(); renderList();
+    $(was ? 'pl-clear' : 'pl-sort').focus();
+  });
   $('pl-share').addEventListener('click', function () {
     var url = location.origin + location.pathname + '?c=' + plan.map(function (p) { return p.id; }).join(',');
     navigator.clipboard.writeText(url).then(function () {
@@ -257,14 +458,20 @@ permalink: /planner/
   });
   function leaveShared() { history.replaceState(null, '', location.pathname); shared = false; $('pl-shared').hidden = true; }
   $('pl-keep').addEventListener('click', function () { leaveShared(); save(); });
-  $('pl-mine').addEventListener('click', function () { leaveShared(); load(saved()); renderPlan(); renderList(); });
+  $('pl-mine').addEventListener('click', function () { leaveShared(); load(saved()); undo = null; renderPlan(); renderList(); });
   try { if (localStorage.getItem('fimKrMap') === 'naver') $('pl-krmap').value = 'naver'; } catch (e) {}
   $('pl-krmap').addEventListener('change', function () {
     try { localStorage.setItem('fimKrMap', krMap()); } catch (e) {}
     renderPlan();
   });
-  countrySel.addEventListener('change', renderList);
-  searchEl.addEventListener('input', renderList);
+  // 조건이 바뀌면 목록을 처음부터 보여 준다
+  function refilter() { renderList(); listEl.scrollTop = 0; }
+  [areaSel, typeSel, memberSel].forEach(function (s) { s.addEventListener('change', refilter); });
+  searchEl.addEventListener('input', refilter);
+  $('pl-reset').addEventListener('click', function () {
+    searchEl.value = areaSel.value = typeSel.value = memberSel.value = '';
+    refilter();
+  });
 
   function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function load(csv) {
@@ -277,19 +484,23 @@ permalink: /planner/
 
   FimMap.places().then(function (d) {
     ALL = (d.places || []).filter(function (p) { return p.lat != null && !plGone(p); });
-    var ccs = {};
     ALL.forEach(function (p) {
-      var k = TO_GROUP[p.country] || p.country;
-      if (k) ccs[k] = (ccs[k] || 0) + 1;
+      var gid = TO_GROUP[p.country], g = GROUPS[gid];
+      var region = (g && g.region === 'country') ? String(LABELS[p.country] || p.country).replace(/^\S+\s+/, '') : p.region;
+      p.__row = { c: gid || p.country, cl: g ? g.label : (LABELS[p.country] || p.country), r: region || '', tags: p.tags };
     });
-    Object.keys(ccs).sort().forEach(function (c) {
-      var label = (GROUPS[c] && GROUPS[c].label) || LABELS[c] || c;
-      countrySel.add(new Option(FimCountryLabel(label) + ' (' + ccs[c] + ')', c));
+    var rows = ALL.map(function (p) { return p.__row; });
+    FimArea.fillArea(areaSel, rows);
+    FimArea.fillType(typeSel, rows);
+    {{ site.data.all_members | map: 'name' | jsonify }}.forEach(function (m) {
+      var n = ALL.filter(function (p) { return !p.members.length || p.members.indexOf(m) !== -1; }).length;
+      memberSel.add(new Option(FimMember(m) + ' (' + n + ')', m));
     });
     var c = new URLSearchParams(location.search).get('c');
     shared = !!c && c !== saved();
     $('pl-shared').hidden = !shared;
     load(c || saved());
+    if (plan.length) { $('pl-root').classList.add('has-plan'); map.invalidateSize(); }
     renderList(); renderPlan();
   });
 })();

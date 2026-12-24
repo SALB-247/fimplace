@@ -1,0 +1,62 @@
+<!-- 맨 위로: 화면 높이의 1.5배 넘게 내려왔을 때만 보인다.
+     버튼 자리 밑에 지도·버튼·입력칸·임베드가 오면 감춘다 — 떠 있는 버튼이 그것들을 가리거나 대신 눌리지 않게. -->
+<button type="button" id="fim-top" class="fim-top" hidden aria-label="맨 위로" title="맨 위로"
+        data-i18n-aria="top_button" data-i18n-title="top_button"><span aria-hidden="true">↑</span></button>
+<style>
+  .fim-top { position:fixed; z-index:900;
+             right:calc(1em + env(safe-area-inset-right, 0px)); bottom:calc(1em + env(safe-area-inset-bottom, 0px));
+             width:2.75em; height:2.75em; padding:0; border-radius:50%;
+             border:1px solid var(--border); background:var(--box-bg); color:var(--text);
+             font-size:1rem; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.18);
+             transition:opacity .15s, border-color .12s; }
+  .fim-top span { font-size:1.25em; font-weight:700; }
+  .fim-top:hover, .fim-top:focus-visible { border-color:var(--primary); color:var(--primary); }
+  .fim-top[hidden] { display:none; }
+  @media (prefers-reduced-motion: reduce) { .fim-top { transition:none; } }
+</style>
+<script>
+(function () {
+  var btn = document.getElementById('fim-top');
+  if (!btn) return;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var BLOCK = 'button, input, select, textarea, iframe, [role="button"], .leaflet-container';
+  var queued = false;
+
+  // 버튼이 놓일 자리(오른쪽 아래) 밑에 누를 것이 있는지 — 버튼을 감춘 채로 재야 버튼 자신에 막히지 않는다
+  function covers() {
+    var r = btn.getBoundingClientRect();
+    var pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 2, r.top + 2], [r.right - 2, r.top + 2],
+               [r.left + 2, r.bottom - 2], [r.right - 2, r.bottom - 2]];
+    for (var i = 0; i < pts.length; i++) {
+      var stack = document.elementsFromPoint(pts[i][0], pts[i][1]);
+      for (var j = 0; j < stack.length; j++) {
+        var el = stack[j];
+        if (el === btn || btn.contains(el)) continue;
+        if (el.closest && el.closest(BLOCK)) return true;
+      }
+    }
+    return false;
+  }
+
+  function update() {
+    queued = false;
+    var far = window.scrollY > window.innerHeight * 1.5;
+    if (!far) { btn.hidden = true; return; }
+    btn.hidden = false;
+    btn.style.visibility = 'hidden';   // 자리를 잡아 놓고 밑을 잰다
+    var blocked = covers();
+    btn.style.visibility = '';
+    btn.hidden = blocked;
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  // 댓글·지도 임베드처럼 늦게 커지는 것이 버튼 밑으로 들어와도 다시 잰다
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: (reduce && reduce.matches) ? 'auto' : 'smooth' });
+  });
+  queue();
+})();
+</script>

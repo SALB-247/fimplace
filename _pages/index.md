@@ -54,6 +54,22 @@ permalink: /
   </a>
 </div>
 
+<!-- 멤버별 바로가기: 노트의 .member-chip 색·이모지와 같다 (_layouts/note.html) -->
+<style>
+  .fim-members { display:flex; flex-wrap:wrap; gap:0.45em; margin:0.5em 0 1.4em; }
+  .fim-members .member-chip { font-size:0.92em; padding:0.4em 0.95em; font-weight:600; }
+</style>
+<section id="home-members">
+<strong data-i18n="home_members">멤버별로 보기</strong>
+<div class="fim-members">
+{%- assign home_members = "사쿠라:🌸,김채원:🐯,허윤진:🐍,카즈하:🦢,홍은채:🐥" | split: "," -%}
+{%- for pair in home_members -%}
+  {%- assign kv = pair | split: ":" %}
+<a class="member-chip member-{{ kv[0] }}" href="{{ site.baseurl }}/member/{{ kv[0] | url_encode }}/">{{ kv[1] }} <span class="i18n-member" data-m="{{ kv[0] }}">{{ kv[0] }}</span></a>
+{%- endfor %}
+</div>
+</section>
+
 <script>
 // 홈에서 쓰는 JSON 은 한 번만 받아 공유한다 (모음 카드 + 최근 일정)
 window.FimJson = function (name) {
@@ -598,6 +614,51 @@ window.FimJson = function (name) {
     var html = picked.map(render).join('');
     document.getElementById('upcoming-events').innerHTML = html || ('<li>' +
       (LANG !== 'ko' ? window.FimT('home_no_events', '') : '표시할 일정이 없습니다.') + '</li>');
+  });
+})();
+</script>
+
+<!-- 새로 추가된 장소: 노트가 사이트에 처음 올라온 날(git 최초 커밋, _plugins/git_last_modified.rb 의 created_at) 순서.
+     위 '최근 일정 노트'(방문·일정 날짜 기준)와 다르다. 모음(hide_backlinks)은 뺀다.
+     한꺼번에 많이 올라온 날이 있어도 짧게 — 최근 5일, 하루에 3곳까지 보이고 나머지는 '외 N곳'. -->
+<style>
+  #home-fresh { list-style:none; padding-left:0; margin:0.4em 0 1.4em; }
+  #home-fresh > li { display:flex; flex-wrap:wrap; align-items:baseline; gap:0.15em 0.8em;
+                     padding:0.5em 0; border-bottom:1px solid var(--border); }
+  #home-fresh > li:last-child { border-bottom:none; }
+  #home-fresh .when { flex:0 0 auto; font-size:0.78em; color:var(--subtext); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  #home-fresh .names { flex:1 1 14em; min-width:0; word-break:keep-all; overflow-wrap:anywhere; }
+  #home-fresh .more { font-size:0.85em; color:var(--subtext); white-space:nowrap; }
+</style>
+{%- assign fresh_notes = site.notes | where_exp: "n", "n.hide_backlinks != true" | sort: "created_at" | reverse -%}
+{%- assign fresh_days = fresh_notes | group_by_exp: "n", "n.created_at | date: '%Y-%m-%d'" %}
+
+<strong data-i18n="home_fresh">새로 추가된 장소</strong>
+
+<ul id="home-fresh">
+{%- for day in fresh_days limit: 5 %}
+<li><span class="when">{{ day.name }}</span><span class="names">
+  {%- for n in day.items limit: 3 -%}
+    {%- unless forloop.first %} · {% endunless -%}
+    <a class="internal-link" href="{{ site.baseurl }}{{ n.url }}"{% if n.name_en and n.name_en != '' %} data-name-en="{{ n.name_en | escape }}"{% endif %}{% if n.name_ja and n.name_ja != '' %} data-name-ja="{{ n.name_ja | escape }}"{% endif %}>{{ n.title | escape }}</a>
+  {%- endfor -%}
+  {%- if day.size > 3 %} <span class="more" data-n="{{ day.size | minus: 3 }}">외 {{ day.size | minus: 3 }}곳</span>{% endif -%}
+</span></li>
+{%- endfor %}
+</ul>
+
+<script>
+// 멤버 칩·새로 추가된 장소의 이름을 화면 언어로 (i18n.html)
+(function () {
+  if (!window.FimLang || window.FimLang === 'ko') return;
+  document.querySelectorAll('#home-members .i18n-member').forEach(function (el) {
+    el.textContent = window.FimMember(el.getAttribute('data-m'));
+  });
+  document.querySelectorAll('#home-fresh a').forEach(function (a) {
+    a.textContent = window.FimPlaceName({ title: a.textContent, name_en: a.getAttribute('data-name-en'), name_ja: a.getAttribute('data-name-ja') });
+  });
+  document.querySelectorAll('#home-fresh .more').forEach(function (el) {
+    el.textContent = window.FimFmt(window.FimT('home_fresh_more', el.textContent), [el.getAttribute('data-n')]);
   });
 })();
 </script>

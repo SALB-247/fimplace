@@ -95,3 +95,14 @@ module SearchIndexer
     end
   end
 end
+
+# 검색 필터용 나라·지역 — 지도와 같은 기준(TermPages.place_table). places 가 생성 단계 끝에 생기므로 렌더 직전에 붙인다
+Jekyll::Hooks.register :site, :pre_render do |site|
+  table = TermPages.place_table(site)
+  Array(site.data['search_index']).each do |it|
+    pl = table[it['url'].delete_prefix(site.baseurl.to_s)] or next
+    it['c'] = pl['country']
+    it['cl'] = pl['country_label']
+    it['r'] = pl['region']
+  end
+end

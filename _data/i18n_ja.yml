@@ -14,7 +14,7 @@ ui:
   theme_toggle: ダークモード切替
   map_title: FimPlace マップ
   map_intro: LE SSERAFIM ゆかりの場所をひとつの地図に。国 → 地域 → カテゴリ → サブカテゴリ → メンバーで絞り込めます。
-  map_search_placeholder: 🔎 この地図から名前で探す
+  map_search_placeholder: 🔎 場所を検索
   filter_reset: フィルターをリセット
   filter_show_ended: 終了・閉店した場所も表示
   filter_country_all: 🌏 すべて
@@ -57,6 +57,14 @@ ui:
   tags_not_built: タグのカテゴリデータがまだ生成されていません。
   members_none: メンバー情報のあるノートがまだありません。
   search_input_placeholder: 例）SAKURA カフェ 龍山
+  search_sort_aria: 並べ替え
+  search_sort_rel: ↕️ 関連順
+  search_sort_new: 🆕 新しい順
+  search_filtered_none: 選んだフィルターに合う結果がありません。解除すると %d 件表示されます。
+  # 404
+  nf_title: ページが見つかりません 🙈
+  nf_text: ページが移動したか、なくなりました。場所の名前で検索してみてください。
+  nf_home: 🏠 ホームへ
   aria_country: 国フィルター
   aria_region: 地域フィルター
   aria_category: カテゴリフィルター
@@ -85,6 +93,7 @@ ui:
   marker_all_members: 全員
   map_link_kakao: カカオマップ
   map_link_naver: NAVER マップ
+  map_link_google: Google マップ
   tl_month_tooltip: '%s · %s'
   note_updated: 最終更新 %s
   note_nearby: 📍 近くの場所
@@ -99,9 +108,9 @@ ui:
   note_graph_toggle: ノート全体のグラフ（展開）
   plan_title: ルート作成
   plan_intro: 行きたい場所を選んでルートを作れます。韓国はカカオマップか NAVER マップ、それ以外は Google マップの経路案内で開きます。ルートはこのブラウザに保存されます。
-  plan_country_all: 🌏 すべての国
   plan_search_ph: 場所名で検索...
   plan_my_route: マイルート
+  plan_add_more: 場所を追加
   plan_empty: リストから場所を選ぶと、ここに順番に追加されます。
   plan_open_gmaps: 🗺️ Google マップの経路
   plan_kakao_walk: 🚶 カカオマップ（徒歩）
@@ -123,10 +132,20 @@ ui:
   plan_shared_keep: マイルートに保存
   plan_shared_mine: マイルートを見る
   plan_gone: 閉店・終了した場所、または見つからない場所%dか所を除きました。
+  plan_sort: 📍 近い順に並べる
+  plan_sorted: 近い順に並べ替えました。
+  plan_sort_same: すでに最短の順番です。
+  plan_cleared: ルートを空にしました。
+  plan_undo: 元に戻す
+  plan_drag: ドラッグして並べ替え
   term_member_title: '%s の場所'
   term_all_tags: すべてのタグを見る
   term_all_members: すべてのメンバーを見る
-  term_updated_suffix: ' 更新'
+  term_search_ph: このリストを検索
+  term_area_all: 🌏 すべての地域
+  term_type_all: 🏷️ すべての種類
+  term_all_of: '%s すべて'
+  term_none: 条件に合う場所がありません。
   table_search_ph: この表から検索...
   table_search_aria: 表を検索
   table_empty: 一致するものがありません。
@@ -186,6 +205,16 @@ ui:
   share_toast: コピーしました！
   share_toast_short: 🔗 短縮リンクをコピーしました！
   share_toast_full: 完全な URL をコピーしました
+  zoom_open: 写真を拡大
+  zoom_dialog: 写真ビューア
+  zoom_prev: 前の写真
+  zoom_next: 次の写真
+  zoom_close: 閉じる
+  addr_copy: 📋 住所をコピー
+  addr_toast: 📋 住所をコピーしました！
+  report_link: ✉️ 閉店・情報の誤りを報告
+  report_subject: "[Fimplace 報告] %s"
+  report_body: "ノート: %s\nリンク: %s\n\n内容（閉店・住所の誤りなど）:\n"
   note_map_title: このノートに出てくる場所
   note_map_count: リンク %d / %d 件を地図に表示
   note_closed_badge: 🚫 閉店
@@ -221,6 +250,10 @@ ui:
   home_show_next: 次の公演
   home_popup_live: 🛍️ ポップアップ開催中
   home_popup_dday: 🛍️ ポップアップ D-%d
+  home_members: メンバー別に見る
+  home_fresh: 新しく追加された場所
+  home_fresh_more: "ほか%sか所"
+  top_button: ページの先頭へ
   about_title: FimPlace
   about_intro: FimPlace は LE SSERAFIM ゆかりの場所を記録するアーカイブです。公式コンテンツの撮影地、SNS に登場した場所、公演会場、メンバーが訪れたカフェなど、グループに関わる場所をまとめています。
   about_contact: 'お問い合わせ：fim.hlight@gmail.com'
@@ -231,6 +264,8 @@ ui:
   about_map: /map/ ではすべての場所をひとつの地図で見られます。国 → 地域 → カテゴリ → サブカテゴリ → メンバーで絞り込み、右上のレイヤーアイコンで地図のスタイル（VWorld 韓国 / 衛星 / OSM）を切り替えられます。
   about_label_tags: タグ
   about_tags: /tags/ ではすべてのタグとメンバーを一覧できます。
+  about_label_plan: ルート作成
+  about_plan: /planner/ では行きたい場所を選んで並べ替えられます。韓国の場所はカカオマップ・NAVER マップ、それ以外は Google マップの経路案内で開き、作ったルートはリンクで共有できます。
   about_credit_flags: '国旗の画像：'
 
 # UI 페이지 <title>
@@ -241,6 +276,7 @@ titles:
   태그: タグ
   검색: 検索
   소개: このサイトについて
+  페이지를 찾을 수 없음: ページが見つかりません
 
 members:
   사쿠라: SAKURA

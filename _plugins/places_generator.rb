@@ -16,6 +16,8 @@ module PlacesGenerator
   BUSINESS_HEADING_REGEX  = /##\s*(?:상호\s*명|상호|business|name)\s*\n+([^\n#|]+)/i
   KAKAO_PLACE_URL_REGEX   = /https?:\/\/(?:place\.)?map\.kakao\.com\/(?:place\/)?(\d+)/
   NAVER_PLACE_URL_REGEX   = /https?:\/\/(?:naver\.me\/[A-Za-z0-9]+|map\.naver\.com\/[^\s)]+)/
+  # 본문 마크다운 링크의 구글맵 (cid·단축링크·검색 주소). 임베드(iframe src)와 주석 속 링크는 빼고 본다
+  GOOGLE_MAPS_LINK_REGEX  = %r{\]\((https?://(?:maps\.google\.com/\?[^)\s]+|www\.google\.com/maps(?!/embed)[^)\s]*|maps\.app\.goo\.gl/[A-Za-z0-9_-]+|goo\.gl/maps/[A-Za-z0-9_-]+))\)}
 
   REGION_MAP = {
     '서울' => '서울', '부산' => '부산', '대구' => '대구', '인천' => '인천',
@@ -183,7 +185,8 @@ module PlacesGenerator
   def self.extract_external_urls(content)
     {
       'kakao' => content.scan(KAKAO_PLACE_URL_REGEX).flatten.first,
-      'naver' => content.scan(NAVER_PLACE_URL_REGEX).flatten.first
+      'naver' => content.scan(NAVER_PLACE_URL_REGEX).flatten.first,
+      'google' => content.gsub(/<!--.*?-->/m, '').scan(GOOGLE_MAPS_LINK_REGEX).flatten.first
     }.compact
   end
 
@@ -605,6 +608,8 @@ module PlacesGenerator
           'time_zone' => (defined?(FimTz) ? FimTz.resolve(site, note: note, venue: title, cities: tags, country: country) : nil),   # 현지 시간 모듈
           'kakao_url' => ext_urls['kakao'] ? "https://place.map.kakao.com/#{ext_urls['kakao']}" : '',
           'naver_url' => ext_urls['naver'].to_s,
+          'google_url' => ext_urls['google'] ||
+                          (country == 'kr' ? '' : "https://www.google.com/maps/search/?api=1&query=#{coords['lat']},#{coords['lng']}"),
           'country' => country,
           'region' => region,
           'ended' => ended, 'closed' => closed,
