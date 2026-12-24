@@ -597,7 +597,7 @@ module PlacesGenerator
         ended = true if closed
         date = PlacesGenerator.extract_date(note, content)
         places << {
-          'title' => title, 'url' => "#{site.baseurl}#{note.url}",
+          'id' => note.data['shortid'].to_s, 'title' => title, 'url' => "#{site.baseurl}#{note.url}",
           'lat' => coords['lat'], 'lng' => coords['lng'], 'source' => coords['source'],
           'address' => addr.to_s, 'business' => biz.to_s, 'iframe_q' => iframe_q.to_s,
           'name_en' => note.data['name_en'].to_s, 'address_en' => note.data['address_en'].to_s,   # places_en.rb (영어 모드 지도 팝업·목록)

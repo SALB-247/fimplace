@@ -72,27 +72,86 @@
     table.classList.add('collection-enhanced');
 
     // 검색창
+    var tools = document.createElement('div');
+    tools.className = 'table-tools';
     var search = document.createElement('input');
     search.type = 'search';
     search.className = 'table-search';
     search.placeholder = FimT('table_search_ph', '이 표에서 검색…');
     search.setAttribute('aria-label', FimT('table_search_aria', '표 검색'));
-    table.parentNode.insertBefore(search, table);
+    tools.appendChild(search);
+    table.parentNode.insertBefore(tools, table);
     var empty = document.createElement('div');
     empty.className = 'table-empty';
     empty.style.display = 'none';
     empty.textContent = FimT('table_empty', '검색 결과가 없습니다.');
     table.parentNode.insertBefore(empty, table.nextSibling);
-    search.addEventListener('input', function () {
+
+    // 나라별 묶음: 행에 data-group 이 있는 표(해외 SNS 장소). 묶음은 가장 최신 행 순서, 묶음 안도 표 순서(최신이 위) 그대로
+    var groups = [];
+    if (rows[0].hasAttribute('data-group')) {
+      var byKey = {};
+      rows.forEach(function (tr) {
+        var k = tr.getAttribute('data-group') || '';
+        if (!byKey[k]) { byKey[k] = { key: k, flag: tr.getAttribute('data-flag') || '', rows: [] }; groups.push(byKey[k]); }
+        byKey[k].rows.push(tr);
+      });
+      groups.forEach(function (g, gi) {
+        var h = document.createElement('tr');
+        h.className = 'grp-row';
+        var td = document.createElement('td');
+        td.colSpan = headers.length;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'grp-btn';
+        var name = g.key ? (window.FimTag ? FimTag(g.key) : g.key) : FimT('table_group_other', '기타');
+        b.innerHTML = '<span class="grp-arrow" aria-hidden="true">▸</span><span>' + esc((g.flag ? g.flag + ' ' : '') + name) + '</span><span class="grp-n"></span>';
+        td.appendChild(b);
+        h.appendChild(td);
+        g.head = h; g.btn = b; g.open = gi === 0;
+        b.addEventListener('click', function () { g.open = !g.open; apply(); });
+        tbody.appendChild(h);
+        g.rows.forEach(function (r) { tbody.appendChild(r); });
+      });
+      var all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'grp-all';
+      tools.appendChild(all);
+      all.addEventListener('click', function () {
+        var open = !groups.every(function (g) { return g.open; });
+        groups.forEach(function (g) { g.open = open; });
+        apply();
+      });
+    }
+
+    // 검색어가 있으면 접힌 묶음도 뒤져 맞는 행을 보여 준다. 검색어를 지우면 접기 상태로 돌아간다
+    function apply() {
       var q = search.value.trim().toLowerCase();
       var shown = 0;
       rows.forEach(function (tr) {
         var ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
         tr.style.display = ok ? '' : 'none';
+        tr._hit = ok;
+        tr.classList.remove('grp-hide');
         if (ok) shown++;
       });
+      groups.forEach(function (g) {
+        var hits = g.rows.filter(function (r) { return r._hit; }).length;
+        var open = q ? hits > 0 : g.open;
+        g.head.style.display = hits ? '' : 'none';
+        g.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        g.btn.querySelector('.grp-n').textContent = q ? hits + ' / ' + g.rows.length : g.rows.length;
+        if (!open) g.rows.forEach(function (r) { r.classList.add('grp-hide'); });
+      });
+      if (all) {
+        all.hidden = !!q;
+        all.textContent = groups.every(function (g) { return g.open; })
+          ? FimT('table_group_collapse', '모두 접기') : FimT('table_group_expand', '모두 펼치기');
+      }
       empty.style.display = shown ? 'none' : '';
-    });
+    }
+    search.addEventListener('input', apply);
+    if (groups.length) apply();
 
     // 정렬 (헤더 클릭 토글)
     var state = {};
@@ -102,6 +161,13 @@
       ind.textContent = '⇅';
       th.appendChild(ind);
       th.addEventListener('click', function () {
+        // 정렬하면 나라 묶음을 풀고 한 표로 본다
+        if (groups.length) {
+          groups.forEach(function (g) { tbody.removeChild(g.head); });
+          groups = [];
+          if (all) { tools.removeChild(all); all = null; }
+          apply();
+        }
         var asc = state[idx] = !state[idx];
         rows.sort(function (a, b) {
           var x = a.children[idx] ? a.children[idx].textContent.trim() : '';

@@ -22,6 +22,22 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
 
 <div id="search-meta" style="font-size: 0.85em; color: var(--subtext); margin-bottom: 1em;"></div>
 
+<div id="search-none" class="search-none" hidden>
+  <p data-i18n="search_none_tip">단어를 줄이거나 다른 표기(영어 이름·멤버 이름·지역)로 다시 찾아 보세요. 가게 이름·주소·태그·멤버·영상 제목으로 찾을 수 있습니다.</p>
+  <p id="search-none-words" hidden></p>
+  <p class="search-none-links">
+    <a class="internal-link" id="search-none-map" href="{{ site.baseurl }}/map/" data-i18n="search_none_map">🗺️ 지도에서 둘러보기</a>
+    <a class="internal-link" href="{{ site.baseurl }}/tags/" data-i18n="search_none_tags">#️⃣ 태그로 찾기</a>
+  </p>
+</div>
+<style>
+  .search-none { font-size:0.9em; padding:0.8em 1em; border:1px solid var(--border); border-radius:8px; background:var(--box-bg); margin-bottom:1em; }
+  .search-none p { margin:0.3em 0; }
+  .search-none-links { display:flex; gap:0.6em; flex-wrap:wrap; }
+  .search-none-links a, #search-none-words a { padding:0.3em 0.8em; border:1px solid var(--border); border-radius:999px; background:var(--input-bg); }
+  #search-none-words a { display:inline-block; margin:0.15em 0.2em 0.15em 0; }
+</style>
+
 <ul id="search-results" class="result-list"></ul>
 
 <script>
@@ -29,6 +45,8 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
   var input = document.getElementById('search-input');
   var meta  = document.getElementById('search-meta');
   var ul    = document.getElementById('search-results');
+  var none  = document.getElementById('search-none');
+  var noneWords = document.getElementById('search-none-words');
   var INDEX = null;
 
   // 한 태그·멤버의 모든 언어 표기 + 검색 별칭(일본 팬이 쓰는 한자·가타카나 이름)
@@ -54,6 +72,7 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
             membersN:  normalize((item.members || []).join(' ')) + ' ' +
                        normalize((item.members || []).map(allOf('members')).join(' ')),
             addressN:  normalize(item.address || '') + ' ' + normalize(item.address_en || ''),
+            viaN:      normalize(item.via || ''),
             bodyN:     normalize(item.excerpt || '')
           };
         });
@@ -79,6 +98,7 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
     if (idx.tagsN.indexOf(part)     !== -1) return  60;
     if (idx.membersN.indexOf(part)  !== -1) return  50;
     if (idx.addressN.indexOf(part)  !== -1) return  40;
+    if (idx.viaN.indexOf(part)      !== -1) return  30;
     if (idx.bodyN.indexOf(part)     !== -1) return  20;
     return 0;
   }
@@ -100,6 +120,24 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
     });
   }
 
+  // 결과가 0개일 때: 다음에 할 일 (단어 하나씩 찾기·지도 이름 검색·태그 목록)
+  function renderNone(n, words, idx) {
+    none.hidden = n > 0;
+    if (n > 0) return;
+    var q = words.join(' ');
+    document.getElementById('search-none-map').href = '{{ site.baseurl }}/map/?q=' + encodeURIComponent(q);
+    var singles = [];
+    if (words.length > 1) {
+      words.forEach(function (w) {
+        var c = 0;
+        for (var i = 0; i < idx.length; i++) { if (partScore(normalize(w), idx[i]) > 0) c++; }
+        if (c > 0) singles.push('<a class="internal-link" href="?q=' + encodeURIComponent(w) + '">' + escapeHtml(w) + ' (' + c + ')</a>');
+      });
+    }
+    noneWords.hidden = !singles.length;
+    noneWords.innerHTML = singles.length ? escapeHtml(FimT('search_none_words', '한 단어로 찾기:')) + ' ' + singles.join('') : '';
+  }
+
   function render(q) {
     var qNFC = (q || '').normalize ? q.normalize('NFC') : (q || '');
     var rawParts = qNFC.toLowerCase().split(/\s+/).filter(Boolean);
@@ -108,6 +146,7 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
     if (parts.length === 0) {
       meta.textContent = '';
       ul.innerHTML = '';
+      none.hidden = true;
       return;
     }
     loadIndex(function (idx) {
@@ -118,6 +157,7 @@ description: 르세라핌이 다녀간 카페·음식점·촬영지를 이름, �
       }
       hits.sort(function (a, b) { return b.s - a.s; });
       hits = hits.slice(0, 100);
+      renderNone(hits.length, rawParts, idx);
 
       meta.textContent = window.FimLang !== 'ko'
         ? FimFmt(FimT(hits.length === 1 ? 'search_count_one' : 'search_count', ''), [hits.length, idx.length])

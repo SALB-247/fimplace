@@ -96,6 +96,33 @@
   d: "m/1784373991_1600.webp"
   dw: 850
   dh: 892
+"250130_monomansion.png":
+  d: "m/250130_monomansion_1600.webp"
+  dw: 1067
+  dh: 1600
+  m: "m/250130_monomansion_1200.webp"
+  mw: 800
+  mh: 1200
+"250215_predmua.jpg":
+  d: "m/250215_predmua_1600.webp"
+  dw: 1600
+  dh: 1200
+  m: "m/250215_predmua_1200.webp"
+  mw: 1200
+  mh: 900
+  og: "m/250215_predmua_og.jpg"
+  ogw: 1200
+  ogh: 900
+"250223_hongbaksa.jpg":
+  d: "m/250223_hongbaksa_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/250223_hongbaksa_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/250223_hongbaksa_og.jpg"
+  ogw: 900
+  ogh: 1200
 "250413_GEB.png":
   d: "m/250413_GEB_1600.webp"
   dw: 899
@@ -106,6 +133,23 @@
   og: "m/250413_GEB_og.jpg"
   ogw: 674
   ogh: 1200
+"250421_mamas_1.jpg":
+  d: "m/250421_mamas_1_1600.webp"
+  dw: 1600
+  dh: 1476
+  m: "m/250421_mamas_1_1200.webp"
+  mw: 1200
+  mh: 1107
+  og: "m/250421_mamas_1_og.jpg"
+  ogw: 1200
+  ogh: 1107
+"250421_mamas_2.jpg":
+  d: "m/250421_mamas_2_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/250421_mamas_2_1200.webp"
+  mw: 900
+  mh: 1200
 "250603_1.png":
   d: "m/250603_1_1600.webp"
   dw: 1600
@@ -192,6 +236,74 @@
   d: "m/250710_1600.webp"
   dw: 757
   dh: 930
+"250718_qinglou_1.jpg":
+  d: "m/250718_qinglou_1_1600.webp"
+  dw: 1600
+  dh: 1200
+  m: "m/250718_qinglou_1_1200.webp"
+  mw: 1200
+  mh: 900
+  og: "m/250718_qinglou_1_og.jpg"
+  ogw: 1200
+  ogh: 900
+"250718_qinglou_2.jpg":
+  d: "m/250718_qinglou_2_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/250718_qinglou_2_1200.webp"
+  mw: 900
+  mh: 1200
+"250917_casco_antiguo.jpg":
+  d: "m/250917_casco_antiguo_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/250917_casco_antiguo_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/250917_casco_antiguo_og.jpg"
+  ogw: 900
+  ogh: 1200
+"250917_chowder.jpg":
+  d: "m/250917_chowder_1600.webp"
+  dw: 1482
+  dh: 1600
+  m: "m/250917_chowder_1200.webp"
+  mw: 1112
+  mh: 1200
+"250921_moobongri.jpg":
+  d: "m/250921_moobongri_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/250921_moobongri_1200.webp"
+  mw: 900
+  mh: 1200
+"251011_bcd.jpg":
+  d: "m/251011_bcd_1600.webp"
+  dw: 1236
+  dh: 1600
+  m: "m/251011_bcd_1200.webp"
+  mw: 927
+  mh: 1200
+  og: "m/251011_bcd_og.jpg"
+  ogw: 927
+  ogh: 1200
+"251011_stagger.jpg":
+  d: "m/251011_stagger_1600.webp"
+  dw: 1467
+  dh: 1600
+  m: "m/251011_stagger_1200.webp"
+  mw: 1100
+  mh: 1200
+  og: "m/251011_stagger_og.jpg"
+  ogw: 1100
+  ogh: 1200
+"251011_sushi_by_scratch.jpg":
+  d: "m/251011_sushi_by_scratch_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/251011_sushi_by_scratch_1200.webp"
+  mw: 900
+  mh: 1200
 "251018.png":
   d: "m/251018_1600.webp"
   dw: 826
@@ -210,6 +322,16 @@
   m: "m/251125_1200.webp"
   mw: 1200
   mh: 1067
+"251214_museum.jpg":
+  d: "m/251214_museum_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/251214_museum_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/251214_museum_og.jpg"
+  ogw: 900
+  ogh: 1200
 "251226.png":
   d: "m/251226_1600.webp"
   dw: 868
@@ -266,6 +388,56 @@
   og: "m/260222_c4_og.jpg"
   ogw: 1200
   ogh: 690
+"260303_duomo.jpg":
+  d: "m/260303_duomo_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/260303_duomo_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/260303_duomo_og.jpg"
+  ogw: 900
+  ogh: 1200
+"260303_repubblica.jpg":
+  d: "m/260303_repubblica_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/260303_repubblica_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/260303_repubblica_og.jpg"
+  ogw: 900
+  ogh: 1200
+"260303_signoria.jpg":
+  d: "m/260303_signoria_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/260303_signoria_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/260303_signoria_og.jpg"
+  ogw: 900
+  ogh: 1200
+"260303_trevi.jpg":
+  d: "m/260303_trevi_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/260303_trevi_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/260303_trevi_og.jpg"
+  ogw: 900
+  ogh: 1200
+"260314_kiki.jpg":
+  d: "m/260314_kiki_1600.webp"
+  dw: 1537
+  dh: 1600
+  m: "m/260314_kiki_1200.webp"
+  mw: 1152
+  mh: 1200
+  og: "m/260314_kiki_og.jpg"
+  ogw: 1152
+  ogh: 1200
 "260422_1.png":
   d: "m/260422_1_1600.webp"
   dw: 1481
@@ -350,6 +522,36 @@
   og: "m/260603_og.jpg"
   ogw: 1200
   ogh: 979
+"260919_moobongri.jpg":
+  d: "m/260919_moobongri_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/260919_moobongri_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/260919_moobongri_og.jpg"
+  ogw: 900
+  ogh: 1200
+"260930_kilwins.jpg":
+  d: "m/260930_kilwins_1600.webp"
+  dw: 1200
+  dh: 1600
+  m: "m/260930_kilwins_1200.webp"
+  mw: 900
+  mh: 1200
+  og: "m/260930_kilwins_og.jpg"
+  ogw: 900
+  ogh: 1200
+"260930_prato.jpg":
+  d: "m/260930_prato_1600.webp"
+  dw: 1600
+  dh: 1074
+  m: "m/260930_prato_1200.webp"
+  mw: 1200
+  mh: 806
+  og: "m/260930_prato_og.jpg"
+  ogw: 1200
+  ogh: 806
 "FEARNADA_2024_SS_Poster_29.webp":
   d: "m/FEARNADA_2024_SS_Poster_29_1600.webp"
   dw: 1130

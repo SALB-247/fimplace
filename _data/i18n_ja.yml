@@ -3,6 +3,7 @@
 # 그룹이 없거나 키가 비면 영어로 떨어진다 (look() / body_i18n.rb 의 ja←en 머지).
 ui:
   nav_map: マップ
+  nav_plan: ルート
   nav_tags: タグ
   nav_search: 検索
   nav_about: このサイトについて
@@ -77,14 +78,9 @@ ui:
   crew_title: 今 LE SSERAFIM がいる場所
   crew_today: 🔴 本日公演
   crew_next_dday: 次の公演まで D-%d
-  crew_recent: 直近の公演
   crew_today_short: '🔴 本日公演！ '
   crew_next_short: '次の公演 '
-  crew_recent_short: '直近の公演 '
   crew_all_members: ' メンバー5人'
-  crew_no_tour: ツアー日程なし
-  crew_tour_load_fail: ツアー日程を読み込めませんでした
-  crew_load_fail: ツアー日程を読み込めませんでした。
   venue_tba: 未定
   marker_all_members: 全員
   map_link_kakao: カカオマップ
@@ -101,16 +97,32 @@ ui:
   note_backlinks: このノートに言及しているノート
   note_no_backlinks: まだリンクしているノートはありません。
   note_graph_toggle: ノート全体のグラフ（展開）
-  plan_intro_1: 行きたい場所を選んでルートを作れます。選んだ順に経路がつながり、そのまま
-  plan_gmaps_label: Google マップの経路
-  plan_gmaps_suffix: で開けます。
-  plan_beta: （β版）
+  plan_title: ルート作成
+  plan_intro: 行きたい場所を選んでルートを作れます。韓国はカカオマップか NAVER マップ、それ以外は Google マップの経路案内で開きます。ルートはこのブラウザに保存されます。
   plan_country_all: 🌏 すべての国
   plan_search_ph: 場所名で検索...
   plan_my_route: マイルート
-  plan_open_gmaps: 🗺️ Google マップで開く
+  plan_empty: リストから場所を選ぶと、ここに順番に追加されます。
+  plan_open_gmaps: 🗺️ Google マップの経路
+  plan_kakao_walk: 🚶 カカオマップ（徒歩）
+  plan_kakao_car: 🚗 カカオマップ（車）
+  plan_naver_walk: 🚶 NAVER マップ（徒歩）
+  plan_naver_car: 🚗 NAVER マップ（車）
+  plan_kr_map: 韓国の地図アプリ
+  plan_naver_app: 経由地があるルートは NAVER マップのアプリで開きます。
+  plan_transit: 公共交通
+  plan_straight: 直線
+  plan_up: 上へ
+  plan_down: 下へ
+  plan_remove: 外す
   plan_clear: クリア
-  plan_limit_hint: ※ Google マップの経由地は最大9か所（出発地＋経由地＋目的地＝11地点）です。
+  plan_share: 🔗 ルートのリンクをコピー
+  plan_copied: コピーしました。
+  plan_copy_manual: このアドレスをコピーしてください。
+  plan_shared: 共有されたルートです。
+  plan_shared_keep: マイルートに保存
+  plan_shared_mine: マイルートを見る
+  plan_gone: 閉店・終了した場所、または見つからない場所%dか所を除きました。
   term_member_title: '%s の場所'
   term_all_tags: すべてのタグを見る
   term_all_members: すべてのメンバーを見る
@@ -118,6 +130,17 @@ ui:
   table_search_ph: この表から検索...
   table_search_aria: 表を検索
   table_empty: 一致するものがありません。
+  table_group_other: その他
+  table_group_expand: すべて開く
+  table_group_collapse: すべて閉じる
+  note_goto_addr: 📍 住所・地図へ
+  note_course_add: ➕ ルートに追加
+  note_course_remove: ✓ ルートに追加済み・外す
+  note_course_view: 'マイルートを見る（%s）'
+  search_none_tip: 言葉を減らすか、別の表記（英語名・メンバー名・地域）で探してみてください。店名・住所・タグ・メンバー・動画タイトルで検索できます。
+  search_none_map: 🗺️ 地図で探す
+  search_none_tags: '#️⃣ タグから探す'
+  search_none_words: '1語で検索：'
   layer_vworld: 🇰🇷 VWorld（韓国）
   layer_voyager: シンプル（Voyager）
   layer_osm: 標準（OSM）
@@ -172,6 +195,8 @@ ui:
   home_highlighted: 注目のまとめ
   home_link_map: 全体マップ
   home_link_map_sub: すべての場所をひと目で
+  home_link_plan: ルート作成
+  home_link_plan_sub: 場所を選んで経路案内まで
   home_link_search: 場所を検索
   home_link_search_sub: 名前・タグ・メンバーで
   home_link_tags: すべてのタグ

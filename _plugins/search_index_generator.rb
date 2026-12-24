@@ -9,6 +9,7 @@ module SearchIndexer
     priority :low
 
     def generate(site)
+      via = hub_rows(site)
       items = site.collections['notes'].docs.filter_map do |note|
         title = note.data['title'].to_s.strip
         next nil if title.empty?
@@ -26,6 +27,8 @@ module SearchIndexer
           # 구글 카테고리 — 'convenience store'·'飲食店' 처럼 업종으로 찾는 사람이 많다
           'cat' => [note.data['category_en'], note.data['category_ja']].compact.map(&:to_s).reject(&:empty?),
           'date'    => (rep_date ? rep_date.strftime('%Y-%m-%d') : nil),
+          # 영상·회차 제목 — 모음 표에서 이 노트 행의 다른 칸('🔥르세라핌vs강나미 …'). 본문 메모 줄이 없는 노트도 제목으로 찾히게 (2026-12-24)
+          'via'     => (via[title] || []).uniq.join(' / ')[0, 400],
           'excerpt' => clean_excerpt(note.content.to_s, 500)
         }
       end
@@ -33,6 +36,25 @@ module SearchIndexer
     end
 
     private
+
+    # 모음(허브) 노트 원본의 표 행 `| [[장소]] | … | … |` → { '장소' => ['우상단 …'] }.
+    # 이 시점의 note.content 는 위키링크가 HTML 로 바뀐 뒤라 파일을 다시 읽는다
+    def hub_rows(site)
+      out = Hash.new { |h, k| h[k] = [] }
+      site.collections['notes'].docs.each do |hub|
+        next unless hub.data['hide_backlinks']
+        raw = File.read(hub.path, encoding: 'utf-8') rescue next
+        raw.each_line do |line|
+          next unless line.start_with?('|')
+          cells = line.strip.sub(/\A\|/, '').sub(/\|\z/, '').split(/(?<!\\)\|/).map(&:strip)
+          m = cells.first.to_s.match(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/)
+          next unless m
+          text = cells[1..].map { |c| clean_excerpt(c, 200) }.reject(&:empty?).join(' ')
+          out[m[1].strip] << text unless text.empty?
+        end
+      end
+      out
+    end
 
     def clean_excerpt(content, limit)
       t = content.dup

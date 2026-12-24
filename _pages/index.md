@@ -17,7 +17,7 @@ permalink: /
 
 {% include home_map.html %}
 
-<!-- 장소 찾기: 홈에서 제일 먼저 눌리길 바라는 세 갈래. 지도 바로 아래에 카드로 둔다. -->
+<!-- 장소 찾기: 홈에서 제일 먼저 눌리길 바라는 갈래. 지도 바로 아래에 카드로 둔다. -->
 <style>
   .fim-find { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
               gap:0.6em; margin:1.1em 0 1.6em; }
@@ -36,6 +36,11 @@ permalink: /
     <span class="ico">🗺️</span><span>
       <span class="ttl" data-i18n="home_link_map">전체 지도 보기</span>
       <span class="sub" data-i18n="home_link_map_sub">모든 장소를 한눈에</span></span>
+  </a>
+  <a class="internal-link" href="{{ site.baseurl }}/planner/">
+    <span class="ico">🧭</span><span>
+      <span class="ttl" data-i18n="home_link_plan">코스 짜기</span>
+      <span class="sub" data-i18n="home_link_plan_sub">장소를 골라 길찾기까지</span></span>
   </a>
   <a class="internal-link" href="{{ site.baseurl }}/search/">
     <span class="ico">🔍</span><span>

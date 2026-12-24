@@ -928,12 +928,12 @@ Sushi Kan:
   cid: '10472264541016691886'
   fetched: '2026-09-21'
   name_en: Sushi Kan
-'Sushi by Scratch Restaurants: Los Angeles':
-  address_en: '16101 Ventura Blvd #100, Encino, CA 91436, United States'
+'Sushi by Scratch Restaurants: Beverly Hills':
+  address_en: 465 S La Cienega Blvd, Los Angeles, CA 90048, United States
   category_en: Sushi restaurant
-  cid: '11146698183651340849'
-  fetched: '2026-09-21'
-  name_en: 'Sushi by Scratch Restaurants: Los Angeles'
+  cid: '17057226977721644849'
+  fetched: '2026-12-24'
+  name_en: 'Sushi by Scratch Restaurants: Beverly Hills'
 Taihodien Restaurant:
   address_en: No. 315號, Section 4, Xinyi Road, Dunhuang Village, Da’an District, Taipei City, Taiwan 106
   category_en: Hot pot restaurant
@@ -4038,3 +4038,9 @@ van Wonderen Stroopwafels:
   cid: '16280058322592989687'
   fetched: '2026-09-22'
   name_en: 히팅스튜디오
+북창동 순두부 윌셔점:
+  address_en: 3575 Wilshire Blvd, Los Angeles, CA 90010, United States
+  category_en: Korean restaurant
+  cid: '16725801337060668058'
+  fetched: '2026-12-24'
+  name_en: BCD Tofu House

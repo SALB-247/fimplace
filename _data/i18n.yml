@@ -9,6 +9,7 @@
 ui:
   # ── 내비게이션 ────────────────────────────────
   nav_map: Map
+  nav_plan: Route
   nav_tags: Tags
   nav_search: Search
   nav_about: About
@@ -102,14 +103,9 @@ ui:
   crew_title: Where LE SSERAFIM is right now
   crew_today: 🔴 Show today
   crew_next_dday: Next show D-%d
-  crew_recent: Last show
   crew_today_short: "🔴 Show today! "
   crew_next_short: "Next show "
-  crew_recent_short: "Last show "
   crew_all_members: " all five members"
-  crew_no_tour: No tour dates
-  crew_tour_load_fail: Could not load the tour schedule
-  crew_load_fail: Could not load the tour schedule.
   venue_tba: TBA
   marker_all_members: All members
   map_link_kakao: Kakao Map
@@ -127,19 +123,34 @@ ui:
   note_no_backlinks: No notes link here yet.
   note_graph_toggle: Full note graph (expand)
   # 방문 계획 (베타)
-  plan_intro_1: >-
-    Pick the places you want to visit and build your own route. The path follows the order
-    you choose, and you can open it straight in
-  plan_gmaps_label: Google Maps directions
-  plan_gmaps_suffix: " right away."
-  plan_beta: "(β prototype)"
+  plan_title: Plan a route
+  plan_intro: >-
+    Pick the places you want to visit and build your own route. Stops in Korea open in Kakao Map or Naver Map and
+    everywhere else in Google Maps. Your route is saved in this browser.
   plan_country_all: 🌏 All countries
   plan_search_ph: Search place names...
   plan_my_route: My route
-  plan_open_gmaps: 🗺️ Open in Google Maps
+  plan_empty: Places you pick from the list are added here in order.
+  plan_open_gmaps: 🗺️ Google Maps directions
+  plan_kakao_walk: 🚶 Kakao Map (walk)
+  plan_kakao_car: 🚗 Kakao Map (car)
+  plan_naver_walk: 🚶 Naver Map (walk)
+  plan_naver_car: 🚗 Naver Map (car)
+  plan_kr_map: Map app for Korea
+  plan_naver_app: Routes with stops in between open in the Naver Map app.
+  plan_transit: Public transit
+  plan_straight: Straight line
+  plan_up: Move up
+  plan_down: Move down
+  plan_remove: Remove
   plan_clear: Clear
-  plan_limit_hint: >-
-    ※ Google Maps supports up to 9 waypoints (start + waypoints + end = 11 stops).
+  plan_share: 🔗 Copy route link
+  plan_copied: Copied.
+  plan_copy_manual: Copy this address.
+  plan_shared: This is a shared route.
+  plan_shared_keep: Save as my route
+  plan_shared_mine: View my route
+  plan_gone: "Left out %d place(s) that have closed, ended or could not be found."
   # 태그/멤버 인덱스 페이지
   term_member_title: "Places with %s"
   term_all_tags: See all tags
@@ -149,6 +160,19 @@ ui:
   table_search_ph: Search in this table...
   table_search_aria: Search table
   table_empty: No matches.
+  table_group_other: Other
+  table_group_expand: Expand all
+  table_group_collapse: Collapse all
+  # 노트 머리 바로가기·코스 (_includes/note_actions.html)
+  note_goto_addr: 📍 Jump to address & map
+  note_course_add: ➕ Add to my route
+  note_course_remove: ✓ In my route · Remove
+  note_course_view: "View my route (%s)"
+  # 검색 0건 안내
+  search_none_tip: "Try fewer words or another spelling (English name, member name, area). You can search by place name, address, tag, member or video title."
+  search_none_map: 🗺️ Look on the map
+  search_none_tags: "#️⃣ Browse tags"
+  search_none_words: "Search one word:"
   # 지도 레이어
   layer_vworld: 🇰🇷 VWorld (Korea)
   layer_voyager: Clean (Voyager)
@@ -209,6 +233,8 @@ ui:
   home_highlighted: Highlights
   home_link_map: Full map
   home_link_map_sub: every place at a glance
+  home_link_plan: Plan a route
+  home_link_plan_sub: pick places, get directions
   home_link_search: Search places
   home_link_search_sub: by name, tag, or member
   home_link_tags: All tags

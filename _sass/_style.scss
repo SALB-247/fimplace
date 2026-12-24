@@ -139,6 +139,12 @@ a {
     content: "";
   }
 }
+/* 지도 버튼(확대·축소·내 위치·레이어·팝업 닫기)도 <a> 라 ↗ 가 붙는다 → 끈다. 출처 표기 링크는 외부 링크라 둔다 */
+.leaflet-bar a:after,
+.leaflet-control-layers-toggle:after,
+.leaflet-popup-close-button:after {
+  content: none !important;
+}
 
 *:focus {
   background: var(--focus-bg) !important;
@@ -595,4 +601,32 @@ content table.collection-enhanced thead th:hover { color: var(--text); }
     color: var(--subtext); font-size: 0.8em; font-weight: 600; line-height: 1.9;
   }
   content table.collection-mobile td:empty { display: none; }
+  /* 해외 SNS 표의 SNS 칸 width:1% 가 카드 폭 100% 보다 우선해 칩이 세로로 찌그러졌다 (2026-12-24) */
+  content table.collection-mobile.overseas-sns td:last-child { width: 100%; }
+  /* 큰 표(8행 이상)는 카드를 두 줄로: 첫 칸 한 줄 + 나머지 칸을 ' · ' 로 이어 한 줄 (열 이름 라벨은 뺀다) */
+  content table.collection-enhanced tr { padding: 0.4em 0.7em; margin-bottom: 0.4em; }
+  content table.collection-enhanced td { display: inline; padding: 0; min-height: 0; font-size: 0.92em; }
+  content table.collection-enhanced td::before { content: none; }
+  content table.collection-enhanced td:first-child { display: block; font-size: 1em; font-weight: 600; margin-bottom: 0.15em; }
+  content table.collection-enhanced td:nth-child(n+3)::before {
+    content: "·"; position: static; display: inline; width: auto; margin: 0 0.35em; font-size: 1em; line-height: inherit;
+  }
+  content table.collection-enhanced td:empty { display: none; }
+  content table.collection-mobile tr.grp-row { border: 0; padding: 0; margin: 0.9em 0 0.4em; background: none !important; }
+  content table.collection-mobile tr.grp-row td { display: block; padding: 0; font-size: 1em; }
+  content table.collection-mobile tr.grp-row td::before { content: none; }
 }
+/* 나라 묶음 머리줄 (해외 SNS 장소 — 행에 data-group 이 있는 표) */
+content tbody tr.grp-row, content tbody tr.grp-row:hover { background: none; }
+content tbody tr.grp-row td { padding: 0.7em 0 0.3em; border-bottom: 2px solid var(--border); }
+.grp-btn {
+  font: inherit; font-weight: 700; color: var(--text); background: none; border: 0; padding: 0.2em 0;
+  cursor: pointer; display: flex; align-items: center; gap: 0.45em; width: 100%; text-align: left;
+}
+.grp-btn .grp-arrow { display: inline-block; width: 1em; color: var(--subtext); transition: transform 0.15s; }
+.grp-btn[aria-expanded="true"] .grp-arrow { transform: rotate(90deg); }
+.grp-btn .grp-n { font-weight: 600; font-size: 0.8em; color: var(--subtext); background: var(--box-bg); border: 1px solid var(--border); border-radius: 999px; padding: 0 0.55em; }
+content tbody tr.grp-hide { display: none !important; }
+.table-tools { display: flex; gap: 0.5em; align-items: center; flex-wrap: wrap; margin: 0.4em 0 0.7em; }
+.table-tools .table-search { margin: 0; flex: 1 1 200px; }
+.table-tools .grp-all { font: inherit; font-size: 0.85em; padding: 0.45em 0.9em; border: 1px solid var(--border); border-radius: 999px; background: var(--input-bg); color: var(--text); cursor: pointer; }

@@ -5,9 +5,9 @@ description: 르세라핌 관련 장소를 한 지도에서. 국가 → 지역 �
 permalink: /map/
 ---
 
-<h1 data-i18n="map_title">핌플레이스 지도</h1>
+<h1 class="map-head" data-i18n="map_title">핌플레이스 지도</h1>
 
-<p style="color: var(--subtext); font-size: 0.9em;">
+<p class="map-head" style="color: var(--subtext); font-size: 0.9em;">
   <span data-i18n="map_intro">르세라핌 관련 장소 전체를 한 지도에서 보세요.
   지역 → 카테고리 → 세부 카테고리 → 멤버 순으로 필터링할 수 있습니다.</span>
 </p>
@@ -94,12 +94,17 @@ permalink: /map/
      기본은 접어두고 토글로 펼친다. 검색창·결과수는 접어도 계속 보이게 남긴다. */
   #filter-toggle { display: none; }
   @media (max-width: 600px) {
+    /* 첫 화면을 지도에 준다: 제목·설명은 화면낭독기에만 남긴다 */
+    .map-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    /* 필터 버튼이 검색창과 한 줄이라, 펼친 필터는 그 아래에 나오게 순서를 바꾼다 */
+    #map-controls { display: flex; flex-direction: column; }
+    #filter-controls { order: -1; }
     #map-filters { grid-template-columns: 1fr 1fr; gap: 0.4em; margin: 0.5em 0; }
     #map-filters[hidden] { display: none; }
     #map-filters select { min-height: 40px; padding: 0.45em 0.6em; }
     #filter-toggle {
       display: inline-flex; align-items: center; gap: 0.4em;
-      margin: 0.8em 0 0; padding: 0.5em 0.9em;
+      margin: 0; padding: 0.5em 0.8em;
       border: 1px solid var(--border); border-radius: 999px;
       background: var(--input-bg); color: var(--text);
       font-family: inherit; font-size: 0.9em; cursor: pointer; min-height: 40px;
@@ -109,9 +114,11 @@ permalink: /map/
       font-size: 0.78em; font-weight: 700; padding: 0.05em 0.5em;
     }
     #filter-controls { gap: 0.4em; margin-bottom: 0.4em; }
-    #map-search { max-width: none; }
-    #map { height: 60vh !important; min-height: 360px !important; }
-    #result-count { width: 100%; margin-left: 0; text-align: right; }
+    #map-search { flex: 1 1 100px; min-width: 0; max-width: none; }
+    #filter-reset { padding: 0.5em 0.6em; font-size: 13px; }
+    #filter-controls label { font-size: 0.8em !important; }
+    #map { height: 62vh !important; min-height: 360px !important; }
+    #result-count { font-size: 0.75em; }
   }
   @media (max-width: 380px) {
     #map-filters { grid-template-columns: 1fr; }
@@ -250,7 +257,7 @@ permalink: /map/
   }
 </style>
 
-<button id="filter-toggle" type="button" aria-expanded="false" aria-controls="map-filters"></button>
+<div id="map-controls">
 <div id="map-filters">
   <select id="filter-country" aria-label="국가 필터" data-i18n-aria="aria_country">
     <option value="">🌏 전체</option>
@@ -272,6 +279,7 @@ permalink: /map/
 </div>
 
 <div id="filter-controls">
+  <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="map-filters"></button>
   <input type="search" id="map-search" placeholder="🔎 이 지도에서 이름 검색" data-i18n-ph="map_search_placeholder"
          aria-label="지도 안에서 장소 이름 검색" data-i18n-aria="aria_map_search" autocomplete="off">
   <button id="filter-reset" type="button" data-i18n="filter_reset">필터 초기화</button>
@@ -280,6 +288,7 @@ permalink: /map/
     <span data-i18n="filter_show_ended">종료·폐업 장소도 표시</span>
   </label>
   <span id="result-count"></span>
+</div>
 </div>
 
 <div id="search-note" role="status" hidden></div>
@@ -704,7 +713,7 @@ permalink: /map/
   // '오늘 공연' 또는 '다음 공연' 위치에 멤버 5명이 원형으로 뭉친 마커를 찍는다.
   // 판정은 브라우저의 new Date() 로 하므로 빌드 후 날짜가 지나도 자동 갱신됨.
   var CREW = ['사쿠라', '김채원', '허윤진', '카즈하', '홍은채'];
-  var crewMarker = null, crewShow = null, crewBtn = null, crewLoaded = false;
+  var crewMarker = null, crewShow = null, crewBtn = null;
 
   function todayYmd() {
     var d = new Date();
@@ -723,7 +732,7 @@ permalink: /map/
     return L.divIcon({ className: 'fim-crew-wrap', html: html, iconSize: [92, 92], iconAnchor: [46, 46] });
   }
 
-  // 오늘 공연 → 없으면 다음 공연 → 없으면 마지막 공연
+  // 오늘 공연 → 없으면 다음 공연 → 둘 다 없으면 버튼을 만들지 않는다 (투어 표에 새 일정이 올라오면 다시 나온다)
   // ⚠️ 반드시 '개별 공연일(dates)' 기준으로 비교할 것.
   //    공연 묶음의 start/end 로 비교하면 '2026.07.30, 08.01–02' 처럼 사이가 빈 일정에서
   //    7/31 에 바로 다음날(8/1) 공연을 놓치고 엉뚱한 도시를 가리킨다.
@@ -745,14 +754,7 @@ permalink: /map/
     });
     if (nextShow) return { show: nextShow, state: 'next', date: nextDate, today: nextToday };
 
-    var lastShow = null, lastDate = null, lastToday = null;
-    usable.forEach(function (s) {
-      var t = todayAt(s.time_zone);
-      s.dates.forEach(function (d) {
-        if (d < t && (lastDate === null || d > lastDate)) { lastDate = d; lastShow = s; lastToday = t; }
-      });
-    });
-    return lastShow ? { show: lastShow, state: 'last', date: lastDate, today: lastToday } : null;
+    return null;
   }
 
   function crewPopup(pick) {
@@ -760,13 +762,10 @@ permalink: /map/
     if (pick.state === 'live') {
       head = '<span style="background:#c9184a;color:#fff;padding:0.15em 0.6em;border-radius:999px;font-size:0.8em;font-weight:700;">' + FimT('crew_today', '🔴 오늘 공연 중') + '</span>';
       when = s.date_raw;
-    } else if (pick.state === 'next') {
+    } else {
       var dd = window.FimTime ? FimTime.dayDiff(t, pick.date) : Math.round((new Date(pick.date + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
       head = '<span style="background:#1a56c4;color:#fff;padding:0.15em 0.6em;border-radius:999px;font-size:0.8em;font-weight:700;">' + (FimLang !== 'ko'
         ? FimFmt(FimT('crew_next_dday', ''), [dd]) : '다음 공연 D-' + dd) + '</span>';
-      when = s.date_raw;
-    } else {
-      head = '<span style="background:#888;color:#fff;padding:0.15em 0.6em;border-radius:999px;font-size:0.8em;font-weight:700;">' + FimT('crew_recent', '최근 공연') + '</span>';
       when = s.date_raw;
     }
     var venue = s.venue_url
@@ -795,7 +794,6 @@ permalink: /map/
       if (crewBtn) crewBtn.style.background = '';
       return;
     }
-    if (!crewShow) { alert(FimT('crew_load_fail', '투어 일정 데이터를 불러오지 못했습니다.')); return; }
     crewMarker = L.marker([crewShow.show.lat, wrapLng(crewShow.show.lng)], {
       icon: crewIcon(), zIndexOffset: 1000
     }).addTo(map).bindPopup(crewPopup(crewShow));
@@ -820,19 +818,15 @@ permalink: /map/
       return bar;
     }
   });
-  (new L.Control.CrewLocation()).addTo(map);
 
   fetch('{{ site.baseurl }}/tour_schedule.json')
     .then(function (r) { return r.json(); })
     .then(function (d) {
       crewShow = pickCrewShow((d && d.shows) || []);
-      crewLoaded = true;
-      if (!crewShow) { if (crewBtn) { crewBtn.style.opacity = '0.4'; crewBtn.title = FimT('crew_no_tour', '투어 일정 없음'); } return; }
+      if (!crewShow) return;
+      (new L.Control.CrewLocation()).addTo(map);
       var st = crewShow.state;
-      if (crewBtn) crewBtn.title =
-        (st === 'live' ? FimT('crew_today_short', '🔴 오늘 공연 중! ')
-       : st === 'next' ? FimT('crew_next_short', '다음 공연 ')
-       : FimT('crew_recent_short', '최근 공연 ')) +
+      crewBtn.title = (st === 'live' ? FimT('crew_today_short', '🔴 오늘 공연 중! ') : FimT('crew_next_short', '다음 공연 ')) +
         (crewShow.show.flag || '') + ' ' + FimTag(crewShow.show.city);
       // 공연 당일이면 자동으로 표시. 단 링크가 필터(국가·지역·검색 등)를 들고 왔으면 그 화면을 지키고 마커만 띄운다
       // (2026-09-23: 산호세 공연일에 ?country=eu 링크가 산호세로 끌려가 '영역 밖' 판정으로 국가 선택이 풀렸다.
@@ -842,7 +836,7 @@ permalink: /map/
         toggleCrew(['country', 'region', 'category', 'tag', 'member', 'q'].some(function (k) { return qp.has(k); }));
       }
     })
-    .catch(function () { if (crewBtn) { crewBtn.style.opacity = '0.4'; crewBtn.title = FimT('crew_tour_load_fail', '투어 일정 로드 실패'); } });
+    .catch(function () {});
   // ============== /현재 핌둥이들 위치 ==============
 
   var countrySel  = document.getElementById('filter-country');

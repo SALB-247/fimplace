@@ -81,7 +81,15 @@ window.FimMap = window.FimMap || (function () {
     }
     return leafletPromise;
   }
+  // 코스 후보에서 빠지는 곳(폐업·종료) — 지도 기본 화면과 같은 기준. 코스 짜기와 노트의 '코스에 담기' 가 같이 쓴다
+  function courseGone(p) {
+    if (p.closed || p.ended === true) return true;
+    if (!p.end) return false;
+    var tz = p.time_zone;
+    var today = (window.FimTime && FimTime.isValidTz(tz)) ? FimTime.todayIn(tz) : new Date().toISOString().slice(0, 10);
+    return p.end < today;
+  }
   return { wrapLng: wrapLng, bounds: bounds, mapOptions: mapOptions, tiles: tiles, krTile: krTile,
-           baseLayers: baseLayers, places: places, loadLeaflet: loadLeaflet };
+           baseLayers: baseLayers, places: places, loadLeaflet: loadLeaflet, courseGone: courseGone };
 })();
 </script>

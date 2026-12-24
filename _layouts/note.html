@@ -54,6 +54,14 @@ layout: default
       {% endfor %}
     </div>
     {% endif %}
+
+    {% unless page.hide_backlinks %}
+    <div class="note-actions" id="note-actions" hidden>
+      <a class="internal-link note-act" id="note-goto-addr" href="#" hidden data-i18n="note_goto_addr">📍 주소·지도 바로 보기</a>
+      <button type="button" class="note-act" id="note-course" aria-pressed="false" hidden></button>
+      <a class="internal-link note-act-link" id="note-course-view" href="{{ site.baseurl }}/planner/" hidden></a>
+    </div>
+    {% endunless %}
   </div>
 
   <div id="notes-entry-container"{% if page.hide_backlinks %} class="no-side"{% endif %}>
@@ -92,6 +100,8 @@ layout: default
 {% include tour_calendar.html %}
 
 {% include nearby_places.html %}
+
+{% include note_actions.html %}
 
 {% include related_places.html %}
 

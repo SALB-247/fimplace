@@ -1,44 +1,79 @@
 ---
 layout: page
-title: 방문 계획
+title: 코스 짜기
+description: 르세라핌이 다녀간 장소를 골라 나만의 방문 코스를 만들고, 카카오맵·네이버지도·구글맵 길찾기로 바로 열어 보세요.
 permalink: /planner/
 ---
 
-<p style="color:var(--subtext); font-size:0.9em;">
-  <span data-i18n="plan_intro_1">가고 싶은 장소를 골라 나만의 코스를 만들어 보세요. 선택한 순서대로 경로가 이어지고,</span>
-  <strong data-i18n="plan_gmaps_label">구글맵 길찾기</strong><span data-i18n="plan_gmaps_suffix">로 바로 열 수 있습니다.</span>
-  <span style="font-size:0.85em;" data-i18n="plan_beta">(β 프로토타입)</span>
-</p>
+<h1 data-i18n="plan_title">코스 짜기</h1>
+
+<p style="color:var(--subtext); font-size:0.9em;" data-i18n="plan_intro">가고 싶은 장소를 골라 나만의 코스를 만들어 보세요. 한국은 카카오맵이나 네이버지도, 해외는 구글맵 길찾기로 이어집니다. 코스는 이 브라우저에 저장됩니다.</p>
+
+<div id="pl-shared" class="pl-note" hidden>
+  <span data-i18n="plan_shared">공유받은 코스입니다.</span>
+  <button id="pl-keep" type="button" class="pl-btn" data-i18n="plan_shared_keep">내 코스로 저장</button>
+  <button id="pl-mine" type="button" class="pl-btn" data-i18n="plan_shared_mine">내 코스 보기</button>
+</div>
+<div id="pl-gone" class="pl-note" hidden></div>
 
 <div style="display:flex; gap:0.5em; flex-wrap:wrap; margin-bottom:0.6em;">
-  <select id="pl-country" aria-label="국가" data-i18n-aria="aria_country" style="padding:0.4em;"><option value="" data-i18n="plan_country_all">🌏 국가 전체</option></select>
-  <input id="pl-search" type="search" placeholder="장소 이름 검색..." data-i18n-ph="plan_search_ph" aria-label="장소 이름 검색" data-i18n-aria="plan_search_ph" style="flex:1; min-width:160px; padding:0.4em;">
+  <select id="pl-country" class="pl-field" aria-label="국가" data-i18n-aria="aria_country"><option value="" data-i18n="plan_country_all">🌏 국가 전체</option></select>
+  <input id="pl-search" class="pl-field" type="search" placeholder="장소 이름 검색..." data-i18n-ph="plan_search_ph" aria-label="장소 이름 검색" data-i18n-aria="plan_search_ph" style="flex:1; min-width:160px;">
 </div>
 
-<div id="pl-layout" style="display:flex; gap:0.8em; align-items:stretch;">
-  <div id="pl-list" style="flex:0 0 260px; max-height:520px; overflow-y:auto; border:1px solid var(--box-border,#ddd); border-radius:8px; padding:0.4em;"></div>
-  <div style="flex:1; min-width:0;">
-    <div id="pl-map" style="width:100%; height:520px; border-radius:8px; border:1px solid var(--box-border,#ddd);"></div>
-  </div>
+<div id="pl-layout">
+  <div id="pl-list"></div>
+  <div id="pl-map"></div>
 </div>
 
 <div id="pl-plan" style="margin-top:0.8em;">
   <strong data-i18n="plan_my_route">내 코스</strong> <span id="pl-count" style="color:var(--subtext); font-size:0.85em;"></span>
-  <ol id="pl-route" style="margin:0.4em 0;"></ol>
-  <div style="display:flex; gap:0.6em; flex-wrap:wrap;">
-    <a id="pl-gmap" href="#" target="_blank" rel="noopener" style="display:none; background:#1a73e8; color:#fff; padding:0.4em 1em; border-radius:6px; text-decoration:none; font-weight:700;" data-i18n="plan_open_gmaps">🗺️ 구글맵 길찾기 열기</a>
-    <button id="pl-clear" style="padding:0.4em 1em; border:1px solid var(--box-border,#ccc); border-radius:6px; background:var(--box-bg,#fafafa); cursor:pointer;" data-i18n="plan_clear">초기화</button>
+  <p id="pl-empty" style="font-size:0.85em; color:var(--subtext); margin:0.4em 0;" data-i18n="plan_empty">목록에서 장소를 고르면 여기에 순서대로 쌓입니다.</p>
+  <ol id="pl-route"></ol>
+  <div id="pl-kr" class="pl-row" style="align-items:center; font-size:0.88em;" hidden>
+    <label for="pl-krmap" data-i18n="plan_kr_map">한국 길찾기 앱</label>
+    <select id="pl-krmap" class="pl-field">
+      <option value="kakao" data-i18n="map_link_kakao">카카오맵</option>
+      <option value="naver" data-i18n="map_link_naver">네이버지도</option>
+    </select>
+    <span id="pl-apphint" style="color:var(--subtext);" data-i18n="plan_naver_app" hidden>경유지가 있으면 네이버지도 앱으로 열립니다.</span>
   </div>
-  <p style="font-size:0.75em; color:var(--subtext); margin-top:0.5em;" data-i18n="plan_limit_hint">※ 구글맵 길찾기는 경유지 최대 9곳까지 지원됩니다 (출발+경유+도착 = 11곳).</p>
+  <div id="pl-links" class="pl-row"></div>
+  <div id="pl-actions" class="pl-row" hidden>
+    <button id="pl-share" type="button" class="pl-btn" data-i18n="plan_share">🔗 코스 링크 복사</button>
+    <button id="pl-clear" type="button" class="pl-btn" data-i18n="plan_clear">초기화</button>
+    <span id="pl-toast" role="status" style="font-size:0.85em; color:var(--subtext); align-self:center;"></span>
+  </div>
 </div>
 
 <style>
+  .pl-field, .pl-btn { font-family:inherit; color:var(--text); background:var(--input-bg); border:1px solid var(--border); border-radius:6px; }
+  .pl-field { padding:0.5em 0.7em; font-size:16px; min-height:40px; box-sizing:border-box; }
+  .pl-btn { padding:0.45em 0.9em; font-size:0.88em; cursor:pointer; }
+  .pl-btn:hover { background:var(--link-hover); }
+  .pl-note { margin:0 0 0.7em; padding:0.55em 0.8em; border:1px solid var(--border); border-radius:8px; background:var(--box-bg); font-size:0.88em; }
+  .pl-row { display:flex; gap:0.5em; flex-wrap:wrap; margin:0.5em 0; }
+  .pl-row[hidden] { display:none; }
+  #pl-layout { display:flex; gap:0.8em; align-items:stretch; }
+  #pl-list { flex:0 0 260px; box-sizing:border-box; height:520px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; padding:0.4em; }
+  #pl-map { flex:1; min-width:0; box-sizing:border-box; height:520px; border-radius:8px; border:1px solid var(--border); }
   #pl-list label { display:flex; gap:0.4em; align-items:flex-start; padding:0.25em 0.3em; border-radius:5px; cursor:pointer; font-size:0.85em; line-height:1.3; }
-  #pl-list label:hover { background:var(--box-bg,#f4f4f4); }
+  #pl-list label:hover { background:var(--link-hover); }
   #pl-list input { margin-top:0.15em; }
-  #pl-route li { font-size:0.88em; margin-bottom:0.15em; }
+  #pl-route { margin:0.4em 0; padding-left:1.6em; }
+  #pl-route li { font-size:0.92em; margin-bottom:0.3em; }
+  #pl-route .pl-stop { display:flex; align-items:center; gap:0.3em; }
+  #pl-route .pl-stop a { flex:0 1 auto; min-width:0; overflow-wrap:anywhere; margin-right:0.3em; }
+  #pl-route button { flex:0 0 auto; width:32px; height:32px; padding:0; border:1px solid var(--border); border-radius:6px; background:var(--input-bg); color:var(--text); cursor:pointer; font-size:14px; line-height:1; }
+  #pl-route button:disabled { opacity:0.3; cursor:default; }
+  #pl-route .pl-hop { font-size:0.82em; color:var(--subtext); margin:0.2em 0 0; }
+  #pl-links a { padding:0.5em 1em; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.9em; }
+  #pl-links a::after { content:none !important; }
+  #pl-links a.kakao { background:#fee500; color:#191919; }
+  #pl-links a.naver { background:#03c75a; color:#fff; }
+  #pl-links a.google { background:#1a73e8; color:#fff; }
   .pl-num-icon { background:#c9184a; color:#fff; border-radius:50%; width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,0.4); }
-  @media (max-width:700px){ #pl-layout { flex-direction:column; } #pl-list { flex:none; max-height:220px; } }
+  @media (max-width:700px){ #pl-layout { flex-direction:column; } #pl-list { flex:none; height:220px; } #pl-map { flex:none; width:100%; height:340px; } }
 </style>
 
 {% include map_tiles.html %}
@@ -69,105 +104,193 @@ permalink: /planner/
   FimMap.tiles(L).voyager.addTo(map);
 
   var ALL = [], plan = [], markers = [], line = null;
-  var listEl = document.getElementById('pl-list');
-  var routeEl = document.getElementById('pl-route');
-  var gmapBtn = document.getElementById('pl-gmap');
-  var countrySel = document.getElementById('pl-country');
-  var searchEl = document.getElementById('pl-search');
+  var shared = false;   // 공유 링크로 연 코스 — 저장을 누르기 전에는 이 브라우저의 코스를 덮어쓰지 않는다
+  var KEY = 'fimCourse';
+  function $(id) { return document.getElementById(id); }
+  var listEl = $('pl-list'), routeEl = $('pl-route'), countrySel = $('pl-country'), searchEl = $('pl-search');
 
   // 현재 언어의 장소 이름 (i18n.html FimPlaceName — 일본어 이름 → 영어 이름 → 원제). 2026-09-29, 전에는 늘 원제만
   var plName = window.FimPlaceName;
-  // 폐업·종료된 곳은 코스 후보에서 뺀다 — 지도 기본 화면과 같은 기준 (2026-09-29, 전에는 2025년에 끝난 광고·폐업 가게까지 떴다)
-  function plGone(p) {
-    if (p.closed || p.ended === true) return true;
-    if (!p.end) return false;
-    var tz = p.time_zone;
-    var today = (window.FimTime && FimTime.isValidTz(tz)) ? FimTime.todayIn(tz) : new Date().toISOString().slice(0, 10);
-    return p.end < today;
+  // 폐업·종료된 곳은 코스 후보에서 뺀다 — 기준은 _includes/map_tiles.html courseGone (노트의 '코스에 담기' 와 공유)
+  var plGone = FimMap.courseGone;
+
+  function save() {
+    if (shared) return;
+    try { localStorage.setItem(KEY, plan.map(function (p) { return p.id; }).join(',')); } catch (e) {}
   }
 
   function renderList() {
-    var cc = countrySel.value, q = (searchEl.value || '').toLowerCase();
-    var pool = ALL.filter(function (p) {
+    var cc = countrySel.value, q = (searchEl.value || '').trim().toLowerCase();
+    listEl.innerHTML = ALL.filter(function (p) {
       if (cc && p.country !== cc && TO_GROUP[p.country] !== cc) return false;
-      if (q && plName(p).toLowerCase().indexOf(q) === -1) return false;
-      return true;
-    }).slice(0, 300);
-    listEl.innerHTML = pool.map(function (p) {
-      var checked = plan.indexOf(p) !== -1 ? ' checked' : '';
-      return '<label><input type="checkbox" data-url="' + p.url + '"' + checked + '><span>' + plName(p) +
+      return !q || plName(p).toLowerCase().indexOf(q) !== -1;
+    }).map(function (p) {
+      return '<label><input type="checkbox" data-id="' + p.id + '"' + (plan.indexOf(p) !== -1 ? ' checked' : '') + '><span>' + plName(p) +
         (where(p) ? ' <span style="color:var(--subtext); font-size:0.85em;">(' + where(p) + ')</span>' : '') + '</span></label>';
     }).join('');
   }
 
-  function renderPlan() {
-    document.getElementById('pl-count').textContent = plan.length ? (window.FimLang !== 'ko' ? FimPlural(plan.length, 'place') : plan.length + '곳') : '';
-    routeEl.innerHTML = plan.map(function (p, i) {
-      return '<li><a class="internal-link" href="' + p.url + '">' + plName(p) + '</a>' +
-        ' <button data-i="' + i + '" class="pl-rm" style="border:0;background:none;cursor:pointer;color:#c00;">✕</button></li>';
+  // ── 길찾기 링크: 구글은 한국에서 도보·자동차 길찾기를 지원하지 않아(2026-12 확인) 한국 구간은 카카오맵·네이버지도로 연다
+  function isKr(p) { return p.country === 'kr'; }
+  function kakaoPt(p) { return encodeURIComponent(p.title.replace(/[,\/]/g, ' ')) + ',' + p.lat + ',' + p.lng; }
+  function kakaoUrl(mode, pts) { return 'https://map.kakao.com/link/by/' + mode + '/' + pts.map(kakaoPt).join('/'); }
+  function naverPt(p) { return p.lng + ',' + p.lat + ',' + encodeURIComponent(p.title.replace(/[,\/:]/g, ' ')); }
+  // 네이버지도 웹은 휴대폰에서 경유지를 버리므로(2026-12 확인) 그때만 앱 주소를 쓴다
+  // 앱 주소 형식: guide.ncloud-docs.com/docs/application-maps-url-scheme-vpc
+  var ANDROID = /Android/i.test(navigator.userAgent), IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  function naverUrl(mode, pts) {
+    var last = pts.length - 1;
+    if (last > 1 && (ANDROID || IOS)) {
+      var q = pts.map(function (p, i) {
+        var k = i === 0 ? 's' : i === last ? 'd' : 'v' + i;
+        return k + 'lat=' + p.lat + '&' + k + 'lng=' + p.lng + '&' + k + 'name=' + encodeURIComponent(p.title);
+      }).join('&') + '&appname=' + encodeURIComponent(location.origin);
+      var path = 'route/' + mode + '?' + q;
+      return ANDROID
+        ? 'intent://' + path + '#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;end'
+        : 'nmap://' + path;
+    }
+    return 'https://map.naver.com/p/directions/' + naverPt(pts[0]) + '/' + naverPt(pts[last]) + '/' +
+      (last > 1 ? pts.slice(1, last).map(naverPt).join(':') : '-') + '/' + mode;
+  }
+  function krUrl(mode, pts) {
+    return krMap() === 'naver' ? naverUrl(mode, pts) : kakaoUrl(mode === 'transit' ? 'traffic' : mode, pts);
+  }
+  function krMap() { return $('pl-krmap').value; }
+  function googleUrl(pts, mode) {
+    var c = pts.map(function (p) { return p.lat + ',' + p.lng; });
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + c[0] + '&destination=' + c[c.length - 1] +
+      (c.length > 2 ? '&waypoints=' + encodeURIComponent(c.slice(1, -1).join('|')) : '') +
+      (mode ? '&travelmode=' + mode : '');
+  }
+  // 한 링크에 담을 수 있는 지점 수 (출발·도착 포함): 카카오·네이버 경유 5곳, 구글 경유 9곳 · 모바일 브라우저 3곳
+  function legs() {
+    var gMax = window.matchMedia('(pointer: coarse)').matches ? 5 : 11;
+    var out = [], from = 0;
+    while (from < plan.length - 1) {
+      var kr = isKr(plan[from]), max = kr ? 7 : gMax, to = from;
+      while (to + 1 < plan.length && isKr(plan[to + 1]) === kr && to - from + 1 < max) to++;
+      if (to === from) { from++; continue; }
+      out.push({ kr: kr, from: from, to: to, pts: plan.slice(from, to + 1) });
+      from = to;
+    }
+    return out;
+  }
+  function renderLinks() {
+    var ls = legs();
+    var naver = krMap() === 'naver', cls = naver ? 'naver' : 'kakao';
+    $('pl-kr').hidden = !ls.some(function (g) { return g.kr; });
+    $('pl-apphint').hidden = !(naver && (ANDROID || IOS) && ls.some(function (g) { return g.kr && g.pts.length > 2; }));
+    $('pl-links').innerHTML = ls.map(function (g) {
+      var range = ls.length > 1 ? ' (' + (g.from + 1) + '→' + (g.to + 1) + ')' : '';
+      function a(cls, url, text) { return '<a class="' + cls + '"' + (/^https:/.test(url) ? ' target="_blank" rel="noopener"' : '') + ' href="' + url + '">' + text + range + '</a>'; }
+      return g.kr
+        ? a(cls, krUrl('walk', g.pts), naver ? FimT('plan_naver_walk', '🚶 네이버지도 도보') : FimT('plan_kakao_walk', '🚶 카카오맵 도보')) +
+          a(cls, krUrl('car', g.pts), naver ? FimT('plan_naver_car', '🚗 네이버지도 자동차') : FimT('plan_kakao_car', '🚗 카카오맵 자동차'))
+        : a('google', googleUrl(g.pts), FimT('plan_open_gmaps', '🗺️ 구글맵 길찾기'));
     }).join('');
-    markers.forEach(function (m) { map.removeLayer(m); });
-    markers = [];
-    if (line) { map.removeLayer(line); line = null; }
-    var lls = [];
-    plan.forEach(function (p, i) {
-      var ll = [p.lat, wrapLng(p.lng)];
-      lls.push(ll);
-      markers.push(L.marker(ll, {
-        icon: L.divIcon({ className: '', html: '<div class="pl-num-icon">' + (i + 1) + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] })
-      }).addTo(map).bindPopup('<strong>' + (i + 1) + '. ' + plName(p) + '</strong>'));
-    });
-    if (lls.length > 1) {
-      line = L.polyline(lls, { color: '#c9184a', weight: 3, dashArray: '6 6', opacity: 0.8 }).addTo(map);
-    }
-    if (lls.length) map.fitBounds(L.latLngBounds(lls), { padding: [40, 40], maxZoom: 14 });
-
-    // 구글맵 길찾기 URL (원본 경도 사용 — 구글은 wrap 불필요)
-    if (plan.length >= 2) {
-      var pts = plan.map(function (p) { return p.lat + ',' + p.lng; });
-      var url = 'https://www.google.com/maps/dir/?api=1' +
-        '&origin=' + pts[0] + '&destination=' + pts[pts.length - 1];
-      if (pts.length > 2) url += '&waypoints=' + pts.slice(1, -1).slice(0, 9).join('|');
-      gmapBtn.href = url;
-      gmapBtn.style.display = '';
-    } else {
-      gmapBtn.style.display = 'none';
-    }
+  }
+  function hop(a, b) {
+    var m = map.distance([a.lat, a.lng], [b.lat, b.lng]);
+    var text = '↓ ' + FimT('plan_straight', '직선') + ' ' + (m < 1000 ? Math.round(m) + 'm' : (m / 1000).toFixed(1) + 'km');
+    if (isKr(a) !== isKr(b)) return text;
+    var url = isKr(a) ? krUrl('transit', [a, b]) : googleUrl([a, b], 'transit');
+    return text + ' · <a target="_blank" rel="noopener" href="' + url + '">' + FimT('plan_transit', '대중교통') + '</a>';
   }
 
+  function renderPlan() {
+    $('pl-count').textContent = plan.length ? (window.FimLang !== 'ko' ? FimPlural(plan.length, 'place') : plan.length + '곳') : '';
+    $('pl-empty').hidden = plan.length > 0;
+    $('pl-actions').hidden = !plan.length;
+    $('pl-toast').textContent = '';
+    function btn(act, i, sign, label, off) {
+      return '<button type="button" data-act="' + act + '" data-i="' + i + '" aria-label="' + label + '" title="' + label + '"' + (off ? ' disabled' : '') + '>' + sign + '</button>';
+    }
+    routeEl.innerHTML = plan.map(function (p, i) {
+      return '<li><div class="pl-stop"><a class="internal-link" href="' + p.url + '">' + plName(p) + '</a>' +
+        btn('up', i, '↑', FimT('plan_up', '위로'), i === 0) +
+        btn('down', i, '↓', FimT('plan_down', '아래로'), i === plan.length - 1) +
+        btn('rm', i, '✕', FimT('plan_remove', '빼기')) + '</div>' +
+        (i < plan.length - 1 ? '<div class="pl-hop">' + hop(p, plan[i + 1]) + '</div>' : '') + '</li>';
+    }).join('');
+    renderLinks();
+
+    markers.forEach(function (m) { map.removeLayer(m); });
+    if (line) { map.removeLayer(line); line = null; }
+    var lls = plan.map(function (p) { return [p.lat, wrapLng(p.lng)]; });
+    markers = plan.map(function (p, i) {
+      return L.marker(lls[i], {
+        icon: L.divIcon({ className: '', html: '<div class="pl-num-icon">' + (i + 1) + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] })
+      }).addTo(map).bindPopup('<strong>' + (i + 1) + '. ' + plName(p) + '</strong>');
+    });
+    if (lls.length > 1) line = L.polyline(lls, { color: '#c9184a', weight: 3, dashArray: '6 6', opacity: 0.8 }).addTo(map);
+    if (lls.length) map.fitBounds(L.latLngBounds(lls), { padding: [40, 40], maxZoom: 14 });
+  }
+  function changed() { save(); renderPlan(); }
+
   listEl.addEventListener('change', function (e) {
-    var url = e.target.getAttribute('data-url');
-    if (!url) return;
-    var p = ALL.find(function (x) { return x.url === url; });
+    var id = e.target.getAttribute('data-id');
+    if (!id) return;
+    var p = ALL.find(function (x) { return x.id === id; });
     if (e.target.checked) { if (plan.indexOf(p) === -1) plan.push(p); }
     else { plan = plan.filter(function (x) { return x !== p; }); }
-    renderPlan();
+    changed();
   });
   routeEl.addEventListener('click', function (e) {
-    if (!e.target.classList.contains('pl-rm')) return;
-    plan.splice(+e.target.getAttribute('data-i'), 1);
-    renderPlan(); renderList();
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var i = +b.getAttribute('data-i'), act = b.getAttribute('data-act');
+    if (act === 'rm') { plan.splice(i, 1); changed(); renderList(); return; }
+    var j = act === 'up' ? i - 1 : i + 1;
+    var p = plan[i]; plan[i] = plan[j]; plan[j] = p;
+    changed();
+    // 다시 그리면 누르던 버튼이 사라지므로, 옮겨 간 자리의 같은 버튼으로 포커스를 돌려준다
+    var again = routeEl.querySelector('button[data-act="' + act + '"][data-i="' + j + '"]');
+    if (again) again.focus();
   });
-  document.getElementById('pl-clear').addEventListener('click', function () {
-    plan = []; renderPlan(); renderList();
+  $('pl-clear').addEventListener('click', function () { plan = []; changed(); renderList(); });
+  $('pl-share').addEventListener('click', function () {
+    var url = location.origin + location.pathname + '?c=' + plan.map(function (p) { return p.id; }).join(',');
+    navigator.clipboard.writeText(url).then(function () {
+      $('pl-toast').textContent = FimT('plan_copied', '복사했습니다.');
+    }, function () { window.prompt(FimT('plan_copy_manual', '아래 주소를 복사하세요.'), url); });
+  });
+  function leaveShared() { history.replaceState(null, '', location.pathname); shared = false; $('pl-shared').hidden = true; }
+  $('pl-keep').addEventListener('click', function () { leaveShared(); save(); });
+  $('pl-mine').addEventListener('click', function () { leaveShared(); load(saved()); renderPlan(); renderList(); });
+  try { if (localStorage.getItem('fimKrMap') === 'naver') $('pl-krmap').value = 'naver'; } catch (e) {}
+  $('pl-krmap').addEventListener('change', function () {
+    try { localStorage.setItem('fimKrMap', krMap()); } catch (e) {}
+    renderPlan();
   });
   countrySel.addEventListener('change', renderList);
   searchEl.addEventListener('input', renderList);
 
-  fetch('{{ site.baseurl }}/places.json')
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      ALL = (d.places || []).filter(function (p) { return p.lat != null && !plGone(p); });
-      var ccs = {};
-      ALL.forEach(function (p) {
-        var k = TO_GROUP[p.country] || p.country;
-        if (k) ccs[k] = (ccs[k] || 0) + 1;
-      });
-      Object.keys(ccs).sort().forEach(function (c) {
-        var label = (GROUPS[c] && GROUPS[c].label) || LABELS[c] || c;
-        countrySel.add(new Option(FimCountryLabel(label) + ' (' + ccs[c] + ')', c));
-      });
-      renderList();
+  function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function load(csv) {
+    var ids = csv.split(',').filter(function (id, i, a) { return id && a.indexOf(id) === i; });
+    plan = ids.map(function (id) { return ALL.find(function (p) { return p.id === id; }); }).filter(Boolean);
+    var lost = ids.length - plan.length;
+    $('pl-gone').hidden = !lost;
+    if (lost) $('pl-gone').textContent = FimFmt(FimT('plan_gone', '폐업·종료되었거나 찾을 수 없는 장소 %d곳은 뺐습니다.'), [lost]);
+  }
+
+  FimMap.places().then(function (d) {
+    ALL = (d.places || []).filter(function (p) { return p.lat != null && !plGone(p); });
+    var ccs = {};
+    ALL.forEach(function (p) {
+      var k = TO_GROUP[p.country] || p.country;
+      if (k) ccs[k] = (ccs[k] || 0) + 1;
     });
+    Object.keys(ccs).sort().forEach(function (c) {
+      var label = (GROUPS[c] && GROUPS[c].label) || LABELS[c] || c;
+      countrySel.add(new Option(FimCountryLabel(label) + ' (' + ccs[c] + ')', c));
+    });
+    var c = new URLSearchParams(location.search).get('c');
+    shared = !!c && c !== saved();
+    $('pl-shared').hidden = !shared;
+    load(c || saved());
+    renderList(); renderPlan();
+  });
 })();
 </script>

@@ -30,7 +30,7 @@ SNS(위버스·DM·인스타 등)에 올라온 해외 장소 모음. 국내 장�
 {%- if is_sns -%}
 {%- assign cname = "" -%}
 {%- for t in p.tags -%}{%- if COUNTRIES contains t -%}{%- assign cname = t -%}{%- endif -%}{%- endfor -%}
-<tr><td><a class="internal-link" href="{{ p.url }}">{{ p.title }}</a></td><td>{{ p.country | country_flag }} {{ cname }}{% if p.region %} {{ p.region }}{% endif %}</td><td>{{ p.date }}</td><td>{{ p.members | join: ", " }}</td><td>{{ sns_list }}</td></tr>
+<tr data-group="{{ cname }}" data-flag="{{ p.country | country_flag }}"><td><a class="internal-link" href="{{ p.url }}">{{ p.title }}</a></td><td>{{ p.country | country_flag }} {{ cname }}{% if p.region %} {{ p.region }}{% endif %}</td><td>{{ p.date }}</td><td>{{ p.members | join: ", " }}</td><td>{{ sns_list }}</td></tr>
 {%- endif -%}
 {%- endfor -%}
 </tbody>
