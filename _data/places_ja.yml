@@ -1024,6 +1024,11 @@ van Wonderen Stroopwafels:
   cid: '113351586431260632'
   fetched: '2026-09-22'
   name_ja: 聖水カフェ・ブリューイングセレモニー
+블라인드 피그:
+  category_ja: バー
+  cid: '4055077406323822037'
+  fetched: '2026-12-25'
+  name_ja: The Blind Pig
 블리스플라워:
   category_ja: 花屋
   cid: '1664157455974201860'
@@ -1229,6 +1234,11 @@ van Wonderen Stroopwafels:
   category_ja: キャンプ場＆コテージ
   cid: '10491207435289035002'
   fetched: '2026-09-22'
+스미비쿠시야키 쿠라마:
+  category_ja: 焼き鳥店
+  cid: '4786710849772895150'
+  fetched: '2026-12-25'
+  name_ja: 炭火串焼 蔵万
 스카이라인루지 부산:
   category_ja: 観光名所
   cid: '5698744613970180327'

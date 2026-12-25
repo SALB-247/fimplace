@@ -2321,6 +2321,12 @@ van Wonderen Stroopwafels:
   cid: '113351586431260632'
   fetched: '2026-09-22'
   name_en: Brewing Ceremony
+블라인드 피그:
+  address_en: B1, 62 Daesagwan-ro, Yongsan District, Seoul
+  category_en: Bar
+  cid: '4055077406323822037'
+  fetched: '2026-12-25'
+  name_en: The Blind Pig
 블리스플라워:
   category_en: Florist
   cid: '1664157455974201860'
@@ -2618,6 +2624,12 @@ van Wonderen Stroopwafels:
   cid: '10491207435289035002'
   fetched: '2026-09-22'
   name_en: Spielraum Glamping & Cafe
+스미비쿠시야키 쿠라마:
+  address_en: Asahi Bldg. 1F, 1-6-8 Otemae, Chuo Ward, Osaka 540-0008, Japan
+  category_en: Yakitori restaurant
+  cid: '4786710849772895150'
+  fetched: '2026-12-25'
+  name_en: Sumibi Kushiyaki Kurama
 스카이라인루지 부산:
   address_en: 205 Gijanghaean-ro, Gijang-gun, Busan
   category_en: Tourist attraction
