@@ -2,9 +2,7 @@
 title: Matsusaka Beef WHAT’S (B1)
 shortid: 681tw
 tags:
-  - 오사카
-  - 나고야
-  - 아이치현
+  - 교토
   - 일본
   - 음식점
   - LE_PLAY

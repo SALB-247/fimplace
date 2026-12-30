@@ -38,6 +38,7 @@ exclude:
   - .jekyll-metadata
   - .DS_Store
   - scripts/
+  - audit_import.json
 keep_files: []
 # You may need to change the base URL depending on your deploy configuration.
 baseurl:             ''

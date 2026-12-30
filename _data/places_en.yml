@@ -462,6 +462,12 @@ Jongro BBQ:
 K-아레나 요코하마:
   manual: true
   name_en: K-Arena Yokohama
+KKUROCHET Cozy Home Edition:
+  address_en: 57 Yeonmujang-gil, Seongdong-gu, Seoul
+  category_en: Household goods store
+  cid: '13259399922311660843'
+  fetched: '2026-12-30'
+  name_en: 29CM HOME Seongsu
 Kamome Frozen dessert:
   address_en: 4 Chome-22 Kaigandori, Naka Ward, Yokohama, Kanagawa 231-0002, Japan
   cid: '4544087226665088338'

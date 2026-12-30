@@ -630,3 +630,4 @@ content tbody tr.grp-hide { display: none !important; }
 .table-tools { display: flex; gap: 0.5em; align-items: center; flex-wrap: wrap; margin: 0.4em 0 0.7em; }
 .table-tools .table-search { margin: 0; flex: 1 1 200px; }
 .table-tools .grp-all { font: inherit; font-size: 0.85em; padding: 0.45em 0.9em; border: 1px solid var(--border); border-radius: 999px; background: var(--input-bg); color: var(--text); cursor: pointer; }
+content a.internal-link { border-color: #8b88e6; background-color: var(--ilink-bg); }
