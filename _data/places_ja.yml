@@ -952,6 +952,11 @@ van Wonderen Stroopwafels:
   category_ja: シーフード・海鮮料理店
   cid: '15151486471217056344'
   fetched: '2026-11-01'
+버누드:
+  category_ja: バー
+  cid: '5924565524555788044'
+  fetched: '2026-12-31'
+  name_ja: BurnWood
 벌툰 파리지앵 강남본점:
   category_ja: 漫画喫茶
   cid: '14162779829090648908'
@@ -1410,6 +1415,11 @@ van Wonderen Stroopwafels:
   category_ja: ホルモン焼肉店
   cid: '16976014267611737714'
   fetched: '2026-09-22'
+알렉스루카:
+  category_ja: レストラン
+  cid: '18016758855154662628'
+  fetched: '2026-12-31'
+  name_ja: Alex Luca
 압구정 나들목:
   category_ja: 公園
   cid: '7534412871055468469'

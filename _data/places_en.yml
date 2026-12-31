@@ -2212,6 +2212,12 @@ van Wonderen Stroopwafels:
   name_en: Baeni Saeu-gangjeong Ojingeo-sundae
 배드버니쿠키:
   name_en: Bad Bunny Cookie
+버누드:
+  address_en: 2F, 17-7 Hangang-daero 21-gil, Yongsan District, Seoul
+  category_en: Bar
+  cid: '5924565524555788044'
+  fetched: '2026-12-31'
+  name_en: BurnWood
 벌툰 파리지앵 강남본점:
   address_en: 1307-18 Seocho-dong, Seocho District, Seoul
   category_en: Comic cafe
@@ -2874,6 +2880,12 @@ van Wonderen Stroopwafels:
   cid: '16976014267611737714'
   fetched: '2026-09-22'
   name_en: Anjirang Gopchang Makchang Apsan
+알렉스루카:
+  address_en: B1, 338 Gangnam-daero, Gangnam District, Seoul
+  category_en: Restaurant
+  cid: '18016758855154662628'
+  fetched: '2026-12-31'
+  name_en: Alex Luca
 압구정 나들목:
   address_en: Apgujeong-dong, Gangnam District, Seoul
   category_en: Park
